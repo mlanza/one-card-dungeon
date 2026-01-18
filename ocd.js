@@ -21,7 +21,8 @@ export function level(level, h = hero()) {
     [_, X, _, X, _],
     [H, _, _, _, _],
   ];
-  return { dungeon, occupants };
+  const moved = [];
+  return { dungeon, occupants, moved };
 }
 
 export function init() {
@@ -264,16 +265,16 @@ export function range(source, target, dungeon){
 }
 
 export function closestMonsters(state){
-  const {occupants, dungeon} = state;
-  const monsters = team(isMonster, occupants);
+  const {occupants, dungeon, moved} = state;
+  const monsters = _.chain(team(isMonster, occupants), _.remove(_.includes(moved, _), _), _.toArray);
   const target = where(HERO, dungeon);
   const stats = _.mapa(function(monster){
     const source = where(monster, dungeon);
     const distance = range(source, target, dungeon);
     return {distance, monster};
   }, monsters);
-  const distance = _.chain(stats, _.mapa(_.get(_, "distance"), _), _.spread(_.min));
-  return _.chain(stats, _.filter(_.comp(_.eq(distance, _), _.get(_, "distance")), _), _.mapa(_.get(_, "monster"), _));
+  const distance = _.maybe(stats, _.seq, _.mapa(_.get(_, "distance"), _), _.spread(_.min));
+  return _.maybe(stats, _.seq, _.filter(_.comp(_.eq(distance, _), _.get(_, "distance")), _), _.mapa(_.get(_, "monster"), _));
 }
 
 function vacated(dungeon){
@@ -297,11 +298,20 @@ export function teleport(occupant, coord){ //for testing purposes
   }
 }
 
+export function aggress({occupant, source, dest}){
+  return function(state){
+    return _.chain(state,
+      _.update(_, "moved", _.conj(_, occupant)),
+      _.assocIn(_, ["dungeon", ...source], null),
+      _.assocIn(_, ["dungeon", ...dest], occupant));
+  }
+}
+
 export function aggressions(state){
   const {dungeon} = state;
-  return _.chain(state, closestMonsters, _.mapcat(function(occupant){
+  return _.maybe(state, closestMonsters, _.mapcat(function(occupant){
     const source = where(occupant, dungeon);
-    return _.chain(dests(occupant, state), _.map(function(dest){
+    return _.chain(track(occupant, state), $.see("tracked"), dests, _.map(function(dest){
       const route = _.first(paths(source, dest, dungeon));
       const type = "aggress";
       const details = {occupant, source, route, dest};
@@ -310,7 +320,9 @@ export function aggressions(state){
   }, _), _.toArray);
 }
 
-function dests(monster, {dungeon, occupants}){
+const dests = _.mapa(_.get(_, "coord"), _);
+
+function track(monster, {dungeon, occupants}){
   const target = where(HERO, dungeon);
   const source = where(monster, dungeon);
   const occupant = _.get(occupants, monster);
@@ -339,15 +351,15 @@ function dests(monster, {dungeon, occupants}){
       _.desc(function({maximum}){
         return maximum;
       }),
-      _.desc(function({distance}){
-        return distance;
+      _.asc(function({gap}){
+        return gap;
       }), _));
-  const best = _.maybe(ranked, _.first, function({striking, maximum, sight}){
-    return {striking, maximum, sight};
+  const best = _.maybe(ranked, _.first, function({striking, maximum, sight, gap}){
+    return {striking, maximum, sight, gap};
   });
-  return _.chain(ranked, _.filtera(function({striking, maximum, sight}){
-    return _.eq({striking, maximum, sight}, best);
-  }, _), _.mapa(_.get(_, "coord"), _));
+  return _.filtera(function({striking, maximum, sight, gap}){
+    return _.eq({striking, maximum, sight, gap}, best);
+  }, ranked);
 }
 
 export function render({dungeon}){
