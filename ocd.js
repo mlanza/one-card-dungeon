@@ -299,19 +299,18 @@ export function teleport(occupant, coord){ //for testing purposes
 
 export function aggressions(state){
   const {dungeon} = state;
-  const monsters = closestMonsters(state);
-  return _.toArray(_.mapcat(function(occupant){
+  return _.chain(state, closestMonsters, _.mapcat(function(occupant){
     const source = where(occupant, dungeon);
-    return _.chain(aggresses(occupant, state), _.get(_, "dests"), _.map(function(dest){
+    return _.chain(dests(occupant, state), _.map(function(dest){
       const route = _.first(paths(source, dest, dungeon));
       const type = "aggress";
       const details = {occupant, source, route, dest};
       return {type, details};
     }, _));
-  }, monsters));
+  }, _), _.toArray);
 }
 
-export function aggresses(monster, {dungeon, occupants}){
+export function dests(monster, {dungeon, occupants}){
   const target = where(HERO, dungeon);
   const source = where(monster, dungeon);
   const aggressor = _.chain(occupants, _.get(_, monster));
@@ -346,10 +345,9 @@ export function aggresses(monster, {dungeon, occupants}){
   const best = _.maybe(ranked, _.first, function({striking, maximum, sight}){
     return {striking, maximum, sight};
   });
-  const dests = _.chain(ranked, _.filtera(function({striking, maximum, sight}){
+  return _.chain(ranked, _.filtera(function({striking, maximum, sight}){
     return _.eq({striking, maximum, sight}, best);
   }, _), _.mapa(_.get(_, "coord"), _));
-  return {monster, dests}
 }
 
 export function render({dungeon}){
