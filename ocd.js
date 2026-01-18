@@ -313,9 +313,9 @@ export function aggressions(state){
 function dests(monster, {dungeon, occupants}){
   const target = where(HERO, dungeon);
   const source = where(monster, dungeon);
-  const aggressor = _.chain(occupants, _.get(_, monster));
-  const rng = _.chain(aggressor, skill("range"));
-  const speed = _.chain(aggressor, skill("speed"));
+  const occupant = _.chain(occupants, _.get(_, monster));
+  const rng = _.chain(occupant, skill("range"));
+  const speed = _.chain(occupant, skill("speed"));
   const modified = without(dungeon, target, source);
   const ranked = _.chain(dungeon, vacated,
     _.mapa(function(coord){
