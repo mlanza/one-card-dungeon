@@ -380,7 +380,7 @@ export function canAttack(attacker, defender, state){
   return able ? {attacker, defender, range, distance} : null;
 }
 
-export function attacks(friend = isHero) {
+function strikes(friend = isHero) {
   const foe = _.complement(friend);
   return function (state) {
     const { occupants, dungeon } = state;
@@ -400,6 +400,9 @@ export function attacks(friend = isHero) {
   }
 }
 
+export const attacks = strikes(isHero);
+export const monsterAttacks = strikes(isMonster);
+
 export function adventure(command){
   const actions = {move, attack};
   const {type, details} = command;
@@ -407,7 +410,7 @@ export function adventure(command){
   return action(details);
 }
 
-export const adventures = _.comp(_.toArray, _.spread(_.concat), _.juxt(attacks(), moves(HERO)));
+export const adventures = _.comp(_.toArray, _.spread(_.concat), _.juxt(attacks, moves(HERO)));
 
 function dim(grid){
   const height = _.count(grid);
