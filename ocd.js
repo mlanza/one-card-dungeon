@@ -313,7 +313,7 @@ export function aggressions(state){
 function dests(monster, {dungeon, occupants}){
   const target = where(HERO, dungeon);
   const source = where(monster, dungeon);
-  const occupant = _.chain(occupants, _.get(_, monster));
+  const occupant = _.get(occupants, monster);
   const rng = _.chain(occupant, skill("range"));
   const speed = _.chain(occupant, skill("speed"));
   const modified = without(dungeon, target, source);
