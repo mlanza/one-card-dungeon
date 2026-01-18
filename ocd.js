@@ -310,7 +310,7 @@ export function aggressions(state){
   }, _), _.toArray);
 }
 
-export function dests(monster, {dungeon, occupants}){
+function dests(monster, {dungeon, occupants}){
   const target = where(HERO, dungeon);
   const source = where(monster, dungeon);
   const aggressor = _.chain(occupants, _.get(_, monster));
