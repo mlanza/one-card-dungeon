@@ -399,7 +399,6 @@ export const adventures = _.comp(_.toArray, _.spread(_.concat), _.juxt(attacks()
 
 function dim(grid){
   const height = _.count(grid);
-  const row = _.first(grid);
-  const width = _.count(row);
+  const width = _.chain(grid, _.first, _.count);
   return [height, width];
 }
