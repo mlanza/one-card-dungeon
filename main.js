@@ -8,7 +8,7 @@ const $state = $.atom(o.init());
 $.sub($state, _.comp(console.log, o.render));
 reg({ $state, o });
 
-$.swap($state, o.energize(eff.rolling(4, 5, 6)));
+$.swap($state, o.allotEnergy(eff.rolling(4, 5, 6)));
 $.swap($state, o.assignEnergy("speed"));
 $.swap($state, o.assignEnergy("attack"));
 $.swap($state, o.assignEnergy("defense"));

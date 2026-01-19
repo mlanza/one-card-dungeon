@@ -46,7 +46,7 @@ function skill(key) {
   }
 }
 
-export function energize(die) {
+export function allotEnergy(die) {
   const energy = _.chain(die, _.repeatedly(3, _), _.toArray);
   return function (state) {
     return { ...state, energy };
