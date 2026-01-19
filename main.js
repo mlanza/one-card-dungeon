@@ -17,5 +17,10 @@ $.swap($state, o.act({type: "move", details: {offset: [0, 1], speed: 2}}));
 $.swap($state, o.act({type: "monster-move", details: {occupant: 2, source: [2, 4], dest: [3, 2]}}));
 $.swap($state, o.act({type: "monster-move", details: {occupant: 1, source: [0, 3], dest: [2, 4]}}));
 $.swap($state, o.act({type: "attack", details: {attackers: [2], defender: 0}}));
+$.swap($state, o.act({type: "allot-energy", details: {rolling: [4,5,6]}}));
+$.swap($state, o.act({type: "assign-energy", details: {attribute: "speed", die: 4}}));
+$.swap($state, o.act({type: "assign-energy", details: {attribute: "defense", die: 5}}));
+$.swap($state, o.act({type: "assign-energy", details: {attribute: "attack", die: 6}}));
+$.swap($state, o.act({type: "attack", details: {attackers: [0], defender: 2}}));
 
 cmd();

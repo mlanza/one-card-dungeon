@@ -82,10 +82,16 @@ export function act(action){
         closeMonsterMovementPhase);
 
     case "attack":
-      return _.pipe(
-        validate(action),
-        monsterAttack(details),
-        closeMonsterAttackPhase);
+      if (_.eq(details.defender, HERO)) {
+        return _.pipe(
+          validate(action),
+          attack(details),
+          closeMonsterAttackPhase);
+      } else {
+        return _.pipe(
+          //validate(action),
+          attack(details));
+      }
   }
 }
 
@@ -327,12 +333,6 @@ export function move(details) {
   }
 }
 
-export function attack(details){
-  return function(state){
-    return state;
-  }
-}
-
 export function where(occupant, dungeon) {
   return _.reducekv(function (memo, r, row) {
     return _.maybe(row, _.reducekv(function (memo, c, content) {
@@ -512,7 +512,11 @@ function inflict(damage){
   return _.comp(_.clamp(_, 0, Infinity), _.dec(_, damage));
 }
 
-export function monsterAttack({attackers, defender}){
+const takeOutTheDead = _.update(_, "occupants", _.filtera({health}){
+  return health <= 0;
+}, _));
+
+export function attack({attackers, defender}){
   return function(state){
     const {occupants} = state;
     const attack = _.reduce(function(total, occupant){
