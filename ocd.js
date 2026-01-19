@@ -83,16 +83,10 @@ export function act(action){
         closeMonsterMovementPhase);
 
     case "attack":
-      if (_.eq(details.defender, HERO)) {
-        return _.pipe(
-          validate(action),
-          attack(details),
-          closeMonsterAttackPhase);
-      } else {
-        return _.pipe(
-          //validate(action),
-          attack(details));
-      }
+      return _.pipe(
+        validate(action),
+        attack(details),
+        _.eq(details.defender, HERO) ? closeMonsterAttackPhase : closeAdventurerPhase);
   }
 }
 
