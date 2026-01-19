@@ -31,9 +31,11 @@ main {
   border: solid 1px transparent;
 }
 #occupants img {
+  margin-top: -11px;
+  margin-left: -11px;
   position: absolute;
-  height: 70px;
-  width: 70px;
+  height: 90px;
+  width: 90px;
 }
 #occupants img[data-row='0'] {
   top: 0;
