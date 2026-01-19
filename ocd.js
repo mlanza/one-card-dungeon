@@ -402,6 +402,10 @@ function strikes(friend = isHero) {
 export const attacks = strikes(isHero);
 export const monsterAttacks = strikes(isMonster);
 
+function inflict(damage){
+  return _.comp(_.clamp(_, 0, Infinity), _.dec(_, damage));
+}
+
 export function monsterAttack({attackers, defender}){
   return function(state){
     const {occupants} = state;
@@ -413,7 +417,7 @@ export function monsterAttack({attackers, defender}){
     const damage = Math.round(attack / defense);
     return _.chain(state,
       _.assoc(_, "attacked", attackers),
-      _.updateIn(_, ["occupants", defender, "health"], _.dec(_, damage)));
+      _.updateIn(_, ["occupants", defender, "health"], inflict(damage)));
   }
 }
 
