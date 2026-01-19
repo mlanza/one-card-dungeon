@@ -1,6 +1,7 @@
 import _ from "./libs/atomic_/core.js";
 import {add, paths} from "./libs/paths.js";
 export { default as paths } from "./libs/paths.js";
+import * as eff from "./libs/effects.js";
 
 const WALL = "#";
 const HERO = 0;
@@ -12,25 +13,88 @@ const isMonster = _.notEq(HERO, _);
 
 export function level(level, h = hero()) {
   const m = monster("spider", 2, 5, 4, 4, 3);
-  const _ = null;
+  const v = null; //vacant
   const occupants = [h, m, m];
   const dungeon = [
-    [_, _, _, 1, _],
-    [_, _, _, X, _],
-    [_, _, _, _, 2],
-    [_, X, _, X, _],
-    [H, _, _, _, _],
+    [v, v, v, 1, v],
+    [v, v, v, X, v],
+    [v, v, v, v, 2],
+    [v, X, v, X, v],
+    [H, v, v, v, v],
   ];
-  const moved = [];
-  const attacked = null;
-  return { dungeon, occupants, moved, attacked };
+  return _.chain({ dungeon, occupants }, reset, beginEnergyPhase);
 }
+
+const beginEnergyPhase = _.pipe(
+  _.assoc(_, "phase", "energy"),
+  _.assoc(_, "actions", [{type: "allot-energy", details: {rolling: [4, 5, 6]}}]));
+
+const reset = _.pipe(
+  _.assoc(_, "unassigned", ["speed", "attack", "defense"]),
+  _.assoc(_, "moved", []),
+  _.assoc(_, "attacked", null));
 
 export function init() {
   return level(1);
 }
 
 const wall = { type: "wall" };
+
+export const actions = _.get(_, "actions");
+
+function validate(action){
+  return function(state){
+    const acts = actions(state);
+    const found = _.detect(_.eq(action, _), acts);
+    if (!found) {
+      throw new Error(`Invalid action selected.`);
+    }
+    return state;
+  }
+}
+
+export function act(action){
+  const {type, details} = action;
+  switch(type){
+    case "allot-energy":
+      return _.pipe(
+        validate(action),
+        allotEnergy(eff.rolling(...details.rolling)),
+        closeEnergyPhase);
+
+    case "assign-energy":
+      return _.pipe(
+        validate(action),
+        assignEnergy(details),
+        closeEnergyPhase);
+  }
+}
+
+function assignments(state){
+  const {energy, unassigned} = state;
+  const die = _.first(energy);
+  return _.mapa(function(attribute){
+    const type = "assign-energy";
+    const details = {attribute, die};
+    return {type, details};
+  }, unassigned);
+}
+
+function closeEnergyPhase(state){
+  const acts = _.chain(state, assignments, _.seq);
+  return _.chain(state, acts ? _.assoc(_, "actions", acts) : beginAdventurePhase);
+}
+
+function beginAdventurePhase(state){
+  return _.chain(state,
+    _.assoc(_, "phase", "adventure"),
+    closeAdventurePhase);
+}
+
+function closeAdventurePhase(state){
+  const acts = adventures(state);
+  return _.assoc(state, "actions", acts);
+}
 
 function monster(type, health, speed, attack, defense, range) {
   return { type, health, speed, attack, defense, range };
@@ -54,7 +118,7 @@ export function allotEnergy(die) {
   };
 }
 
-export function assignEnergy(attribute) {
+export function assignEnergy({attribute}) {
   if (!["speed", "attack", "defense"].includes(attribute)) {
     throw new Error("Invalid attribute selection.");
   }
@@ -64,6 +128,7 @@ export function assignEnergy(attribute) {
     return _.chain(
       state,
       _.update(_, "energy", _.pipe(_.rest, _.toArray)),
+      _.update(_, "unassigned", _.pipe(_.omit(_, attribute), _.toArray)),
       _.updateIn(_, ["occupants", HERO], function (hero) {
         const { earned } = hero;
         const base = earned[attribute];

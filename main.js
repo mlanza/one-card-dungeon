@@ -8,14 +8,16 @@ const $state = $.atom(o.init());
 $.sub($state, _.comp(console.log, o.render));
 reg({ $state, o });
 
-$.swap($state, o.allotEnergy(eff.rolling(4, 5, 6)));
-$.swap($state, o.assignEnergy("speed"));
-$.swap($state, o.assignEnergy("attack"));
-$.swap($state, o.assignEnergy("defense"));
+$.swap($state, o.act({type: "allot-energy", details: {rolling: [4,5,6]}}));
+$.swap($state, o.act({type: "assign-energy", details: {attribute: "speed", die: 4}}));
+$.swap($state, o.act({type: "assign-energy", details: {attribute: "attack", die: 5}}));
+$.swap($state, o.act({type: "assign-energy", details: {attribute: "defense", die: 6}}));
+
+/*
 $.swap($state, o.move({offset: [0, 1], speed: 2}))
 $.swap($state, o.move({offset: [0, 1], speed: 2}))
 $.swap($state, o.monsterMove({occupant: 2, source: [2, 4], dest: [3, 2]}));
 $.swap($state, o.monsterMove({occupant: 1, source: [0, 3], dest: [2, 4]}));
 $.swap($state, o.monsterAttack({attackers: [2], defender: 0}));
-
+*/
 cmd();
