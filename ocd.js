@@ -63,7 +63,7 @@ export function assignEnergy(attribute) {
     return _.chain(
       state,
       _.update(_, "energy", _.pipe(_.rest, _.toArray)),
-      _.updateIn(_, ["occupants", 0], function (hero) {
+      _.updateIn(_, ["occupants", HERO], function (hero) {
         const { earned } = hero;
         const base = earned[attribute];
         const value = base + increase;
