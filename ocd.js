@@ -1,4 +1,5 @@
 import _ from "./libs/atomic_/core.js";
+import $ from "./libs/atomic_/shell.js";
 import {add, paths} from "./libs/paths.js";
 export { default as paths } from "./libs/paths.js";
 import * as eff from "./libs/effects.js";
@@ -71,7 +72,20 @@ export function act(action){
     case "move":
       return _.pipe(
         validate(action),
-        move(details));
+        move(details),
+        closeAdventurerPhase);
+
+    case "monster-move":
+      return _.pipe(
+        validate(action),
+        monsterMove(details),
+        closeMonsterMovementPhase);
+
+    case "attack":
+      return _.pipe(
+        validate(action),
+        monsterAttack(details),
+        closeMonsterAttackPhase);
   }
 }
 
@@ -87,18 +101,40 @@ function assignments(state){
 
 function closeEnergyPhase(state){
   const acts = _.chain(state, assignments, _.seq);
-  return _.chain(state, acts ? _.assoc(_, "actions", acts) : beginAdventurePhase);
+  return _.chain(state, acts ? _.assoc(_, "actions", acts) : beginAdventurerPhase);
 }
 
-function beginAdventurePhase(state){
+function beginAdventurerPhase(state){
   return _.chain(state,
-    _.assoc(_, "phase", "adventure"),
-    closeAdventurePhase);
+    _.assoc(_, "phase", "adventurer"),
+    closeAdventurerPhase);
 }
 
-function closeAdventurePhase(state){
-  const acts = adventures(state);
-  return _.assoc(state, "actions", acts);
+function closeAdventurerPhase(state){
+  const acts = _.chain(state, adventures, _.seq);
+  return _.chain(state, acts ? _.assoc(_, "actions", acts) : beginMonsterMovementPhase);
+}
+
+function beginMonsterMovementPhase(state){
+  return _.chain(state,
+    _.assoc(_, "phase", "monster movement"),
+    closeMonsterMovementPhase);
+}
+
+function closeMonsterMovementPhase(state){
+  const acts = _.chain(state, monsterMoves, _.seq);
+  return _.chain(state, acts ? _.assoc(_, "actions", acts) : beginMonsterAttackPhase);
+}
+
+function beginMonsterAttackPhase(state){
+  return _.chain(state,
+    _.assoc(_, "phase", "monster attack"),
+    closeMonsterAttackPhase);
+}
+
+function closeMonsterAttackPhase(state){
+  const acts = _.chain(state, monsterAttacks, _.seq);
+  return _.chain(state, acts ? _.assoc(_, "actions", acts) : _.pipe(reset, beginEnergyPhase));
 }
 
 function monster(type, health, speed, attack, defense, range) {
@@ -383,7 +419,7 @@ export function monsterMoves(state){
     return _.chain(track(occupant, state), $.see("tracked"), dests, _.map(function(dest){
       const route = _.first(paths(source, dest, dungeon));
       const type = "monster-move";
-      const details = {occupant, source, route, dest};
+      const details = {occupant, source, dest}; //TODO add route?
       return {type, details};
     }, _));
   }, _), _.toArray);
@@ -462,10 +498,10 @@ function strikes(friend = isHero) {
     const attackers = uniq(attacks, "attacker");
     const defenders = uniq(attacks, "defender");
     const type = "attack";
-    return _.chain(defenders, _.mapa(function(defender){
+    return friend === !isMonster || !state.attacked ? _.chain(defenders, _.mapa(function(defender){
       const details = {attackers, defender};
       return {type, details};
-    }, _), _.seq);
+    }, _), _.seq) : null;
   }
 }
 
