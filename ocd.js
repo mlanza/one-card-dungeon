@@ -13,16 +13,124 @@ const isHero = _.eq(HERO, _);
 const isMonster = _.notEq(HERO, _);
 
 export function level(level = 1, h = hero()) {
-  const m = monster("spider", 2, 5, 4, 4, 3);
+  const s = monster("spider"  , 2, 5, 4, 4, 3);
+  const k = monster("skeleton", 2, 4, 5, 4, 4);
+  const t = monster("troll"   , 5, 3, 7, 7, 2);
+  const d = monster("dragon"  , 5, 5, 5, 5, 5);
   const v = null; //vacant
-  const occupants = [h, m, m];
-  const dungeon = [
-    [v, v, v, 1, v],
-    [v, v, v, X, v],
-    [v, v, v, v, 2],
-    [v, X, v, X, v],
-    [H, v, v, v, v],
-  ];
+
+  const levels = [{
+    dungeon: [ //1
+      [v, v, v, 1, v],
+      [v, v, v, X, v],
+      [v, v, v, v, 2],
+      [v, X, v, X, v],
+      [0, v, v, v, v],
+    ],
+    occupants: [h, s, s]
+  }, {
+    dungeon: [ //2
+      [v, v, 2, v, v],
+      [1, v, v, v, v],
+      [X, v, v, X, v],
+      [v, v, v, X, v],
+      [v, v, v, v, 0],
+    ],
+    occupants: [h, k, k]
+  }, {
+    dungeon: [ //3
+      [v, v, v, v, v],
+      [v, X, v, X, 1],
+      [v, v, v, v, v],
+      [v, X, v, v, v],
+      [0, v, v, v, v],
+    ],
+    occupants: [h, t]
+  },{
+    dungeon: [ //4
+      [v, 1, v, v, v],
+      [v, X, v, v, v],
+      [v, X, v, v, X],
+      [v, v, v, v, v],
+      [v, v, v, v, 0],
+    ],
+    occupants: [h, d]
+  },{
+    dungeon: [ //5
+      [v, 1, v, v, v],
+      [v, v, v, X, 2],
+      [v, v, v, v, v],
+      [v, X, v, X, v],
+      [0, v, v, v, 3],
+    ],
+    occupants: [h, s, s, s]
+  }, {
+    dungeon: [ //6
+      [v, 1, v, v, v],
+      [v, 2, v, v, v],
+      [X, v, v, X, v],
+      [v, v, v, X, v],
+      [3, v, v, v, 0],
+    ],
+    occupants: [h, k, k, k]
+  }, { //7
+    dungeon: [
+      [v, v, v, v, v],
+      [v, X, 1, X, v],
+      [v, v, v, v, v],
+      [v, X, v, v, 2],
+      [0, v, v, v, v],
+    ],
+    occupants: [h, t, t]
+  }, {
+    dungeon: [ //8
+      [v, v, v, 1, v],
+      [v, X, v, v, v],
+      [v, X, v, v, X],
+      [v, v, v, v, v],
+      [v, 2, v, v, 0],
+    ],
+    occupants: [h, d, d]
+  }, {
+    dungeon: [ //9
+      [1, v, v, v, v],
+      [v, v, v, X, v],
+      [v, v, 2, v, v],
+      [v, X, v, X, v],
+      [0, v, 3, v, v],
+    ],
+    occupants: [h, s, s, s]
+  }, {
+    dungeon: [ //10
+      [v, v, v, v, v],
+      [v, v, 3, v, v],
+      [X, 2, v, X, v],
+      [1, v, v, X, v],
+      [v, v, v, v, 0],
+    ],
+    occupants: [h, k, k, k]
+  }, {
+    dungeon: [ //11
+      [v, 1, v, 2, v],
+      [v, X, v, X, v],
+      [v, v, v, v, 3],
+      [v, X, v, v, v],
+      [0, v, v, v, v],
+    ],
+    occupants: [h, t, t, t]
+  },{
+    dungeon: [ //12
+      [v, v, v, v, v],
+      [1, X, 2, v, v],
+      [v, X, v, v, X],
+      [3, v, v, v, v],
+      [v, v, v, v, 0],
+    ],
+    occupants: [h, d, d, d]
+  }];
+
+  const {dungeon, occupants} = _.get(levels, level - 1);
+
   return _.chain({ level, dungeon, occupants }, reset, beginEnergyPhase);
 }
 
