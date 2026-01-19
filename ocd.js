@@ -190,35 +190,33 @@ function clear(dungeon){
   }, dungeon);
 }
 
-export function moves(occupant) {
-  return function (state) {
-    const entity = _.get(state.occupants, occupant);
-    const { speed } = entity;
-    return _.chain(coord(occupant, state), (coord) => adjacencies(coord, state), _.filtera(function (meta) {
-      return meta.speed <= speed && meta.speed !== 0 && meta.what == null;
-    }, _), _.mapa(function ({ offset, speed }) {
-      const type = "move";
-      const details = { occupant, offset, speed };
-      return { type, details };
-    }, _));
-  };
+function moves(state) {
+  const hero = _.get(state.occupants, HERO);
+  const { speed } = hero;
+  return _.chain(coord(HERO, state), (coord) => adjacencies(coord, state), _.filtera(function (meta) {
+    return meta.speed <= speed && meta.speed !== 0 && meta.what == null;
+  }, _), _.mapa(function ({ offset, speed }) {
+    const type = "move";
+    const details = { offset, speed };
+    return { type, details };
+  }, _));
 }
 
 export function move(details) {
-  const { occupant, offset, speed } = details;
+  const { offset, speed } = details;
   return function (state) {
     const found = _.chain(state,
-      moves(occupant),
+      moves,
       _.detect(_.pipe(_.get(_, "details"), _.eq(details, _)), _));
     if (!found){
       throw new Error(`Invalid move.`);
     }
-    const from = coord(occupant, state);
+    const from = coord(HERO, state);
     const to = add(from, offset);
     return _.chain(state,
       _.assocIn(_, ["dungeon", ...from], null),
-      _.assocIn(_, ["dungeon", ...to], occupant),
-      _.updateIn(_, ["occupants", occupant, "speed"], _.subtract(_, speed)));
+      _.assocIn(_, ["dungeon", ...to], HERO),
+      _.updateIn(_, ["occupants", HERO, "speed"], _.subtract(_, speed)));
   }
 }
 
@@ -298,7 +296,7 @@ export function teleport(occupant, coord){ //for testing purposes
   }
 }
 
-export function aggress({occupant, source, dest}){
+export function monsterMove({occupant, source, dest}){
   return function(state){
     return _.chain(state,
       _.update(_, "moved", _.conj(_, occupant)),
@@ -307,13 +305,13 @@ export function aggress({occupant, source, dest}){
   }
 }
 
-export function aggressions(state){
+export function monsterMoves(state){
   const {dungeon} = state;
   return _.maybe(state, closestMonsters, _.mapcat(function(occupant){
     const source = where(occupant, dungeon);
     return _.chain(track(occupant, state), $.see("tracked"), dests, _.map(function(dest){
       const route = _.first(paths(source, dest, dungeon));
-      const type = "aggress";
+      const type = "monster-move";
       const details = {occupant, source, route, dest};
       return {type, details};
     }, _));
@@ -410,7 +408,7 @@ export function adventure(command){
   return action(details);
 }
 
-export const adventures = _.comp(_.toArray, _.spread(_.concat), _.juxt(attacks, moves(HERO)));
+export const adventures = _.comp(_.toArray, _.spread(_.concat), _.juxt(attacks, moves));
 
 function dim(grid){
   const height = _.count(grid);

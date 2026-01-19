@@ -12,9 +12,9 @@ $.swap($state, o.energize(eff.rolling(4, 5, 6)));
 $.swap($state, o.assignEnergy("speed"));
 $.swap($state, o.assignEnergy("attack"));
 $.swap($state, o.assignEnergy("defense"));
-$.swap($state, o.move({occupant: 0, offset: [0, 1], speed: 2}))
-$.swap($state, o.move({occupant: 0, offset: [0, 1], speed: 2}))
-$.swap($state, o.aggress({occupant: 2, source: [2, 4], dest: [3, 2]}));
-$.swap($state, o.aggress({occupant: 1, source: [0, 3], dest: [2, 4]}));
+$.swap($state, o.move({offset: [0, 1], speed: 2}))
+$.swap($state, o.move({offset: [0, 1], speed: 2}))
+$.swap($state, o.monsterMove({occupant: 2, source: [2, 4], dest: [3, 2]}));
+$.swap($state, o.monsterMove({occupant: 1, source: [0, 3], dest: [2, 4]}));
 
 cmd();
