@@ -22,7 +22,8 @@ export function level(level, h = hero()) {
     [H, _, _, _, _],
   ];
   const moved = [];
-  return { dungeon, occupants, moved };
+  const attacked = null;
+  return { dungeon, occupants, moved, attacked };
 }
 
 export function init() {
@@ -400,6 +401,21 @@ function strikes(friend = isHero) {
 
 export const attacks = strikes(isHero);
 export const monsterAttacks = strikes(isMonster);
+
+export function monsterAttack({attackers, defender}){
+  return function(state){
+    const {occupants} = state;
+    const attack = _.reduce(function(total, occupant){
+      const {attack} = _.get(occupants, occupant);
+      return total + attack;
+    }, 0, attackers);
+    const {defense} = _.get(occupants, defender);
+    const damage = Math.round(attack / defense);
+    return _.chain(state,
+      _.assoc(_, "attacked", attackers),
+      _.updateIn(_, ["occupants", defender, "health"], _.dec(_, damage)));
+  }
+}
 
 export function adventure(command){
   const actions = {move, attack};
