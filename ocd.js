@@ -33,7 +33,8 @@ const beginEnergyPhase = _.pipe(
 const reset = _.pipe(
   _.assoc(_, "unassigned", ["speed", "attack", "defense"]),
   _.assoc(_, "moved", []),
-  _.assoc(_, "attacked", null));
+  _.assoc(_, "attacked", null),
+  _.assoc(_, "damage", null));
 
 export function init() {
   return level(1);
@@ -508,14 +509,6 @@ function strikes(friend = isHero) {
 export const attacks = strikes(isHero);
 export const monsterAttacks = strikes(isMonster);
 
-function inflict(damage){
-  return _.comp(_.clamp(_, 0, Infinity), _.dec(_, damage));
-}
-
-const takeOutTheDead = _.update(_, "occupants", _.filtera({health}){
-  return health <= 0;
-}, _));
-
 export function attack({attackers, defender}){
   return function(state){
     const {occupants} = state;
@@ -527,7 +520,10 @@ export function attack({attackers, defender}){
     const damage = Math.round(attack / defense);
     return _.chain(state,
       _.assoc(_, "attacked", attackers),
-      _.updateIn(_, ["occupants", defender, "health"], inflict(damage)));
+      _.assoc(_, "damage", damage),
+      _.updateIn(_, ["occupants", defender, "health"], function(health){
+        return _.clamp(health - damage, 0, Infinity);
+      }));
   }
 }
 
