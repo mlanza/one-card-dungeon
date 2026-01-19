@@ -24,8 +24,8 @@ main {
 }
 h1 {
   margin: 15px 0 0;
-  font-family: "Press Start 2P";
-  font-weight: 300;
+  font-family: "Press Start 2P", system-ui;
+  font-weight: 400;
   font-size: 1.5em;
   word-spacing: -.40em;
 }
