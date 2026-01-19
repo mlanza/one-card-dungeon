@@ -22,6 +22,49 @@ main {
   margin: 0 auto;
   text-align: center;
 }
+#occupants {
+  height: 368px;
+  width: 368px;
+  position: absolute;
+  top: 154px;
+  left: 31px;
+  border: solid 1px transparent;
+}
+#occupants img {
+  position: absolute;
+  height: 70px;
+  width: 70px;
+}
+#occupants img[data-row='0'] {
+  top: 0;
+}
+#occupants img[data-row='1'] {
+  top: 75px;
+}
+#occupants img[data-row='2'] {
+  top: 150px;
+}
+#occupants img[data-row='3'] {
+  top: 225px;
+}
+#occupants img[data-row='4'] {
+  top: 300px;
+}
+#occupants img[data-col='0'] {
+  left: 0;
+}
+#occupants img[data-col='1'] {
+  left: 75px;
+}
+#occupants img[data-col='2'] {
+  left: 150px;
+}
+#occupants img[data-col='3'] {
+  left: 225px;
+}
+#occupants img[data-col='4'] {
+  left: 300px;
+}
 h1 {
   margin: 15px 0 0;
   font-family: "Press Start 2P", system-ui;

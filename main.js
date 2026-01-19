@@ -1,11 +1,25 @@
 import _ from "./libs/atomic_/core.js";
 import $ from "./libs/atomic_/shell.js";
+import dom from "./libs/atomic_/dom.js";
 import * as eff from "./libs/effects.js";
 import { reg, cmd } from "./libs/cmd.js";
 import * as o from "./ocd.js";
 
+const img = dom.tag("img");
+const occ = dom.sel1("#occupants");
+
 const $state = $.atom(o.init());
 $.sub($state, _.comp(console.log, o.render));
+$.sub($state, _.map(o.positions), function(positions){
+  dom.html(occ, null);
+  $.each(function({id, occupant, coord}){
+    const {health} = occupant;
+    const [row, col] = coord;
+    const src = `./images/${id == 0 ? "hero" : "monster"}/${health}.svg`;
+    const ident = `occupant-${id}`;
+    health && dom.append(occ, img({id: ident, src, "data-row": row, "data-col": col}));
+  }, positions);
+})
 reg({ $state, o });
 
 $.swap($state, o.act({type: "allot-energy", details: {rolling: [4,5,6]}}));

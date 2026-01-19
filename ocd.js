@@ -570,6 +570,16 @@ function track(monster, {dungeon, occupants}){
   }, ranked);
 }
 
+export function positions({dungeon, occupants}){
+  return _.chain(dungeon, _.reducekv(function(memo, r, row){
+    return _.reducekv(function(memo, c, id){
+      const coord = [r, c];
+      const occupant = _.get(occupants, id);
+      return _.isInt(id) ? _.conj(memo, {id, occupant, coord}) : memo;
+    }, memo, row);
+  }, [], _), _.sort(_.asc(_.get(_, "id")), _));
+}
+
 export function render({dungeon}){
   return _.chain(dungeon, _.mapa(function(row){
     return _.str(..._.mapa(function(cell){
