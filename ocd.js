@@ -67,6 +67,11 @@ export function act(action){
         validate(action),
         assignEnergy(details),
         closeEnergyPhase);
+
+    case "move":
+      return _.pipe(
+        validate(action),
+        move(details));
   }
 }
 
