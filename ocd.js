@@ -12,7 +12,7 @@ export const X = WALL;
 const isHero = _.eq(HERO, _);
 const isMonster = _.notEq(HERO, _);
 
-export function level(level, h = hero()) {
+export function level(level = 1, h = hero()) {
   const m = monster("spider", 2, 5, 4, 4, 3);
   const v = null; //vacant
   const occupants = [h, m, m];
@@ -23,7 +23,7 @@ export function level(level, h = hero()) {
     [v, X, v, X, v],
     [H, v, v, v, v],
   ];
-  return _.chain({ dungeon, occupants }, reset, beginEnergyPhase);
+  return _.chain({ level, dungeon, occupants }, reset, beginEnergyPhase);
 }
 
 const beginEnergyPhase = _.pipe(
@@ -51,7 +51,7 @@ function validate(action){
     if (!found) {
       throw new Error(`Invalid action selected.`);
     }
-    return state;
+    return _.assoc(state, "act", action);
   }
 }
 
