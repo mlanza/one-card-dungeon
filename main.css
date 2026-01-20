@@ -3,7 +3,7 @@
 body {
   background-color: #36454F;
   color: white;
-  padding: 0;
+  padding: 5px;
 }
 div.dungeon[data-level='1'] img.b-side {
   display: none;
@@ -15,57 +15,56 @@ main {
   background-color: black;
   border-radius: 1em;
   box-shadow: 14px 14px 12px rgba(0, 0, 0, 0.25);
-  scale: .9;
-  width: 27em;
-  height: 45em;
+  scale: 1;
+  width: 432px;
+  height: 732px;
   border: solid 1px white;
   margin: 0 auto;
   text-align: center;
 }
 #occupants {
-  height: 368px;
-  width: 368px;
+  height: 370px;
+  width: 370px;
   position: absolute;
   top: 154px;
   left: 31px;
-  border: solid 1px transparent;
 }
 #occupants img {
-  margin-top: -11px;
-  margin-left: -11px;
+  margin-top: 0;
+  margin-left: 0;
   position: absolute;
-  height: 90px;
-  width: 90px;
+  height: 74px;
+  width: 74px;
 }
 #occupants img[data-row='0'] {
   top: 0;
 }
 #occupants img[data-row='1'] {
-  top: 75px;
+  top: 74px;
 }
 #occupants img[data-row='2'] {
   top: 150px;
 }
 #occupants img[data-row='3'] {
-  top: 225px;
+  top: 222px;
 }
 #occupants img[data-row='4'] {
-  top: 300px;
+  top: 297px;
 }
 #occupants img[data-col='0'] {
   left: 0;
 }
 #occupants img[data-col='1'] {
-  left: 75px;
+  left: 74px;
 }
 #occupants img[data-col='2'] {
-  left: 150px;
+  left: 148px;
 }
 #occupants img[data-col='3'] {
-  left: 225px;
+  left: 222px;
 }
 #occupants img[data-col='4'] {
-  left: 300px;
+  left: 297px;
 }
 h1 {
   margin: 15px 0 0;

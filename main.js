@@ -15,7 +15,7 @@ $.sub($state, _.map(o.positions), function(positions){
   $.each(function({id, occupant, coord}){
     const {health} = occupant;
     const [row, col] = coord;
-    const src = `./images/${id == 0 ? "hero" : "monster"}/${health}.svg`;
+    const src = `./images/${id == 0 ? "hero" : "monster"}/${health}.png`;
     const ident = `occupant-${id}`;
     health && dom.append(occ, img({id: ident, src, "data-row": row, "data-col": col}));
   }, positions);
