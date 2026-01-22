@@ -179,10 +179,15 @@ export function act(action){
         closeEnergyPhase);
 
     case "move":
-    case "pass":
       return _.pipe(
         validate(action),
         move(details),
+        closeAdventurerPhase);
+
+    case "pass":
+      return _.pipe(
+        validate(action),
+        pass(),
         closeAdventurerPhase);
 
     case "monster-move":
@@ -416,9 +421,19 @@ function moves(state) {
     const type = "move";
     const details = { offset, speed };
     return { type, details };
-  }, _), function(moves){
-    return _.seq(moves) ? _.conj(moves, {type: "pass", details: {offset: [0, 0], speed: Infinity}}) : moves;
-  });
+  }, _));
+}
+
+export function pass(){
+  return function (state) {
+    const found = _.chain(state,
+      adventures,
+      _.detect(_.pipe(_.get(_, "type"), _.eq("pass", _)), _));
+    if (!found){
+      throw new Error(`Invalid move.`);
+    }
+    return _.updateIn(state, ["occupants", HERO, "speed"], _.comp(nonneg, _.subtract(_, Infinity)));
+  }
 }
 
 export function move(details) {
@@ -676,7 +691,11 @@ export function adventure(command){
   return action(details);
 }
 
-export const adventures = _.comp(_.toArray, _.spread(_.concat), _.juxt(attacks, moves));
+export const adventures = _.comp(
+  _.branch(_.seq, _.conj(_, {type: "pass"}), _.identity),
+  _.toArray,
+  _.spread(_.concat),
+  _.juxt(attacks, moves));
 
 function dim(grid){
   const height = _.count(grid);

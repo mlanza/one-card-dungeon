@@ -36,6 +36,6 @@ $.swap($state, o.act({type: "assign-energy", details: {attribute: "speed", die: 
 $.swap($state, o.act({type: "assign-energy", details: {attribute: "defense", die: 5}}));
 $.swap($state, o.act({type: "assign-energy", details: {attribute: "attack", die: 6}}));
 $.swap($state, o.act({type: "attack", details: {attackers: [0], defender: 2}}));
-$.swap($state, o.act({type: "pass", details: {offset: [0, 0], speed: Infinity}}));
+$.swap($state, o.act({type: "pass"}));
 
 cmd();
