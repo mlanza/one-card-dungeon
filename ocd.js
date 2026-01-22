@@ -580,11 +580,16 @@ export function positions({dungeon, occupants}){
   }, [], _), _.sort(_.asc(_.get(_, "id")), _));
 }
 
-export function render({dungeon}){
+export function render({dungeon, occupants}){
+  function visible(cell){
+    if (cell == null) {
+      return ".";
+    }
+    const occupant = _.get(occupants, cell);
+    return !occupant || occupant.health > 0 ? cell : "."
+  }
   return _.chain(dungeon, _.mapa(function(row){
-    return _.str(..._.mapa(function(cell){
-      return cell == null ? "." : cell;
-    }, row));
+    return _.str(..._.mapa(visible, row));
   }, _), _.join("\n", _));
 }
 
@@ -592,10 +597,14 @@ export function canAttack(attacker, defender, state){
   const {dungeon, occupants} = state;
   const source = where(attacker, dungeon);
   const target = where(defender, dungeon);
-  const range = _.chain(_.get(occupants, attacker), skill("range"));
-  const distance = _.chain(los(source, target, dungeon), _.first, dist);
-  const able = distance && distance <= range;
-  return able ? {attacker, defender, range, distance} : null;
+  if (source && target) {
+    const range = _.chain(_.get(occupants, attacker), skill("range"));
+    const distance = _.chain(los(source, target, dungeon), _.first, dist);
+    const able = distance && distance <= range;
+    return able ? {attacker, defender, range, distance} : null;
+  } else {
+    return null;
+  }
 }
 
 function strikes(friend = isHero) {
@@ -621,6 +630,22 @@ function strikes(friend = isHero) {
 export const attacks = strikes(isHero);
 export const monsterAttacks = strikes(isMonster);
 
+function takeOutTheDead(state){
+  const {dungeon, occupants} = state;
+  const newlyDead = _.detectIndex(function(occupant){
+   const {health, spot}  = occupant;
+   return health < 1 && !spot;
+  }, occupants);
+  if (newlyDead) {
+    const spot = where(newlyDead, dungeon);
+    return _.chain(state,
+      _.assocIn(_, ["occupants", newlyDead, "spot"], spot), //where they fell, if for UI purposes
+      _.update(_, "dungeon", without(_, spot)));
+  }
+  return state;
+}
+
+
 export function attack({attackers, defender}){
   return function(state){
     const {occupants} = state;
@@ -635,7 +660,8 @@ export function attack({attackers, defender}){
       _.assoc(_, "damage", damage),
       _.updateIn(_, ["occupants", defender, "health"], function(health){
         return _.clamp(health - damage, 0, Infinity);
-      }));
+      }),
+      takeOutTheDead);
   }
 }
 
