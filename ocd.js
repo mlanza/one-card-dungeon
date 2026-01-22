@@ -14,7 +14,7 @@ const isMonster = _.notEq(HERO, _);
 
 export function level(level = 1, h = hero()) {
   const s = monster("spider"  , 2, 5, 4, 4, 3);
-  const k = monster("skeleton", 2, 4, 5, 4, 4);
+  const k = monster("skeleton", 3, 4, 5, 4, 4);
   const t = monster("troll"   , 5, 3, 7, 7, 2);
   const d = monster("dragon"  , 5, 5, 5, 5, 5);
   const v = null; //vacant
