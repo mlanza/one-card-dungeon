@@ -677,9 +677,7 @@ export function attack({attackers, defender}){
     return _.chain(state,
       _.assoc(_, "attacked", attackers),
       _.assoc(_, "damage", damage),
-      _.updateIn(_, ["occupants", defender, "health"], function(health){
-        return nonneg(health - damage);
-      }),
+      _.updateIn(_, ["occupants", defender, "health"], _.comp(nonneg, _.subtract(_, damage))),
       takeOutTheDead);
   }
 }
