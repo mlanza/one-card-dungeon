@@ -471,9 +471,7 @@ function uniq(items, key){
   return _.chain(items, _.mapa(_.get(_, key), _), _.set, _.toArray);
 }
 
-export function range(source, target, dungeon){
-  return _.chain(paths(source, target, dungeon), cheapest, _.first, dist);
-}
+export const range = _.pipe(paths, cheapest, _.first, dist);
 
 export function closestMonsters(state){
   const {occupants, dungeon, moved} = state;
