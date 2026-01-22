@@ -179,6 +179,7 @@ export function act(action){
         closeEnergyPhase);
 
     case "move":
+    case "pass":
       return _.pipe(
         validate(action),
         move(details),
@@ -415,7 +416,9 @@ function moves(state) {
     const type = "move";
     const details = { offset, speed };
     return { type, details };
-  }, _));
+  }, _), function(moves){
+    return _.seq(moves) ? _.conj(moves, {type: "pass", details: {offset: [0, 0], speed: Infinity}}) : moves;
+  });
 }
 
 export function move(details) {
@@ -432,7 +435,7 @@ export function move(details) {
     return _.chain(state,
       _.assocIn(_, ["dungeon", ...from], null),
       _.assocIn(_, ["dungeon", ...to], HERO),
-      _.updateIn(_, ["occupants", HERO, "speed"], _.subtract(_, speed)));
+      _.updateIn(_, ["occupants", HERO, "speed"], _.comp(nonneg, _.subtract(_, speed))));
   }
 }
 
@@ -476,11 +479,13 @@ export function closestMonsters(state){
   const {occupants, dungeon, moved} = state;
   const monsters = _.chain(team(isMonster, occupants), _.remove(_.includes(moved, _), _), _.toArray);
   const target = where(HERO, dungeon);
-  const stats = _.mapa(function(monster){
-    const source = where(monster, dungeon);
-    const distance = range(source, target, dungeon);
-    return {distance, monster};
-  }, monsters);
+  const stats = _.chain(monsters,
+    _.mapa(function(monster){
+      const source = where(monster, dungeon);
+      const distance = source ? range(source, target, dungeon) : null;
+      return {distance, monster, source};
+    }, _),
+    _.filtera(_.get(_, "source"), _));
   const distance = _.maybe(stats, _.seq, _.mapa(_.get(_, "distance"), _), _.spread(_.min));
   return _.maybe(stats, _.seq, _.filter(_.comp(_.eq(distance, _), _.get(_, "distance")), _), _.mapa(_.get(_, "monster"), _));
 }
@@ -645,6 +650,7 @@ function takeOutTheDead(state){
   return state;
 }
 
+const nonneg = _.clamp(_, 0, Infinity);
 
 export function attack({attackers, defender}){
   return function(state){
@@ -659,7 +665,7 @@ export function attack({attackers, defender}){
       _.assoc(_, "attacked", attackers),
       _.assoc(_, "damage", damage),
       _.updateIn(_, ["occupants", defender, "health"], function(health){
-        return _.clamp(health - damage, 0, Infinity);
+        return nonneg(health - damage);
       }),
       takeOutTheDead);
   }
