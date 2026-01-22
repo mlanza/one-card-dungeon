@@ -432,7 +432,9 @@ export function pass(){
     if (!found){
       throw new Error(`Invalid move.`);
     }
-    return _.updateIn(state, ["occupants", HERO, "speed"], _.comp(nonneg, _.subtract(_, Infinity)));
+    return _.chain(state,
+      _.assoc(_, "attacked", [HERO]), //effectively a decision to not attack
+      _.updateIn(_, ["occupants", HERO, "speed"], _.comp(nonneg, _.subtract(_, Infinity))));
   }
 }
 
