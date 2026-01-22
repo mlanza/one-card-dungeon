@@ -141,6 +141,7 @@ const beginEnergyPhase = _.pipe(
 const reset = _.pipe(
   _.assoc(_, "unassigned", ["speed", "attack", "defense"]),
   _.assoc(_, "moved", []),
+  _.assoc(_, "passed", null),
   _.assoc(_, "attacked", null),
   _.assoc(_, "damage", null));
 
@@ -232,6 +233,7 @@ function closeAdventurerPhase(state){
 
 function beginMonsterMovementPhase(state){
   return _.chain(state,
+    _.assoc(_, "attacked", null),
     _.assoc(_, "phase", "monster movement"),
     closeMonsterMovementPhase);
 }
@@ -433,7 +435,7 @@ export function pass(){
       throw new Error(`Invalid move.`);
     }
     return _.chain(state,
-      _.assoc(_, "attacked", [HERO]), //effectively a decision to not attack
+      _.assoc(_, "passed", true),
       _.updateIn(_, ["occupants", HERO, "speed"], _.comp(nonneg, _.subtract(_, Infinity))));
   }
 }
@@ -480,7 +482,7 @@ function without(dungeon, ...targets){
 
 function team(how, occupants){
   return _.reducekv(function(memo, idx, occupant){
-    return how(idx) && occupant ? _.conj(memo, idx) : memo;
+    return how(idx) && occupant && occupant.health > 0 ? _.conj(memo, idx) : memo;
   }, [], occupants);
 }
 
@@ -539,7 +541,7 @@ export function monsterMoves(state){
   const {dungeon} = state;
   return _.maybe(state, closestMonsters, _.mapcat(function(occupant){
     const source = where(occupant, dungeon);
-    return _.chain(track(occupant, state), $.see("tracked"), dests, _.map(function(dest){
+    return _.chain(track(occupant, state), /*$.see("tracked"),*/ dests, _.map(function(dest){
       const route = _.first(paths(source, dest, dungeon));
       const type = "monster-move";
       const details = {occupant, source, dest}; //TODO add route?
@@ -640,7 +642,7 @@ function strikes(friend = isHero) {
     const attackers = uniq(attacks, "attacker");
     const defenders = uniq(attacks, "defender");
     const type = "attack";
-    return friend === !isMonster || !state.attacked ? _.chain(defenders, _.mapa(function(defender){
+    return (friend === isHero && !state.passed) || !state.attacked ? _.chain(defenders, _.mapa(function(defender){
       const details = {attackers, defender};
       return {type, details};
     }, _), _.seq) : null;
