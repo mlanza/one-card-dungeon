@@ -139,6 +139,7 @@ const beginEnergyPhase = _.pipe(
   _.assoc(_, "actions", [{type: "allot-energy", details: {rolling: [4, 5, 6]}}]));
 
 const reset = _.pipe(
+  _.assoc(_, "status", "adventuring"),
   _.assoc(_, "unassigned", ["speed", "attack", "defense"]),
   _.assoc(_, "moved", []),
   _.assoc(_, "passed", null),
@@ -201,7 +202,8 @@ export function act(action){
       return _.pipe(
         validate(action),
         attack(details),
-        _.eq(details.defender, HERO) ? closeMonsterAttackPhase : closeAdventurerPhase);
+        _.eq(details.defender, HERO) ? closeMonsterAttackPhase : closeAdventurerPhase,
+        handleOutcomes);
   }
 }
 
@@ -252,6 +254,45 @@ function beginMonsterAttackPhase(state){
 function closeMonsterAttackPhase(state){
   const acts = _.chain(state, monsterAttacks, _.seq);
   return _.chain(state, acts ? _.assoc(_, "actions", acts) : _.pipe(reset, beginEnergyPhase));
+}
+
+const skills = ["speed", "attack", "defense", "range"];
+
+function beginEndOfLevelPhase(state){
+  const acts = _.chain(skills, _.mapa(function(skill){
+    const type = "upgrade";
+    const details = {skill};
+    return {type, details};
+  }, _), _.conj(_, {type: "heal"}));
+  return _.chain(state, _.assoc(_, "actions", acts), _.assoc(_, "phase", "end of level"));
+}
+
+function handleOutcomes(state){
+  if (defeat(state)) {
+    return _.assoc(state, "status", "defeat");
+  } else if (victory(state)){
+    const {level} = state;
+    if (level === 12) {
+      return _.assoc(state, "status", "victory");
+    } else {
+      return beginEndOfLevelPhase(state);
+    }
+  } else {
+    return state;
+  }
+}
+
+function defeat({occupants}){
+  const hero = _.get(occupants, HERO);
+  const {health} = hero;
+  return health < 1;
+}
+
+function victory({occupants}){
+  const foe = _.chain(occupants, _.rest, _.detect(function({health}){
+    return health > 0;
+  }, _));
+  return !foe;
 }
 
 function monster(type, health, speed, attack, defense, range) {
