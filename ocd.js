@@ -702,7 +702,7 @@ export function canAttack(attacker, defender, state){
 function strikes(friend = isHero) {
   const foe = _.complement(friend);
   return function (state) {
-    const { occupants, dungeon } = state;
+    const { occupants } = state;
     const friends = team(friend, occupants);
     const foes = team(foe, occupants);
     const attacks = _.chain(
@@ -712,7 +712,7 @@ function strikes(friend = isHero) {
     const attackers = uniq(attacks, "attacker");
     const defenders = uniq(attacks, "defender");
     const type = "attack";
-    return (friend === isHero && !state.passed) || !state.attacked ? _.chain(defenders, _.mapa(function(defender){
+    return (friend === isHero && !state.passed && !state.attacked) || !state.attacked ? _.chain(defenders, _.mapa(function(defender){
       const details = {attackers, defender};
       return {type, details};
     }, _), _.seq) : null;
