@@ -13,6 +13,7 @@ div.dungeon[data-level='1'] img.a-side {
 }
 main {
   background-color: black;
+
   border-radius: 1em;
   box-shadow: 14px 14px 12px rgba(0, 0, 0, 0.25);
   scale: 1;
@@ -28,6 +29,20 @@ main {
   position: absolute;
   top: 154px;
   left: 31px;
+}
+#dungeon {
+  margin-top: 0;
+  margin-left: 0;
+  position: absolute;
+  width: 432px;
+  height: 585px;
+  background-repeat: no-repeat;
+  background-image: url(./images/a-side.webp);
+  border: solid 1px greenyellow;
+}
+#dungeon[data-level='2'] {
+  background-image: url(./images/b-side.webp);
+  transform: rotate(180deg);
 }
 #occupants img {
   margin-top: 0;

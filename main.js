@@ -10,15 +10,17 @@ const occ = dom.sel1("#occupants");
 
 const $state = $.atom(o.init());
 $.sub($state, _.comp(console.log, o.render));
-$.sub($state, _.map(o.positions), function(positions){
+$.sub($state, function(state){
+  const {level} = state;
+  dom.attr(dom.sel1("#dungeon"), "data-level", level);
   dom.html(occ, null);
-  $.each(function({id, occupant, coord}){
+  _.chain(state, o.positions, $.each(function({id, occupant, coord}){
     const {health} = occupant;
     const [row, col] = coord;
     const src = `./images/${id == 0 ? "hero" : "monster"}/${health}.png`;
     const ident = `occupant-${id}`;
     health && dom.append(occ, img({id: ident, src, "data-row": row, "data-col": col}));
-  }, positions);
+  }, _));
 })
 reg({ $state, o });
 
