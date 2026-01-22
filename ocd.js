@@ -135,6 +135,9 @@ export function level(level = 1, h = hero()) {
 }
 
 const beginEnergyPhase = _.pipe(
+  _.dissocIn(_, ["occupants", HERO, "speed"]),
+  _.dissocIn(_, ["occupants", HERO, "defense"]),
+  _.dissocIn(_, ["occupants", HERO, "attack"]),
   _.assoc(_, "phase", "energy"),
   _.assoc(_, "actions", [{type: "allot-energy", details: {rolling: [4, 5, 6]}}]));
 
@@ -210,6 +213,12 @@ export function act(action){
         validate(action),
         heal(),
         descend);
+
+    case "upgrade":
+      return _.pipe(
+        validate(action),
+        upgrade(details),
+        descend);
   }
 }
 
@@ -275,6 +284,10 @@ function beginEndOfLevelPhase(state){
 
 function heal(){
   return _.assocIn(_, ["occupants", HERO, "health"], 6);
+}
+
+function upgrade({skill}){
+  return _.updateIn(_, ["occupants", HERO, "earned", skill], _.inc);
 }
 
 function descend(state){
