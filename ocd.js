@@ -145,9 +145,9 @@ const reset = _.pipe(
   _.assoc(_, "status", "adventuring"),
   _.assoc(_, "unassigned", ["speed", "attack", "defense"]),
   _.assoc(_, "moved", []),
-  _.assoc(_, "passed", null),
-  _.assoc(_, "attacked", null),
-  _.assoc(_, "damage", null));
+  _.dissoc(_, "passed"),
+  _.dissoc(_, "attacked"),
+  _.dissoc(_, "damage"));
 
 export function init() {
   return level(1);
