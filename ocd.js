@@ -204,6 +204,12 @@ export function act(action){
         attack(details),
         _.eq(details.defender, HERO) ? closeMonsterAttackPhase : closeAdventurerPhase,
         handleOutcomes);
+
+    case "heal":
+      return _.pipe(
+        validate(action),
+        heal(),
+        descend);
   }
 }
 
@@ -265,6 +271,16 @@ function beginEndOfLevelPhase(state){
     return {type, details};
   }, _), _.conj(_, {type: "heal"}));
   return _.chain(state, _.assoc(_, "actions", acts), _.assoc(_, "phase", "end of level"));
+}
+
+function heal(){
+  return _.assocIn(_, ["occupants", HERO, "health"], 6);
+}
+
+function descend(state){
+  const {occupants} = state;
+  const hero = _.get(occupants, HERO);
+  return level(state.level + 1, hero);
 }
 
 function handleOutcomes(state){
