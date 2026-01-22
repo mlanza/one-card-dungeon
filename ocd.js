@@ -650,8 +650,7 @@ export const monsterAttacks = strikes(isMonster);
 
 function takeOutTheDead(state){
   const {dungeon, occupants} = state;
-  const newlyDead = _.detectIndex(function(occupant){
-   const {health, spot}  = occupant;
+  const newlyDead = _.detectIndex(function({health, spot}){
    return health < 1 && !spot;
   }, occupants);
   if (newlyDead) {
