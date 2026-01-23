@@ -9,7 +9,6 @@ const img = dom.tag("img");
 const occ = dom.sel1("#occupants");
 
 const $state = $.atom(o.init());
-$.sub($state, _.comp(console.log, o.render));
 $.sub($state, function(state){
   const {level} = state;
   dom.attr(dom.sel1("#dungeon"), "data-level", level);

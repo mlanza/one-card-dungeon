@@ -17,8 +17,8 @@ main {
   box-shadow: 14px 14px 12px rgba(0, 0, 0, 0.25);
   scale: 1;
   width: 432px;
-  height: 732px;
-  border: solid 1px white;
+  height: 524px;
+  border: solid 1px transparent;
   margin: 0 auto;
   text-align: center;
 }
@@ -26,7 +26,7 @@ main {
   height: 370px;
   width: 370px;
   position: absolute;
-  top: 154px;
+  top: 46px;
   left: 31px;
 }
 #dungeon {
@@ -34,7 +34,8 @@ main {
   left: 0;
   position: absolute;
   width: 432px;
-  height: 585px;
+  height: 472px;
+  background-position: center -107px;
   background-repeat: no-repeat;
   background-image: url(./images/a-side.webp);
   --border: solid 1px greenyellow;
