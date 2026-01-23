@@ -110,10 +110,58 @@ main {
   display: inline-block;
   border: solid 1px white;
   border-radius: 7px;
+  box-shadow: 14px 14px 12px rgba(0, 0, 0, 0.25);
 }
-#abilities li {
+#energy{
+  border: 1px solid transparent;
+  width: 500px;
+  height: 70px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  position: absolute;
+  top: 619px;
+  left: -170px;
+
+  display: flex;
+  justify-content: flex-end;
+  gap: 3px;
+  align-items: center;
+}
+#energy li {
+  position: absolute;
+  transition: left 300ms ease;
+  background: url(./images/hero/1.png) no-repeat;
+  background-size: 70px;
+  width: 70px !important;
+  height: 70px;
+  border: 1px solid #fff;
+  border-radius: 7px;
+  will-change: transform;
+  left: 160px;
+  box-shadow: 14px 14px 12px rgba(0, 0, 0, 0.25);
 
 }
+#energy li[data-skill="unassigned"]:nth-child(1) {
+  left: 154px;
+}
+#energy li[data-skill="unassigned"]:nth-child(2){
+  left: 77px;
+}
+#energy li[data-skill="unassigned"]:nth-child(3){
+  left: 0;
+}
+#energy li[data-skill="speed"]{
+  left: 270px;
+}
+#energy li[data-skill="attack"]{
+  left: 347px;
+}
+#energy li[data-skill="defense"]{
+  left: 424px;
+}
+
 h1 {
   margin: 15px 0 0;
   font-family: "Press Start 2P", system-ui;
