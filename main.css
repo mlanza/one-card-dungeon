@@ -44,6 +44,11 @@ main {
   background-image: url(./images/b-side.webp);
   transform: rotate(180deg);
 }
+#dungeon[data-level='3'] {
+  top: 39px;
+  background-image: url(./images/a-side.webp);
+  transform: rotate(0deg);
+}
 #occupants img {
   margin-top: 0;
   margin-left: 0;
