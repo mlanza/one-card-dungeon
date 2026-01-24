@@ -5,7 +5,8 @@ import * as eff from "./libs/effects.js";
 import { reg, cmd } from "./libs/cmd.js";
 import * as o from "./ocd.js";
 
-const occ = dom.tag("span", {class: "die"});
+const die = dom.tag("span", {class: "die"});
+
 const occupants = dom.sel1("#occupants");
 const dungeon = dom.sel1("#dungeon");
 const level = dom.sel1("[data-what='level']");
@@ -30,7 +31,7 @@ $.sub($state, function(state){
     const {health} = occupant;
     const [row, col] = coord;
     const type = id == 0 ? "hero" : "monster";
-    health && dom.append(els.occupants, occ({"data-type": type, "data-face": health, "data-row": row, "data-col": col}));
+    health && dom.append(els.occupants, die({"data-type": type, "data-face": health, "data-row": row, "data-col": col}));
   }, _));
 })
 reg({ $state, o });
