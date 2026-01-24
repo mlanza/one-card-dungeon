@@ -72,41 +72,60 @@ main {
   background-image: url(./images/a-side.webp);
   transform: rotate(0deg);
 }
-#occupants img {
+#occupants img, #occupants span {
   margin-top: 0;
   margin-left: 0;
   position: absolute;
   height: 74px;
   width: 74px;
 }
-#occupants img[data-row='0'] {
+
+#occupants span {
+  width: 74px;
+  height: 74px;
+  display: inline-block;
+  background-image: url(./images/dice.png);
+  background-repeat: no-repeat;
+  background-size: auto 160px;
+}
+#occupants span[data-type="monster"] {
+  background-image: url(./images/monster-dice.png);
+}
+#occupants span[data-health="1"] { background-position:   -3px   -5px; }
+#occupants span[data-health="2"] { background-position:  -77px   -5px; }
+#occupants span[data-health="3"] { background-position: -150px   -5px; }
+#occupants span[data-health="4"] { background-position:   -3px  -82px; }
+#occupants span[data-health="5"] { background-position:  -77px  -82px; }
+#occupants span[data-health="6"] { background-position: -150px  -82px; }
+
+#occupants span[data-row='0'] {
   top: 0;
 }
-#occupants img[data-row='1'] {
+#occupants span[data-row='1'] {
   top: 74px;
 }
-#occupants img[data-row='2'] {
+#occupants span[data-row='2'] {
   top: 150px;
 }
-#occupants img[data-row='3'] {
+#occupants span[data-row='3'] {
   top: 222px;
 }
-#occupants img[data-row='4'] {
+#occupants span[data-row='4'] {
   top: 297px;
 }
-#occupants img[data-col='0'] {
+#occupants span[data-col='0'] {
   left: 0;
 }
-#occupants img[data-col='1'] {
+#occupants span[data-col='1'] {
   left: 74px;
 }
-#occupants img[data-col='2'] {
+#occupants span[data-col='2'] {
   left: 148px;
 }
-#occupants img[data-col='3'] {
+#occupants span[data-col='3'] {
   left: 222px;
 }
-#occupants img[data-col='4'] {
+#occupants span[data-col='4'] {
   left: 297px;
 }
 #abilities {

@@ -6,6 +6,7 @@ import { reg, cmd } from "./libs/cmd.js";
 import * as o from "./ocd.js";
 
 const img = dom.tag("img");
+const occ = dom.tag("span");
 const occupants = dom.sel1("#occupants");
 const dungeon = dom.sel1("#dungeon");
 const level = dom.sel1("[data-what='level']");
@@ -23,9 +24,8 @@ $.sub($state, function(state){
   _.chain(state, o.positions, $.each(function({id, occupant, coord}){
     const {health} = occupant;
     const [row, col] = coord;
-    const src = `./images/${id == 0 ? "hero" : "monster"}/${health}.png`;
-    const ident = `occupant-${id}`;
-    health && dom.append(els.occupants, img({id: ident, src, "data-row": row, "data-col": col}));
+    const type = id == 0 ? "hero" : "monster";
+    health && dom.append(els.occupants, occ({"data-type": type, "data-health": health, "data-row": row, "data-col": col}));
   }, _));
 })
 reg({ $state, o });
