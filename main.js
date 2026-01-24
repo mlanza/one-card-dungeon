@@ -5,8 +5,7 @@ import * as eff from "./libs/effects.js";
 import { reg, cmd } from "./libs/cmd.js";
 import * as o from "./ocd.js";
 
-const img = dom.tag("img");
-const occ = dom.tag("span");
+const occ = dom.tag("span", {class: "die"});
 const occupants = dom.sel1("#occupants");
 const dungeon = dom.sel1("#dungeon");
 const level = dom.sel1("[data-what='level']");
