@@ -32,11 +32,9 @@ $.sub($state, function(state){
   const {level, phase, occupants, energy, assigned} = state;
   const hero = _.first(occupants);
   const {abilities} = hero;
-
-
-  const allocated = _.mapa(function(idx, el, face, skill){
-    return {idx, el, face, skill};
-  }, _.range(0, 3), dom.sel("li", els.energy), _.concat(energy, _.repeat(3, 1)), _.concat(assigned, _.repeat(3, "unassigned")));
+  const allocated = _.mapa(function(el, face, skill){
+    return {el, face, skill};
+  }, dom.sel("li", els.energy), _.concat(energy, _.repeat(3, 1)), _.concat(assigned, _.repeat(3, "unassigned")));
   $.each(function({el, face, skill}){
     dom.attr(el, "data-face", face);
     dom.attr(el, "data-skill", skill);
@@ -46,7 +44,7 @@ $.sub($state, function(state){
     dom.attr(dom.sel1(`#abilities [data-skill='${skill}']`), "data-face", face);
   }, o.skills);
   dom.attr(els.dungeon, "data-level", level);
-  dom.text(els.level, level)
+  dom.text(els.level, level);
   dom.text(els.phase, phase);
   dom.html(els.occupants, null);
   _.chain(state, o.positions, $.each(function({id, occupant, coord}){

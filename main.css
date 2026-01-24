@@ -20,12 +20,10 @@ main, #dungeon, #abilities, #energy {
   opacity: 0;
   transition: opacity 1000ms ease 1700ms;
 }
-
 main {
   transform: translateY(-600px);
   transition: transform 1300ms ease;
 }
-
 .ready main {
   transform: translateY(0);
 }
@@ -96,7 +94,6 @@ main {
   background-position: center -107px;
   background-repeat: no-repeat;
   background-image: url(./images/a-side.webp);
-  --border: solid 1px greenyellow;
 }
 #dungeon[data-level='2'] {
   top: 55px;
