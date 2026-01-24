@@ -55,7 +55,7 @@ $.sub($state, function(state){
     const type = id == 0 ? "hero" : "monster";
     health && dom.append(els.occupants, die({"data-type": type, "data-face": health, "data-row": row, "data-col": col}));
   }, _));
-})
+});
 
 function choose(idx = 0){
   const action = _.chain($state, _.deref, _.get(_, "actions"), _.get(_, idx));
