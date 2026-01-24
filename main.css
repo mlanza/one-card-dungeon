@@ -1,9 +1,31 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
 body {
+  font-family: "Press Start 2P", system-ui;
+  font-weight: 400;
   background-color: #36454F;
   color: white;
   padding: 5px;
+}
+
+.stats {
+  float: left;
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0 .75rem;
+
+  text-align: right;
+  margin: 0;
+}
+
+.stats dt {
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+.stats dd {
+  margin: 0;
+  text-align: left;
+  text-transform: capitalize;
 }
 div.dungeon[data-level='1'] img.b-side {
   display: none;
@@ -90,22 +112,25 @@ main {
 #abilities {
   border: solid 1px transparent;
   height: 5em;
-  padding: 0;
-  margin: 0;
   margin-top: 1em;
   list-style: none;
   width: 432px;
   position: absolute;
   display: block;
   top: 525px;
-  left: 36px;
+  left: 60px;
+  display: flex;
+  gap: 5px;
 }
+
 #abilities li {
   background-image: url(./images/hero/1.png);
   background-repeat: no-repeat;
   background-size: 70px;
   height: 70px;
   width: 70px;
+  padding: 0;
+  margin: 0;
   margin-right: 1px;
   display: inline-block;
   border: solid 1px white;
@@ -164,8 +189,6 @@ main {
 
 h1 {
   margin: 15px 0 0;
-  font-family: "Press Start 2P", system-ui;
-  font-weight: 400;
   font-size: 1.5em;
   word-spacing: -.40em;
 }
