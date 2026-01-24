@@ -22,13 +22,11 @@ main, #dungeon, #abilities, #energy {
 }
 
 main {
-  opacity: 0;
-  transform: translateY(-500px);
-  transition: opacity 1300ms ease, transform 1300ms ease;
+  transform: translateY(-600px);
+  transition: transform 1300ms ease;
 }
 
 .ready main {
-  opacity: 1;
   transform: translateY(0);
 }
 .ready :is(#credits, #stats, main, #dungeon, #abilities, #energy) {
