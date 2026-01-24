@@ -8,14 +8,16 @@ body {
   padding: 5px;
 }
 
-.stats {
-  float: left;
+.stats, #credits {
   display: grid;
   grid-template-columns: auto auto;
   gap: 0 .75rem;
 
   text-align: right;
   margin: 0;
+}
+.stats {
+  float: left;
 }
 
 .stats dt {
@@ -43,6 +45,12 @@ main {
   border: solid 1px transparent;
   margin: 0 auto;
   text-align: center;
+}
+#credits {
+  float: right;
+}
+#credits dt, dd {
+  display: block;
 }
 #occupants {
   height: 370px;
