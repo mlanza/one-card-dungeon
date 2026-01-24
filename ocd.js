@@ -13,7 +13,7 @@ const isHero = _.eq(HERO, _);
 const isMonster = _.notEq(HERO, _);
 
 export const skills = ["speed", "attack", "defense", "range"];
-const assignable = _.butlast(skills);
+const assignable = _.chain(skills, _.butlast, _.toArray);
 
 export function level(level = 1, h = hero()) {
   const s = monster("spider"  , 2, 5, 4, 4, 3);
