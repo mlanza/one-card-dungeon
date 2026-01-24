@@ -142,7 +142,7 @@ const beginEnergyPhase = _.pipe(
   _.dissocIn(_, ["occupants", HERO, "defense"]),
   _.dissocIn(_, ["occupants", HERO, "attack"]),
   _.assoc(_, "phase", "energy"),
-  _.assoc(_, "actions", [{type: "allot-energy", details: {rolling: [4, 5, 6]}}]));
+  listActions([{type: "allot-energy", details: {rolling: [4, 5, 6]}}]));
 
 const reset = _.pipe(
   _.assoc(_, "status", "adventuring"),
@@ -238,7 +238,7 @@ function assignments(state){
 
 function closeEnergyPhase(state){
   const acts = _.chain(state, assignments, _.seq);
-  return _.chain(state, acts ? _.assoc(_, "actions", acts) : beginAdventurerPhase);
+  return _.chain(state, acts ? listActions(acts) : beginAdventurerPhase);
 }
 
 function beginAdventurerPhase(state){
@@ -249,7 +249,7 @@ function beginAdventurerPhase(state){
 
 function closeAdventurerPhase(state){
   const acts = _.chain(state, adventures, _.seq);
-  return _.chain(state, acts ? _.assoc(_, "actions", acts) : beginMonsterMovementPhase);
+  return _.chain(state, acts ? listActions(acts) : beginMonsterMovementPhase);
 }
 
 function beginMonsterMovementPhase(state){
@@ -261,7 +261,7 @@ function beginMonsterMovementPhase(state){
 
 function closeMonsterMovementPhase(state){
   const acts = _.chain(state, monsterMoves, _.seq);
-  return _.chain(state, acts ? _.assoc(_, "actions", acts) : beginMonsterAttackPhase);
+  return _.chain(state, acts ? listActions(acts) : beginMonsterAttackPhase);
 }
 
 function beginMonsterAttackPhase(state){
@@ -272,7 +272,7 @@ function beginMonsterAttackPhase(state){
 
 function closeMonsterAttackPhase(state){
   const acts = _.chain(state, monsterAttacks, _.seq);
-  return _.chain(state, acts ? _.assoc(_, "actions", acts) : _.pipe(reset, beginEnergyPhase));
+  return _.chain(state, acts ? listActions(acts) : _.pipe(reset, beginEnergyPhase));
 }
 
 function beginEndOfLevelPhase(state){
@@ -281,7 +281,60 @@ function beginEndOfLevelPhase(state){
     const details = {skill};
     return {type, details};
   }, _), _.conj(_, {type: "heal"}));
-  return _.chain(state, _.assoc(_, "actions", acts), _.assoc(_, "phase", "end of level"));
+  return _.chain(state, listActions(acts), _.assoc(_, "phase", "end of level"));
+}
+
+
+function direction(offset) {
+  if (_.eq(offset, [-1, 0])) {
+    return {key: "y", dir: "up"};
+  } else if (_.eq(offset, [-1, 1])) {
+    return {key: "u", dir: "up-right"};
+  } else if (_.eq(offset, [0, 1])) {
+    return {key: "j", dir: "right"};
+  } else if (_.eq(offset, [1, 1])) {
+    return {key: "m", dir: "down-right"};
+  } else if (_.eq(offset, [1, 0])) {
+    return {key: "n", dir: "down"};
+  } else if (_.eq(offset, [1, -1])) {
+    return {key: "b", dir: "down-left"};
+  } else if (_.eq(offset, [0, -1])) {
+    return {key: "g", dir: "left"};
+  } else if (_.eq(offset, [-1, -1])) {
+    return {key: "y", dir: "up-left"};
+  } else {
+    return null;
+  }
+}
+
+function listActions(acts){
+  const choices = _.mapa(function({type, details}){
+    switch(type) {
+      case "move": {
+        const {offset} = details;
+        const {key, dir} = direction(offset);
+        return {key, desc: `move ${dir}`};
+
+      }
+      case "pass":
+        return {key: " ", desc: "pass"};
+      case "allot-energy":
+        return {key: "r", desc: "roll energy dice"};
+      case "assign-energy": {
+        const {attribute, die} = details;
+        const key = _.first(attribute);
+        const desc = `assign ${die} to ${attribute}`;
+        return {key, desc};
+      }
+      default:
+        return null;
+    }
+  }, acts);
+  return function(state){
+    return _.chain(state,
+      _.assoc(_, "actions", acts),
+      _.assoc(_, "choices", choices));
+  }
 }
 
 function heal(){

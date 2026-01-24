@@ -68,6 +68,33 @@ function choose(idx = 0){
     console.error("Invalid choice.");
   }
 }
+
+function keycombo(e){
+  return _.chain(["ctrl", "shift", "key"], _.reduce(function(memo, what){
+    if (what === "key") {
+      const pressed = e[what];
+      return pressed === "Shift" || pressed === "Control" ? memo : _.conj(memo, pressed);
+    } else if (what == "ctrl") {
+      return e.ctrlKey ? _.conj(memo, what) : memo;
+    } else if (what == "shift") {
+      return e.shiftKey ? _.conj(memo, what) : memo;
+    }
+    return memo;
+  }, [], _), _.join("+", _), _.replace(_, "Arrow", ""), _.lowerCase)
+}
+
+$.on(document, "keydown", function(e){
+  const combo = keycombo(e);
+  const state = _.deref($state);
+  const {choices, actions} = state;
+  const choice = _.detectIndex(function(choice){
+    const {key} = choice || {key: null};
+    return key == combo;
+  }, choices);
+  //console.log({combo, choice});
+  _.maybe(choice, _.get(actions, _), o.act, $.swap($state, _));
+});
+
 reg({ $state, o, choose });
 cmd();
 
