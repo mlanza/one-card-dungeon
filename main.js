@@ -15,7 +15,13 @@ const els = {level, phase, dungeon, occupants};
 
 const $state = $.atom(o.init());
 $.sub($state, function(state){
-  const {level, phase} = state;
+  const {level, phase, occupants} = state;
+  const hero = _.first(occupants);
+  const {abilities} = hero;
+  $.each(function(skill){
+    const face = _.get(abilities, skill);
+    dom.attr(dom.sel1(`#abilities [data-skill='${skill}']`), "data-face", face);
+  }, o.skills);
   dom.attr(els.dungeon, "data-level", level);
   dom.text(els.level, level)
   dom.text(els.phase, phase);
@@ -24,7 +30,7 @@ $.sub($state, function(state){
     const {health} = occupant;
     const [row, col] = coord;
     const type = id == 0 ? "hero" : "monster";
-    health && dom.append(els.occupants, occ({"data-type": type, "data-health": health, "data-row": row, "data-col": col}));
+    health && dom.append(els.occupants, occ({"data-type": type, "data-face": health, "data-row": row, "data-col": col}));
   }, _));
 })
 reg({ $state, o });

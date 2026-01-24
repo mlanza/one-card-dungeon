@@ -48,8 +48,8 @@ main {
   height: 370px;
   width: 370px;
   position: absolute;
-  top: 46px;
-  left: 31px;
+  top: 42px;
+  left: 28px;
 }
 #dungeon {
   top: 38px;
@@ -94,12 +94,12 @@ main {
 .die[data-type="monster"] {
   background-image: url(./images/monster-dice.png);
 }
-.die[data-health="1"] { background-position:   -3px   -5px; }
-.die[data-health="2"] { background-position:  -77px   -5px; }
-.die[data-health="3"] { background-position: -150px   -5px; }
-.die[data-health="4"] { background-position:   -3px  -82px; }
-.die[data-health="5"] { background-position:  -77px  -82px; }
-.die[data-health="6"] { background-position: -150px  -82px; }
+.die[data-face="1"] { background-position:    0     0; }
+.die[data-face="2"] { background-position:  -74px   0; }
+.die[data-face="3"] { background-position: -147px   0; }
+.die[data-face="4"] { background-position:    0   -77px; }
+.die[data-face="5"] { background-position:  -74px -77px; }
+.die[data-face="6"] { background-position: -147px -77px; }
 
 .die[data-row='0'] {
   top: 0;

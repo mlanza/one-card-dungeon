@@ -12,6 +12,9 @@ export const X = WALL;
 const isHero = _.eq(HERO, _);
 const isMonster = _.notEq(HERO, _);
 
+export const skills = ["speed", "attack", "defense", "range"];
+const assignable = _.butlast(skills);
+
 export function level(level = 1, h = hero()) {
   const s = monster("spider"  , 2, 5, 4, 4, 3);
   const k = monster("skeleton", 3, 4, 5, 4, 4);
@@ -143,7 +146,7 @@ const beginEnergyPhase = _.pipe(
 
 const reset = _.pipe(
   _.assoc(_, "status", "adventuring"),
-  _.assoc(_, "unassigned", ["speed", "attack", "defense"]),
+  _.assoc(_, "unassigned", assignable),
   _.assoc(_, "moved", []),
   _.dissoc(_, "passed"),
   _.dissoc(_, "attacked"),
@@ -271,8 +274,6 @@ function closeMonsterAttackPhase(state){
   return _.chain(state, acts ? _.assoc(_, "actions", acts) : _.pipe(reset, beginEnergyPhase));
 }
 
-const skills = ["speed", "attack", "defense", "range"];
-
 function beginEndOfLevelPhase(state){
   const acts = _.chain(skills, _.mapa(function(skill){
     const type = "upgrade";
@@ -287,7 +288,7 @@ function heal(){
 }
 
 function upgrade({skill}){
-  return _.updateIn(_, ["occupants", HERO, "earned", skill], _.inc);
+  return _.updateIn(_, ["occupants", HERO, "abilities", skill], _.inc);
 }
 
 function descend(state){
@@ -329,13 +330,13 @@ function monster(type, health, speed, attack, defense, range) {
 }
 
 function hero(kind = null) {
-  const earned = { speed: 1, attack: 1, defense: 1, range: 2 };
-  return { type: "hero", health: 6, kind, earned };
+  const abilities = { speed: 1, attack: 1, defense: 1, range: 2 };
+  return { type: "hero", health: 6, kind, abilities };
 }
 
 function skill(key) {
   return function (who) {
-    return _.get(who, key) + _.getIn(who, ["earned", key], 0);
+    return _.get(who, key) + _.getIn(who, ["abilities", key], 0);
   }
 }
 
@@ -358,9 +359,9 @@ export function assignEnergy({attribute}) {
       _.update(_, "energy", _.pipe(_.rest, _.toArray)),
       _.update(_, "unassigned", _.pipe(_.omit(_, attribute), _.toArray)),
       _.updateIn(_, ["occupants", HERO], function (hero) {
-        const { earned } = hero;
-        const base = earned[attribute];
-        const value = base + increase;
+        const { abilities } = hero;
+        const ability = abilities[attribute];
+        const value = ability + increase;
         return _.assoc(hero, attribute, value);
       }),
     );
