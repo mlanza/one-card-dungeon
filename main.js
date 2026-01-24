@@ -41,18 +41,6 @@ $.sub($state, function(state){
     dom.attr(el, "data-face", face);
     dom.attr(el, "data-skill", skill);
   }, allocated);
-  /*
-  _.chain(ener)
-
-    _.chain(energy, _.mapa(function(face, el){
-      return {face, el}
-      //dom.sel1(``)
-    }, _, dom.sel("li", els.energy)), $.each(function({face, el}){
-      dom.attr(el, "data-face", face);
-    }, _));
-
-
-  */
   $.each(function(skill){
     const face = _.get(abilities, skill);
     dom.attr(dom.sel1(`#abilities [data-skill='${skill}']`), "data-face", face);
