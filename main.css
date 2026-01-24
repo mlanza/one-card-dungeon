@@ -198,7 +198,7 @@ main {
 #energy li {
   position: absolute;
   transition: left 300ms ease;
-  will-change: transform;
+  --will-change: transform;
   left: 160px;
 }
 #energy li[data-skill="unassigned"]:nth-child(1) {
