@@ -14,16 +14,45 @@ const monitored = !!_.chain(params.get('monitor')?.split(","), _.compact, _.blot
 dom.toggleClass(document.body, "abrupt", _.includes(options, "abrupt") || monitored);
 const occupants = dom.sel1("#occupants");
 const dungeon = dom.sel1("#dungeon");
+const energy = dom.sel1("#energy");
 const level = dom.sel1("[data-what='level']");
 const phase = dom.sel1("[data-what='phase']");
 
-const els = {level, phase, dungeon, occupants};
+const els = {level, phase, dungeon, occupants, energy};
 
 const $state = $.atom(o.init());
+
+function assigned({assigned, energy, occupants}){
+  const hero = _.first(occupants);
+
+}
+
+
 $.sub($state, function(state){
-  const {level, phase, occupants} = state;
+  const {level, phase, occupants, energy, assigned} = state;
   const hero = _.first(occupants);
   const {abilities} = hero;
+
+
+  const allocated = _.mapa(function(idx, el, face, skill){
+    return {idx, el, face, skill};
+  }, _.range(0, 3), dom.sel("li", els.energy), _.concat(energy, _.repeat(3, 1)), _.concat(assigned, _.repeat(3, "unassigned")));
+  $.each(function({el, face, skill}){
+    dom.attr(el, "data-face", face);
+    dom.attr(el, "data-skill", skill);
+  }, allocated);
+  /*
+  _.chain(ener)
+
+    _.chain(energy, _.mapa(function(face, el){
+      return {face, el}
+      //dom.sel1(``)
+    }, _, dom.sel("li", els.energy)), $.each(function({face, el}){
+      dom.attr(el, "data-face", face);
+    }, _));
+
+
+  */
   $.each(function(skill){
     const face = _.get(abilities, skill);
     dom.attr(dom.sel1(`#abilities [data-skill='${skill}']`), "data-face", face);
@@ -39,7 +68,17 @@ $.sub($state, function(state){
     health && dom.append(els.occupants, die({"data-type": type, "data-face": health, "data-row": row, "data-col": col}));
   }, _));
 })
-reg({ $state, o });
+
+function choose(idx = 0){
+  const action = _.chain($state, _.deref, _.get(_, "actions"), _.get(_, idx));
+  if (action){
+    console.log("chose", action);
+    $.swap($state, o.act(action));
+  } else {
+    console.error("Invalid choice.");
+  }
+}
+reg({ $state, o, choose });
 cmd();
 
 $.swap($state, o.act({type: "allot-energy", details: {rolling: [4,5,6]}}));

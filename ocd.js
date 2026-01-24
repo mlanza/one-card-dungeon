@@ -146,7 +146,7 @@ const beginEnergyPhase = _.pipe(
 
 const reset = _.pipe(
   _.assoc(_, "status", "adventuring"),
-  _.assoc(_, "unassigned", assignable),
+  _.assoc(_, "assigned", []),
   _.assoc(_, "moved", []),
   _.dissoc(_, "passed"),
   _.dissoc(_, "attacked"),
@@ -226,8 +226,9 @@ export function act(action){
 }
 
 function assignments(state){
-  const {energy, unassigned} = state;
-  const die = _.first(energy);
+  const {energy, assigned} = state;
+  const unassigned = _.chain(assignable, _.remove(_.includes(assigned, _), _), _.toArray);
+  const die = _.chain(energy, _.drop(_.count(assigned), _), _.first);
   return _.mapa(function(attribute){
     const type = "assign-energy";
     const details = {attribute, die};
@@ -352,12 +353,11 @@ export function assignEnergy({attribute}) {
     throw new Error("Invalid attribute selection.");
   }
   return function (state) {
-    const { energy } = state;
-    const increase = _.first(energy);
+    const { energy, assigned } = state;
+    const increase = _.chain(energy, _.drop(_.count(assigned), _), _.first);
     return _.chain(
       state,
-      _.update(_, "energy", _.pipe(_.rest, _.toArray)),
-      _.update(_, "unassigned", _.pipe(_.omit(_, attribute), _.toArray)),
+      _.update(_, "assigned", _.conj(_, attribute)),
       _.updateIn(_, ["occupants", HERO], function (hero) {
         const { abilities } = hero;
         const ability = abilities[attribute];
