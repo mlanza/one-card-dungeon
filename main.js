@@ -34,11 +34,15 @@ $.sub($state, function(state){
   const {abilities} = hero;
   const allocated = _.mapa(function(el, face, skill){
     return {el, face, skill};
-  }, dom.sel("li", els.energy), _.concat(energy, _.repeat(3, 1)), _.concat(assigned, _.repeat(3, "unassigned")));
+  }, dom.sel("li", els.energy), _.concat(energy, _.repeat(3, null)), _.concat(assigned, _.repeat(3, "unassigned")));
   $.each(function({el, face, skill}){
     dom.attr(el, "data-face", face);
     dom.attr(el, "data-skill", skill);
   }, allocated);
+  const rolled = !!_.detect(function({face}){
+    return face
+  }, allocated);
+  dom.attr(document.body, "data-rolled", rolled);
   $.each(function(skill){
     const face = _.get(abilities, skill);
     dom.attr(dom.sel1(`#abilities [data-skill='${skill}']`), "data-face", face);

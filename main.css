@@ -1,5 +1,29 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
+@keyframes bump {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  15% {
+    transform: translate3d(0, -8px, 0);
+  }
+  30% {
+    transform: translate3d(0, 0, 0);
+  }
+  45% {
+    transform: translate3d(0, -5px, 0);
+  }
+  60% {
+    transform: translate3d(0, 0, 0);
+  }
+  85% {
+    transform: translate3d(0, -2px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 body {
   font-family: "Press Start 2P", system-ui;
   font-weight: 400;
@@ -18,7 +42,7 @@ main, #dungeon, #abilities, #energy {
 }
 #abilities, #energy {
   opacity: 0;
-  transition: opacity 1000ms ease 1700ms;
+  transition: opacity 1000ms ease 1700ms, top 500ms ease .75s;
 }
 main {
   transform: translateY(-600px);
@@ -178,7 +202,7 @@ main {
   gap: 0;
 }
 
-#energy{
+#energy {
   border: 1px solid transparent;
   width: 500px;
   height: 70px;
@@ -195,6 +219,13 @@ main {
   gap: 0;
   align-items: center;
 }
+[data-rolled="false"] #energy {
+  top: 542px;
+}
+[data-rolled="true"] #energy {
+  animation: bump .5s ease-in;
+}
+
 #energy li {
   position: absolute;
   transition: left 300ms ease;
