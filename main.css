@@ -214,10 +214,10 @@ main {
   left: 270px;
 }
 #energy li[data-skill="attack"]{
-  left: 347px;
+  left: 345px;
 }
 #energy li[data-skill="defense"]{
-  left: 424px;
+  left: 420px;
 }
 
 h1 {
