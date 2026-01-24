@@ -7,6 +7,11 @@ import * as o from "./ocd.js";
 
 const die = dom.tag("span", {class: "die"});
 
+const params = new URLSearchParams(location.search)
+const options = params.get('options')?.split(",")
+const monitored = !!_.chain(params.get('monitor')?.split(","), _.compact, _.blot);
+
+dom.toggleClass(document.body, "abrupt", _.includes(options, "abrupt") || monitored);
 const occupants = dom.sel1("#occupants");
 const dungeon = dom.sel1("#dungeon");
 const level = dom.sel1("[data-what='level']");
@@ -35,6 +40,7 @@ $.sub($state, function(state){
   }, _));
 })
 reg({ $state, o });
+cmd();
 
 $.swap($state, o.act({type: "allot-energy", details: {rolling: [4,5,6]}}));
 $.swap($state, o.act({type: "assign-energy", details: {attribute: "speed", die: 4}}));
@@ -102,4 +108,4 @@ $.swap($state, o.act({type: "move", details: {offset: [0, -1], speed: 2}}));
 $.swap($state, o.act({type: "attack", details: {attackers: [0], defender: 1}}));
 $.swap($state, o.act({type: "heal"}));
 
-cmd();
+dom.addClass(document.body, "ready");
