@@ -1,5 +1,5 @@
 import _ from "./libs/atomic_/core.js";
-import $ from "./libs/atomic_/shell.js";
+//import $ from "./libs/atomic_/shell.js";
 import {add, paths} from "./libs/paths.js";
 export { default as paths } from "./libs/paths.js";
 import * as eff from "./libs/effects.js";
@@ -550,6 +550,7 @@ function bulldoze(dungeon){
     _.toArray);
 }
 
+/*
 function clear(dungeon){
   return _.mapa(function(row){
     return _.mapa(function(content){
@@ -557,7 +558,7 @@ function clear(dungeon){
     }, row);
   }, dungeon);
 }
-
+*/
 function moves(state) {
   const hero = _.get(state.occupants, HERO);
   const { speed } = hero;
@@ -686,7 +687,7 @@ export function monsterMoves(state){
   return _.maybe(state, closestMonsters, _.mapcat(function(occupant){
     const source = where(occupant, dungeon);
     return _.chain(track(occupant, state), /*$.see("tracked"),*/ dests, _.map(function(dest){
-      const route = _.first(paths(source, dest, dungeon));
+      //const route = _.first(paths(source, dest, dungeon));
       const type = "monster-move";
       const details = {occupant, source, dest}; //TODO add route?
       return {type, details};

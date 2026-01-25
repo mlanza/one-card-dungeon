@@ -1,7 +1,7 @@
 import _ from "./libs/atomic_/core.js";
 import $ from "./libs/atomic_/shell.js";
 import dom from "./libs/atomic_/dom.js";
-import * as eff from "./libs/effects.js";
+//import * as eff from "./libs/effects.js";
 import { reg, cmd } from "./libs/cmd.js";
 import * as o from "./ocd.js";
 
