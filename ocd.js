@@ -314,7 +314,6 @@ function listActions(acts){
         const {offset} = details;
         const {key, dir} = direction(offset);
         return {key, desc: `move ${dir}`};
-
       }
       case "pass":
         return {key: " ", desc: "pass"};

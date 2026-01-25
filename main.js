@@ -29,8 +29,9 @@ function assigned({assigned, energy, occupants}){
 
 
 $.sub($state, function(state){
-  const {level, phase, occupants, energy, assigned} = state;
+  const {level, phase, occupants, energy, assigned, actions} = state;
   const hero = _.first(occupants);
+  const forced = _.count(actions) === 1 ? _.first(actions) : null;
   const {abilities} = hero;
   const allocated = _.mapa(function(el, face, skill){
     return {el, face, skill};
@@ -57,6 +58,11 @@ $.sub($state, function(state){
     const type = id == 0 ? "hero" : "monster";
     health && dom.append(els.occupants, die({"data-type": type, "data-face": health, "data-row": row, "data-col": col}));
   }, _));
+  if (forced && dom.hasClass(document.body, "ready")) {
+    setTimeout(function(){
+      $.swap($state, o.act(forced));
+    }, 750);
+  }
 });
 
 function choose(idx = 0){
@@ -91,7 +97,6 @@ $.on(document, "keydown", function(e){
     const {key} = choice || {key: null};
     return key == combo;
   }, choices);
-  //console.log({combo, choice});
   _.maybe(choice, _.get(actions, _), o.act, $.swap($state, _));
 });
 
