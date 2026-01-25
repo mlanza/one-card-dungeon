@@ -52,6 +52,7 @@ $.sub($state, function(state){
   }, dom.sel("li", els.energy), _.concat(energy, _.repeat(3, null)), _.concat(assigned, _.repeat(3, "unassigned")));
   place(els.source, source);
   placeAll(els.dests, dests)
+  dom.attr(document.body, "data-phase", phase);
   $.each(function({el, face, skill}){
     dom.attr(el, "data-face", face);
     dom.attr(el, "data-skill", skill);

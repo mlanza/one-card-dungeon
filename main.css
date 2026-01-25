@@ -71,6 +71,9 @@ main {
   margin: 0 auto;
   text-align: center;
 }
+body[data-phase='end of level'] {
+  /*HERE*/
+}
 #credits {
   float: right;
 }
