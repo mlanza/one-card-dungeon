@@ -86,7 +86,7 @@ $.sub($state, function(state){
     return face
   }, allocated);
   dom.attr(document.body, "data-rolled", rolled);
-  dom.text(dom.sel1("#choices"), o.renderChoices(choices, dests));
+  dom.text(dom.sel1("#choices"), o.listChoices(choices));
   $.each(function(skill){
     const face = _.get(abilities, skill);
     dom.attr(dom.sel1(`#abilities [data-skill='${skill}']`), "data-face", face);

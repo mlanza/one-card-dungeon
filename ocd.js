@@ -360,11 +360,9 @@ function asChoice(idx, {type, details}){
   }
 }
 
-export function renderChoices(choices, dests){
-  return _.chain(choices, _.map(function({key, desc}){
-      return `${key} = ${desc}`;
-    }, _), _.join(", ", _));
-}
+export const listChoices =_.pipe(_.map(function({key, desc}){
+  return `${key} = ${desc}`;
+}, _), _.join(", ", _));
 
 function listActions(acts){
   const choices = _.chain(acts, _.mapIndexed(asChoice, _), _.toArray);
