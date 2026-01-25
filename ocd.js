@@ -887,3 +887,18 @@ function dim(grid){
   const width = _.chain(grid, _.first, _.count);
   return [height, width];
 }
+
+export function keycombo(e){
+  return _.chain(["ctrl", "shift", "key"], _.reduce(function(memo, what){
+    if (what === "key") {
+      const pressed = e[what];
+      return pressed === "Shift" || pressed === "Control" ? memo : _.conj(memo, pressed);
+    } else if (what == "ctrl") {
+      return e.ctrlKey ? _.conj(memo, what) : memo;
+    } else if (what == "shift") {
+      return e.shiftKey ? _.conj(memo, what) : memo;
+    }
+    return memo;
+  }, [], _), _.join("+", _), _.replace(_, "Arrow", ""), _.lowerCase)
+}
+

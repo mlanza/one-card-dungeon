@@ -1,11 +1,10 @@
 import _ from "./libs/atomic_/core.js";
 import $ from "./libs/atomic_/shell.js";
 import dom from "./libs/atomic_/dom.js";
+import { reg, cmd } from "./libs/cmd.js";
+import * as o from "./ocd.js";
 import * as eff from "./libs/effects.js";
 //import {dice, actions} from "./libs/story.js";
-import { reg, cmd } from "./libs/cmd.js";
-
-import * as o from "./ocd.js";
 
 const dice = _.repeatedly(eff.die);
 const die = dom.tag("li", {class: "die"});
@@ -119,22 +118,8 @@ $.sub($state, function(state){
   }
 });
 
-function keycombo(e){
-  return _.chain(["ctrl", "shift", "key"], _.reduce(function(memo, what){
-    if (what === "key") {
-      const pressed = e[what];
-      return pressed === "Shift" || pressed === "Control" ? memo : _.conj(memo, pressed);
-    } else if (what == "ctrl") {
-      return e.ctrlKey ? _.conj(memo, what) : memo;
-    } else if (what == "shift") {
-      return e.shiftKey ? _.conj(memo, what) : memo;
-    }
-    return memo;
-  }, [], _), _.join("+", _), _.replace(_, "Arrow", ""), _.lowerCase)
-}
-
 $.on(document, "keydown", function(e){
-  const combo = keycombo(e);
+  const combo = o.keycombo(e);
   const state = _.deref($state);
   const {choices, actions} = state;
   const choice = _.detectIndex(function(choice){
