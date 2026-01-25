@@ -303,20 +303,13 @@ function direction(offset) {
   } else if (_.eq(offset, [-1, -1])) {
     return {key: "y", dir: "up-left"};
   } else {
-    return null;
+    return {key: null, dir: null};
   }
 }
 
 function listActions(acts){
   const choices = _.mapa(function({type, details}){
     switch(type) {
-      case "move": {
-        const {offset} = details;
-        const {key, dir} = direction(offset);
-        return {key, desc: `move ${dir}`};
-      }
-      case "pass":
-        return {key: " ", desc: "pass"};
       case "allot-energy":
         return {key: "r", desc: "roll energy dice"};
       case "assign-energy": {
@@ -324,6 +317,25 @@ function listActions(acts){
         const key = _.first(attribute);
         const desc = `assign ${die} to ${attribute}`;
         return {key, desc};
+      }
+      case "move": {
+        const {offset} = details;
+        const {key, dir} = direction(offset);
+        return {key, desc: `move ${dir}`};
+      }
+      case "attack": {
+        return {key: " ", desc: `attack`};
+      }
+      case "pass":
+        return {key: "escape", desc: "pass"};
+      case "upgrade": {
+        const {skill} = details;
+        const key = _.first(skill);
+        const desc = `upgrade ${skill}`;
+        return {key, desc};
+      }
+      case "heal": {
+        return {key: "h", desc: "heal"};
       }
       default:
         return null;

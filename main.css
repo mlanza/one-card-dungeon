@@ -1,29 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
-@keyframes bump {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  15% {
-    transform: translate3d(0, -8px, 0);
-  }
-  30% {
-    transform: translate3d(0, 0, 0);
-  }
-  45% {
-    transform: translate3d(0, -5px, 0);
-  }
-  60% {
-    transform: translate3d(0, 0, 0);
-  }
-  85% {
-    transform: translate3d(0, -2px, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
 body {
   font-family: "Press Start 2P", system-ui;
   font-weight: 400;
@@ -31,7 +7,6 @@ body {
   color: white;
   padding: 5px;
 }
-
 main, #dungeon, #abilities, #energy {
   opacity: 0;
   transition: opacity 1300ms ease;
@@ -120,8 +95,9 @@ main {
   background-image: url(./images/a-side.webp);
 }
 #dungeon[data-level='2'] {
-  top: 55px;
   background-image: url(./images/b-side.webp);
+  background-position: center -20px;
+
   transform: rotate(180deg);
 }
 #dungeon[data-level='3'] {
@@ -256,3 +232,28 @@ h1 {
   font-size: 1.5em;
   word-spacing: -.40em;
 }
+
+@keyframes bump {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  15% {
+    transform: translate3d(0, -8px, 0);
+  }
+  30% {
+    transform: translate3d(0, 0, 0);
+  }
+  45% {
+    transform: translate3d(0, -5px, 0);
+  }
+  60% {
+    transform: translate3d(0, 0, 0);
+  }
+  85% {
+    transform: translate3d(0, -2px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+

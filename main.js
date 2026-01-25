@@ -19,14 +19,7 @@ const level = dom.sel1("[data-what='level']");
 const phase = dom.sel1("[data-what='phase']");
 
 const els = {level, phase, dungeon, occupants, energy};
-
 const $state = $.atom(o.init());
-
-function assigned({assigned, energy, occupants}){
-  const hero = _.first(occupants);
-
-}
-
 
 $.sub($state, function(state){
   const {level, phase, occupants, energy, assigned, actions} = state;
@@ -166,7 +159,7 @@ $.swap($state, o.act({type: "assign-energy", details: {attribute: "speed", die: 
 $.swap($state, o.act({type: "assign-energy", details: {attribute: "defense", die: 5}}));
 $.swap($state, o.act({type: "assign-energy", details: {attribute: "attack", die: 6}}));
 $.swap($state, o.act({type: "move", details: {offset: [0, -1], speed: 2}}));
-$.swap($state, o.act({type: "attack", details: {attackers: [0], defender: 1}}));
-$.swap($state, o.act({type: "heal"}));
+//$.swap($state, o.act({type: "attack", details: {attackers: [0], defender: 1}}));
+//$.swap($state, o.act({type: "heal"}));
 
 dom.addClass(document.body, "ready");
