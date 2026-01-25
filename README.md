@@ -10,3 +10,7 @@ Read [the rules](./OCD_rules_ENG.pdf).
 
 * Designed by Barney Skinner.
 * Dice art attributed to [Vircon32](https://opengameart.org/content/pixel-art-dice-faces).
+
+## License
+
+[MIT](./LICENSE.md)
