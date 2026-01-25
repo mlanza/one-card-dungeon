@@ -321,7 +321,7 @@ function asChoice(idx, {type, details}){
       const {dest} = details;
       const [row, col] = dest;
       const key = idx + 1;
-      const desc = `monster to row ${row + 1} & col ${col + 1}`;
+      const desc = `monster to [${col + 1}, ${row + 1}]`; //user sees locations as col:row
       return {key, desc};
     }
     case "move": {
@@ -818,7 +818,7 @@ function strikes(friend = isHero) {
     const attackers = uniq(attacks, "attacker");
     const defenders = uniq(attacks, "defender");
     const type = "attack";
-    return (friend === isHero && !state.passed && !state.attacked) || !state.attacked ? _.chain(defenders, _.mapa(function(defender){
+    return (friend === isHero && !state.passed && !state.attacked) || (friend == isMonster && !state.attacked) ? _.chain(defenders, _.mapa(function(defender){
       const details = {attackers, defender};
       return {type, details};
     }, _), _.seq) : null;

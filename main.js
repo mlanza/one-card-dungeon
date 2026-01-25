@@ -172,7 +172,7 @@ $.swap($state, o.act({type: "assign-energy", details: {attribute: "speed", die: 
 $.swap($state, o.act({type: "assign-energy", details: {attribute: "defense", die: 5}}));
 $.swap($state, o.act({type: "assign-energy", details: {attribute: "attack", die: 6}}));
 $.swap($state, o.act({type: "move", details: {source: [1, 3], offset: [0, -1], speed: 2}}));
-$.swap($state, o.act({type: "attack", details: {attackers: [0], defender: 1}}));
-$.swap($state, o.act({type: "heal"}));
+//$.swap($state, o.act({type: "attack", details: {attackers: [0], defender: 1}}));
+//$.swap($state, o.act({type: "heal"}));
 
 dom.addClass(document.body, "ready");
