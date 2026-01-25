@@ -191,7 +191,7 @@ export function act(action){
     case "allot-energy":
       return _.pipe(
         validate(action),
-        allotEnergy(eff.rolling(...details.rolling)),
+        allotEnergy(details),
         closeEnergyPhase);
 
     case "assign-energy":
@@ -465,8 +465,9 @@ function skill(key) {
   }
 }
 
-export function allotEnergy(die) {
-  const energy = _.chain(die, _.repeatedly(3, _), _.toArray);
+export function allotEnergy(details) {
+  const {rolling} = details;
+  const energy = rolling;
   return function (state) {
     return { ...state, energy };
   };
