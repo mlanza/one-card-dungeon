@@ -91,7 +91,6 @@ main {
   width: 432px;
   height: 472px;
   background-repeat: no-repeat;
-  background-image: url(./images/a-side.webp);
 }
 #dungeon:is([data-level='1'], [data-level='5'], [data-level='9']) {
   background-position: center -20px;
