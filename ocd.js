@@ -16,10 +16,10 @@ export const skills = ["speed", "attack", "defense", "range"];
 const assignable = _.chain(skills, _.butlast, _.toArray);
 
 export function level(level, hero, effs) {
-  const spider = monster("spider"  , 2, 5, 4, 4, 3);
+  const spider = monster("spider", 2, 5, 4, 4, 3);
   const skeleton = monster("skeleton", 3, 4, 5, 4, 4);
-  const troll = monster("troll"   , 5, 3, 7, 7, 2);
-  const dragon = monster("dragon"  , 5, 5, 5, 5, 5);
+  const troll = monster("troll", 5, 3, 7, 7, 2);
+  const dragon = monster("dragon", 5, 5, 5, 5, 5);
   const v = null; //vacant
 
   const levels = [{
