@@ -342,8 +342,7 @@ function asChoice(idx, {type, details}){
       return {key, desc: `${dir}`};
     }
     case "attack": {
-      const {defender} = details;
-      return {key: "enter", desc: `${defender === 0 ? "monster" : "hero"} attack`};
+      return {key: "enter", desc: `attack`};
     }
     case "pass":
       return {key: "escape", desc: "pass"};
