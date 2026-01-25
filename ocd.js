@@ -287,21 +287,21 @@ function beginEndOfLevelPhase(state){
 
 function direction(offset) {
   if (_.eq(offset, [-1, 0])) {
-    return {key: "y", dir: "up"};
+    return {key: "y", dir: "↑"};
   } else if (_.eq(offset, [-1, 1])) {
-    return {key: "u", dir: "up-right"};
+    return {key: "u", dir: "↗"};
   } else if (_.eq(offset, [0, 1])) {
-    return {key: "j", dir: "right"};
+    return {key: "j", dir: "→"};
   } else if (_.eq(offset, [1, 1])) {
-    return {key: "m", dir: "down-right"};
+    return {key: "m", dir: "↘"};
   } else if (_.eq(offset, [1, 0])) {
-    return {key: "n", dir: "down"};
+    return {key: "n", dir: "↓"};
   } else if (_.eq(offset, [1, -1])) {
-    return {key: "b", dir: "down-left"};
+    return {key: "b", dir: "↙"};
   } else if (_.eq(offset, [0, -1])) {
-    return {key: "g", dir: "left"};
+    return {key: "g", dir: "←"};
   } else if (_.eq(offset, [-1, -1])) {
-    return {key: "y", dir: "up-left"};
+    return {key: "t", dir: "↖"};
   } else {
     return {key: null, dir: null};
   }
