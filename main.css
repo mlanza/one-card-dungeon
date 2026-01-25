@@ -108,6 +108,12 @@ main {
   background-image: url(./images/a-side.webp);
   transform: rotate(0deg);
 }
+#dungeon:is([data-level='4'], [data-level='8'], [data-level='12']) {
+  background-position: center -107px;
+  background-image: url(./images/b-side.webp);
+  transform: rotate(0deg);
+}
+
 #occupants .die {
   margin-top: 0;
   margin-left: 0;
