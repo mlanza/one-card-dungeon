@@ -15,20 +15,29 @@ dom.toggleClass(document.body, "abrupt", _.includes(options, "abrupt") || monito
 const occupants = dom.sel1("#occupants");
 const dungeon = dom.sel1("#dungeon");
 const energy = dom.sel1("#energy");
+const source = dom.sel1("#source");
 const level = dom.sel1("[data-what='level']");
 const phase = dom.sel1("[data-what='phase']");
 
-const els = {level, phase, dungeon, occupants, energy};
+const els = {level, phase, dungeon, occupants, energy, source};
 const $state = $.atom(o.init());
 
+function placeSource(el, source){
+  const [row, col] = source || [null, null];
+  dom.attr(el, "data-row", row);
+  dom.attr(el, "data-col", col);
+}
+
 $.sub($state, function(state){
-  const {level, phase, occupants, energy, assigned, actions, choices} = state;
+  const {level, phase, occupants, energy, assigned, actions, choices, source} = state;
   const hero = _.first(occupants);
   const forced = _.includes(options, "forcing") && _.count(actions) === 1 ? _.first(actions) : null;
   const {abilities} = hero;
   const allocated = _.mapa(function(el, face, skill){
     return {el, face, skill};
   }, dom.sel("li", els.energy), _.concat(energy, _.repeat(3, null)), _.concat(assigned, _.repeat(3, "unassigned")));
+  placeSource(els.source, source);
+
   $.each(function({el, face, skill}){
     dom.attr(el, "data-face", face);
     dom.attr(el, "data-skill", skill);
