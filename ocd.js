@@ -137,6 +137,16 @@ export function level(level = 1, h = hero()) {
   return _.chain({ level, dungeon, occupants }, reset, beginEnergyPhase);
 }
 
+function permalink(state){
+  const {occupants, level} = state;
+  const hero = _.get(occupants, HERO);
+  const {abilities} = hero;
+  const permalink = _.chain(abilities, _.reducekv(function(memo, skill, value){
+    return _.conj(memo, `${skill}=${value}`);
+  }, [], _), _.join("&", _), _.str(`?level=${level}&`, _));
+  return _.assoc(state, "permalink", permalink);
+}
+
 const beginEnergyPhase = _.pipe(
   _.dissocIn(_, ["occupants", HERO, "speed"]),
   _.dissocIn(_, ["occupants", HERO, "defense"]),
@@ -145,6 +155,7 @@ const beginEnergyPhase = _.pipe(
   listActions([{type: "allot-energy", details: {rolling: [4, 5, 6]}}]));
 
 const reset = _.pipe(
+  permalink,
   _.assoc(_, "status", "adventuring"),
   _.assoc(_, "assigned", []),
   _.assoc(_, "energy", []),
@@ -152,10 +163,6 @@ const reset = _.pipe(
   _.dissoc(_, "passed"),
   _.dissoc(_, "attacked"),
   _.dissoc(_, "damage"));
-
-export function init() {
-  return level(1);
-}
 
 const wall = { type: "wall" };
 
@@ -436,9 +443,8 @@ function monster(type, health, speed, attack, defense, range) {
   return { type, health, speed, attack, defense, range };
 }
 
-function hero(kind = null) {
-  const abilities = { speed: 1, attack: 1, defense: 1, range: 2 };
-  return { type: "hero", health: 6, kind, abilities };
+export function hero(abilities = { speed: 1, attack: 1, defense: 1, range: 2 }) {
+  return { type: "hero", health: 6, abilities };
 }
 
 function skill(key) {

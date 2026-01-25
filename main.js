@@ -7,22 +7,33 @@ import * as o from "./ocd.js";
 
 const die = dom.tag("li", {class: "die"});
 const li = dom.tag("li");
+const a = dom.tag("a");
 
 const params = new URLSearchParams(location.search)
 const options = params.get('options')?.split(",")
 const monitored = !!_.chain(params.get('monitor')?.split(","), _.compact, _.blot);
 
-dom.toggleClass(document.body, "abrupt", _.includes(options, "abrupt") || monitored);
-const occupants = dom.sel1("#occupants");
-const dungeon = dom.sel1("#dungeon");
-const energy = dom.sel1("#energy");
-const source = dom.sel1("#source");
-const dests = dom.sel1("#dests");
-const level = dom.sel1("[data-what='level']");
-const phase = dom.sel1("[data-what='phase']");
+const level = _.maybe(params.get("level"), _.blot, parseInt) || 1;
+const hero = _.chain(o.skills, _.reduce(function(memo, key){
+  const value = _.maybe(params.get(key), _.blot, parseInt);
+  return _.isNil(value) ? memo : _.assoc(memo, key, value);
+}, {}, _), _.blot, o.hero) ?? o.hero();
 
-const els = {level, phase, dungeon, occupants, energy, source, dests};
-const $state = $.atom(o.init());
+dom.toggleClass(document.body, "abrupt", _.includes(options, "abrupt") || monitored);
+
+const els = elements();
+const $state = $.atom(o.level(level, hero));
+
+function elements(){
+  const occupants = dom.sel1("#occupants");
+  const dungeon = dom.sel1("#dungeon");
+  const energy = dom.sel1("#energy");
+  const source = dom.sel1("#source");
+  const dests = dom.sel1("#dests");
+  const level = dom.sel1("[data-what='level']");
+  const phase = dom.sel1("[data-what='phase']");
+  return {level, phase, dungeon, occupants, energy, source, dests};
+}
 
 function place(el, coord){
   const [row, col] = coord || [null, null];
@@ -57,7 +68,7 @@ function reconciledOccupants(els){
 }
 
 $.sub($state, function(state){
-  const {level, phase, occupants, energy, assigned, actions, choices, source, dests} = state;
+  const {level, phase, occupants, energy, assigned, actions, choices, source, dests, permalink} = state;
   const hero = _.first(occupants);
   const forced = _.includes(options, "forcing") && _.count(actions) === 1 ? _.first(actions) : null;
   const {abilities} = hero;
@@ -81,7 +92,7 @@ $.sub($state, function(state){
     dom.attr(dom.sel1(`#abilities [data-skill='${skill}']`), "data-face", face);
   }, o.skills);
   dom.attr(els.dungeon, "data-level", level);
-  dom.text(els.level, level);
+  dom.html(els.level, a({href: permalink}, level));
   dom.text(els.phase, phase);
 
   _.chain(state, reconciledOccupants(els.occupants), $.each(function({num, el, coord, occupant}){
@@ -133,7 +144,7 @@ $.on(document, "keydown", function(e){
 
 reg({ $state, o });
 cmd();
-
+/*
 $.swap($state, o.act({type: "allot-energy", details: {rolling: [4,5,6]}}));
 $.swap($state, o.act({type: "assign-energy", details: {attribute: "speed", die: 4}}));
 $.swap($state, o.act({type: "assign-energy", details: {attribute: "attack", die: 5}}));
@@ -199,5 +210,5 @@ $.swap($state, o.act({type: "assign-energy", details: {attribute: "attack", die:
 $.swap($state, o.act({type: "move", details: {source: [1, 3], offset: [0, -1], speed: 2}}));
 //$.swap($state, o.act({type: "attack", details: {attackers: [0], defender: 1}}));
 //$.swap($state, o.act({type: "heal"}));
-
+*/
 dom.addClass(document.body, "ready");
