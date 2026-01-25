@@ -287,21 +287,21 @@ function beginEndOfLevelPhase(state){
 
 function direction(offset) {
   if (_.eq(offset, [-1, 0])) {
-    return {key: "y", dir: "↑"};
+    return {key: "y", dir: "up"};
   } else if (_.eq(offset, [-1, 1])) {
-    return {key: "u", dir: "↗"};
+    return {key: "u", dir: "up-right"};
   } else if (_.eq(offset, [0, 1])) {
-    return {key: "j", dir: "→"};
+    return {key: "j", dir: "right"};
   } else if (_.eq(offset, [1, 1])) {
-    return {key: "m", dir: "↘"};
+    return {key: "m", dir: "down-right"};
   } else if (_.eq(offset, [1, 0])) {
-    return {key: "n", dir: "↓"};
+    return {key: "n", dir: "down"};
   } else if (_.eq(offset, [1, -1])) {
-    return {key: "b", dir: "↙"};
+    return {key: "b", dir: "down-left"};
   } else if (_.eq(offset, [0, -1])) {
-    return {key: "g", dir: "←"};
+    return {key: "g", dir: "left"};
   } else if (_.eq(offset, [-1, -1])) {
-    return {key: "t", dir: "↖"};
+    return {key: "t", dir: "up-left"};
   } else {
     return {key: null, dir: null};
   }
@@ -321,7 +321,7 @@ function listActions(acts){
       case "move": {
         const {offset} = details;
         const {key, dir} = direction(offset);
-        return {key, desc: `move ${dir}`};
+        return {key, desc: `${dir}`};
       }
       case "attack": {
         return {key: " ", desc: `attack`};
@@ -338,7 +338,7 @@ function listActions(acts){
         return {key: "h", desc: "heal"};
       }
       default:
-        return null;
+        return {key: null, desc: null};
     }
   }, acts);
   return function(state){

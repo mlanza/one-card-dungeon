@@ -22,7 +22,7 @@ const els = {level, phase, dungeon, occupants, energy};
 const $state = $.atom(o.init());
 
 $.sub($state, function(state){
-  const {level, phase, occupants, energy, assigned, actions} = state;
+  const {level, phase, occupants, energy, assigned, actions, choices} = state;
   const hero = _.first(occupants);
   const forced = _.count(actions) === 1 ? _.first(actions) : null;
   const {abilities} = hero;
@@ -37,6 +37,10 @@ $.sub($state, function(state){
     return face
   }, allocated);
   dom.attr(document.body, "data-rolled", rolled);
+  const disp = _.chain(choices, _.map(function({key, desc}){
+    return `${key} = ${desc}`;
+  }, _), _.join(", ", _));
+  dom.text(dom.sel1("#choices"), disp);
   $.each(function(skill){
     const face = _.get(abilities, skill);
     dom.attr(dom.sel1(`#abilities [data-skill='${skill}']`), "data-face", face);
