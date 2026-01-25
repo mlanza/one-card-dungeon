@@ -285,24 +285,23 @@ function beginEndOfLevelPhase(state){
   return _.chain(state, listActions(acts), _.assoc(_, "phase", "end of level"));
 }
 
-
 function direction(offset) {
   if (_.eq(offset, [-1, 0])) {
-    return {key: "y", dir: "↑"};
+    return {key: "y", dir: "up"};
   } else if (_.eq(offset, [-1, 1])) {
-    return {key: "u", dir: "↗"};
+    return {key: "u", dir: "up-right"};
   } else if (_.eq(offset, [0, 1])) {
-    return {key: "j", dir: "→"};
+    return {key: "j", dir: "right"};
   } else if (_.eq(offset, [1, 1])) {
-    return {key: "m", dir: "↘"};
+    return {key: "m", dir: "right-down"};
   } else if (_.eq(offset, [1, 0])) {
-    return {key: "n", dir: "↓"};
+    return {key: "n", dir: "down"};
   } else if (_.eq(offset, [1, -1])) {
-    return {key: "b", dir: "↙"};
+    return {key: "b", dir: "down-left"};
   } else if (_.eq(offset, [0, -1])) {
-    return {key: "g", dir: "←"};
+    return {key: "g", dir: "left"};
   } else if (_.eq(offset, [-1, -1])) {
-    return {key: "t", dir: "↖"};
+    return {key: "t", dir: "up-left"};
   } else {
     return {key: null, dir: null};
   }
@@ -351,20 +350,33 @@ function asChoice(idx, {type, details}){
 }
 
 export function renderChoices(choices, dests){
-  return dests ?
-    _.chain(dests, _.count, _.inc, _.range(1, _), _.map(_.str("[",_,"]"), _), _.toArray, _.join(" or ", _), _.str("move monster to ", _, _.count(dests) > 1 ? "?" : "")) :
-    _.chain(choices, _.map(function({key, desc}){
+  return _.chain(choices, _.map(function({key, desc}){
       return `${key} = ${desc}`;
     }, _), _.join(", ", _));
 }
 
 function listActions(acts){
   const choices = _.chain(acts, _.mapIndexed(asChoice, _), _.toArray);
-  const monsterMoves = _.filtera(function({type}){
+  const monsterMoves = _.chain(acts, _.filtera(function({type}){
     return type === "monster-move";
-  }, acts);
-  const dests = _.chain(monsterMoves, _.mapa(_.getIn(_, ["details", "dest"]), _), _.seq);
+  }, _), _.seq);
   const source = _.chain(monsterMoves, _.first, _.getIn(_, ["details", "source"]));
+  const monsterDests = _.maybe(monsterMoves, _.mapIndexed(function(idx, {details}){
+    const {dest} = details;
+    const which = idx + 1;
+    return {which, dest};
+  }, _));
+  const moves = _.chain(acts, _.filtera(function({type}){
+    return type === "move";
+  }, _), _.seq);
+  const heroDests = _.maybe(moves, _.mapa(function({details}){
+    const {source, offset} = details;
+    const dest = step(source, offset);
+    const {key} = direction(offset);
+    const which = key;
+    return {which, dest};
+  }, _));
+  const dests = heroDests ?? monsterDests;
   return _.pipe(
     _.assoc(_, "actions", acts),
     _.assoc(_, "choices", choices),
@@ -456,6 +468,8 @@ export function assignEnergy({attribute}) {
     );
   };
 }
+
+const step = _.mapa(_.add, _, _);
 
 export function coord(occupant, { occupants, dungeon }) {
   if (!_.isInt(occupant)) {
@@ -577,12 +591,13 @@ function clear(dungeon){
 */
 function moves(state) {
   const hero = _.get(state.occupants, HERO);
+  const source = where(HERO, state.dungeon);
   const { speed } = hero;
   return _.chain(coord(HERO, state), (coord) => adjacencies(coord, state), _.filtera(function (meta) {
     return meta.speed <= speed && meta.speed !== 0 && meta.what == null;
   }, _), _.mapa(function ({ offset, speed }) {
     const type = "move";
-    const details = { offset, speed };
+    const details = { source, offset, speed };
     return { type, details };
   }, _));
 }
