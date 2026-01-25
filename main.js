@@ -94,6 +94,7 @@ $.on(document, "keydown", function(e){
     const {key} = choice || {key: null};
     return key == combo;
   }, choices);
+  choice && e.preventDefault();
   _.maybe(choice, _.get(actions, _), o.act, $.swap($state, _));
 });
 

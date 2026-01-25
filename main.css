@@ -129,6 +129,7 @@ main {
   text-align: center;
   z-index: 100;
   font-weight: 100;
+  font-size: .8em;
 }
 
 .die {
