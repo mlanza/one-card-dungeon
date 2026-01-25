@@ -62,16 +62,6 @@ $.sub($state, function(state){
   }
 });
 
-function choose(idx = 0){
-  const action = _.chain($state, _.deref, _.get(_, "actions"), _.get(_, idx));
-  if (action){
-    console.log("chose", action);
-    $.swap($state, o.act(action));
-  } else {
-    console.error("Invalid choice.");
-  }
-}
-
 function keycombo(e){
   return _.chain(["ctrl", "shift", "key"], _.reduce(function(memo, what){
     if (what === "key") {
@@ -98,7 +88,7 @@ $.on(document, "keydown", function(e){
   _.maybe(choice, _.get(actions, _), o.act, $.swap($state, _));
 });
 
-reg({ $state, o, choose });
+reg({ $state, o });
 cmd();
 
 $.swap($state, o.act({type: "allot-energy", details: {rolling: [4,5,6]}}));
