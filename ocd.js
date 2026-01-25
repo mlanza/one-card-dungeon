@@ -899,6 +899,5 @@ export function keycombo(e){
       return e.shiftKey ? _.conj(memo, what) : memo;
     }
     return memo;
-  }, [], _), _.join("+", _), _.replace(_, "Arrow", ""), _.lowerCase)
+  }, [], _), _.join("+", _), _.replace(_, "Arrow", ""), _.lowerCase);
 }
-
