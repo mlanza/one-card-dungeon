@@ -307,6 +307,12 @@ function direction(offset) {
   }
 }
 
+function cellAddress([row, col]) {
+  const c = _.get(["A", "B", "C", "D", "E"], col);
+  const i = row + 1;
+  return `${c}${i}`;
+}
+
 function asChoice(idx, {type, details}){
   switch(type) {
     case "allot-energy":
@@ -319,9 +325,8 @@ function asChoice(idx, {type, details}){
     }
     case "monster-move": {
       const {dest} = details;
-      const [row, col] = dest;
       const key = idx + 1;
-      const desc = `monster to [${col + 1}, ${row + 1}]`; //user sees locations as col:row
+      const desc = `monster to ${cellAddress(dest)}`; //user sees locations as col:row
       return {key, desc};
     }
     case "move": {
