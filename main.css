@@ -90,21 +90,21 @@ main {
   position: absolute;
   width: 432px;
   height: 472px;
-  background-position: center -107px;
   background-repeat: no-repeat;
   background-image: url(./images/a-side.webp);
 }
 #dungeon:is([data-level='1'], [data-level='5'], [data-level='9']) {
-  background-image: url(./images/a-side.webp);
   background-position: center -20px;
+  background-image: url(./images/a-side.webp);
   transform: rotate(180deg);
 }
 #dungeon:is([data-level='2'], [data-level='6'], [data-level='10']) {
-  background-image: url(./images/b-side.webp);
   background-position: center -20px;
+  background-image: url(./images/b-side.webp);
   transform: rotate(180deg);
 }
 #dungeon:is([data-level='3'], [data-level='7'], [data-level='11']) {
+  background-position: center -107px;
   background-image: url(./images/a-side.webp);
   transform: rotate(0deg);
 }
@@ -113,7 +113,6 @@ main {
   background-image: url(./images/b-side.webp);
   transform: rotate(0deg);
 }
-
 #occupants .die {
   margin-top: 0;
   margin-left: 0;
