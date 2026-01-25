@@ -1,5 +1,4 @@
 import _ from "./libs/atomic_/core.js";
-//import $ from "./libs/atomic_/shell.js";
 import {add, paths} from "./libs/paths.js";
 export { default as paths } from "./libs/paths.js";
 import * as eff from "./libs/effects.js";
@@ -741,7 +740,7 @@ export function monsterMoves(state){
   const {dungeon} = state;
   return _.maybe(state, closestMonsters, _.mapcat(function(occupant){
     const source = where(occupant, dungeon);
-    return _.chain(track(occupant, state), /*$.see("tracked"),*/ dests, _.map(function(dest){
+    return _.chain(track(occupant, state), dests, _.map(function(dest){
       //const route = _.first(paths(source, dest, dungeon));
       const type = "monster-move";
       const details = {occupant, source, dest}; //TODO add route?
