@@ -242,7 +242,7 @@ main {
   position: absolute;
   display: block;
   top: 525px;
-  left: 60px;
+  left: calc(50% - 216px + 60px);
   display: flex;
   gap: 0;
 }
@@ -257,7 +257,7 @@ main {
 
   position: absolute;
   top: 619px;
-  left: -170px;
+  left: calc(50% - 216px - 170px);
 
   display: flex;
   justify-content: flex-end;
