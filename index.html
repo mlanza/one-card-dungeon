@@ -5,8 +5,34 @@
   <title>One Card Dungeon</title>
   <script type="module" src="./main.js"></script>
   <link rel="stylesheet" type = "text/css" href = "./main.css">
+  <link rel="icon" href="/ocd.ico">
 </head>
 <body>
-  <h1>One Card Dungeon</h1>
+  <div id="credits">
+    By Barny Skinner
+  </div>
+  <dl id="stats">
+    <dt>Level:</dt><dd data-what="level"></dd>
+    <dt>Phase:</dt><dd data-what="phase"></dd>
+  </dl>
+  <div id="choices"></div>
+  <main>
+    <h1>One Card Dungeon</h1>
+    <div id="dungeon" data-level="1"></div>
+    <ol id="occupants"></ol>
+    <div id="source"></div>
+    <ol id="dests"></ol>
+  </main>
+  <ul id="abilities">
+    <li class="die" data-skill="speed"></li>
+    <li class="die" data-skill="attack"></li>
+    <li class="die" data-skill="defense"></li>
+    <li class="die" data-skill="range"></li>
+  </ul>
+  <ul id="energy">
+    <li class="die" data-skill="unassigned"></li>
+    <li class="die" data-skill="unassigned"></li>
+    <li class="die" data-skill="unassigned"></li>
+  </ul>
 </body>
 </html>

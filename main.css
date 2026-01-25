@@ -1,11 +1,343 @@
-@import url('https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
 body {
+  font-family: "Press Start 2P", system-ui;
+  font-weight: 400;
   background-color: #36454F;
   color: white;
-  padding: 1em;
+  padding: 5px;
 }
-h1 {
+main, #dungeon, #abilities, #energy {
+  opacity: 0;
+  transition: opacity 1300ms ease;
+}
+#credits, #stats {
+  opacity: 0;
+  transition: opacity 1000ms ease 1000ms;
+}
+#abilities, #energy {
+  opacity: 0;
+  transition: opacity 1000ms ease 1700ms, top 500ms ease .75s;
+}
+main {
+  transform: translateY(-600px);
+  transition: transform 1300ms ease;
+}
+.ready main {
+  transform: translateY(0);
+}
+.ready :is(#credits, #stats, main, #dungeon, #abilities, #energy) {
+  opacity: 1;
+}
+body.abrupt * {
+  transition: none !important;
+}
+
+#stats, #credits {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 0 .75rem;
+
+  text-align: right;
   margin: 0;
-  font-family: "Almendra", serif;
 }
+#stats {
+  float: left;
+}
+
+#stats dt {
+  font-weight: 400;
+  margin-bottom: 10px;
+}
+#stats dd {
+  margin: 0;
+  text-align: left;
+  text-transform: capitalize;
+}
+div.dungeon[data-level='1'] img.b-side {
+  display: none;
+}
+div.dungeon[data-level='1'] img.a-side {
+  transform: rotate(180deg);
+}
+main {
+  background-color: black;
+  border-radius: 1em;
+  box-shadow: 14px 14px 12px rgba(0, 0, 0, 0.25);
+  scale: 1;
+  width: 432px;
+  height: 524px;
+  border: solid 1px transparent;
+  margin: 0 auto;
+  text-align: center;
+}
+body[data-phase='end of level'] #dungeon {
+  opacity: 0;
+}
+#credits {
+  float: right;
+}
+#credits dt, dd {
+  display: block;
+}
+#occupants {
+  height: 370px;
+  width: 370px;
+  position: absolute;
+  top: 42px;
+  left: 28px;
+}
+#dungeon {
+  top: 39px;
+  left: 0;
+  position: absolute;
+  width: 432px;
+  height: 472px;
+  background-repeat: no-repeat;
+}
+#dungeon:is([data-level='1'], [data-level='5'], [data-level='9']) {
+  background-position: center -18px;
+  background-image: url(./images/a-side.webp);
+  transform: rotate(180deg);
+}
+#dungeon:is([data-level='2'], [data-level='6'], [data-level='10']) {
+  background-position: center -18px;
+  background-image: url(./images/b-side.webp);
+  transform: rotate(180deg);
+}
+#dungeon:is([data-level='3'], [data-level='7'], [data-level='11']) {
+  background-position: center -107px;
+  background-image: url(./images/a-side.webp);
+  transform: rotate(0deg);
+}
+#dungeon:is([data-level='4'], [data-level='8'], [data-level='12']) {
+  background-position: center -107px;
+  background-image: url(./images/b-side.webp);
+  transform: rotate(0deg);
+}
+#occupants {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+#occupants .die {
+  margin-top: 0;
+  margin-left: 0;
+  position: absolute;
+  height: 74px;
+  width: 74px;
+}
+#choices {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  padding: 10px;
+  width: 100%;
+  height: 1em;
+  text-align: center;
+  z-index: 100;
+  font-weight: 100;
+  font-size: .8em;
+}
+#dests {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+#source,
+
+#dests li {
+  position: absolute;
+  width: 74px;
+  height: 74px;
+  margin-top: 42px;
+  margin-left: 28px;
+  visibility: hidden;
+  display: flex;
+  align-items: center;      /* vertical */
+  justify-content: center;  /* horizontal */
+
+  background:
+    linear-gradient(#fff 0 0) top left,
+    linear-gradient(#fff 0 0) top left,
+    linear-gradient(#fff 0 0) top right,
+    linear-gradient(#fff 0 0) top right,
+    linear-gradient(#fff 0 0) bottom left,
+    linear-gradient(#fff 0 0) bottom left,
+    linear-gradient(#fff 0 0) bottom right,
+    linear-gradient(#fff 0 0) bottom right;
+
+  background-size:
+    16px 4px,  /* TL horizontal */
+    4px 16px,  /* TL vertical */
+
+    16px 4px,  /* TR horizontal */
+    4px 16px,  /* TR vertical */
+
+    16px 4px,  /* BL horizontal */
+    4px 16px,  /* BL vertical */
+
+    16px 4px,  /* BR horizontal */
+    4px 16px;  /* BR vertical */
+
+  background-repeat: no-repeat;
+}
+
+
+.die {
+  width: 74px;
+  height: 74px;
+  display: inline-block;
+  padding: 0;
+  margin: 0;
+  opacity: 1;
+  background-image: url(./images/dice.png);
+  background-repeat: no-repeat;
+  background-size: auto 160px;
+  box-shadow: 14px 14px 12px rgba(0, 0, 0, 0.25);
+  transition: left 1500ms ease, top 1500ms ease, opacity 700ms ease;
+}
+:link, :visited {
+  color: yellow;
+}
+.die[data-health='0'] {
+  opacity: 0;
+}
+.die[data-type="monster"] {
+  background-image: url(./images/monster-dice.png);
+}
+.die[data-face="1"] { background-position:    0     0; }
+.die[data-face="2"] { background-position:  -74px   0; }
+.die[data-face="3"] { background-position: -147px   0; }
+.die[data-face="4"] { background-position:    0   -77px; }
+.die[data-face="5"] { background-position:  -74px -77px; }
+.die[data-face="6"] { background-position: -147px -77px; }
+
+[data-row='0'] {
+  top: 0;
+  visibility: visible !important;
+}
+[data-row='1'] {
+  top: 74px;
+  visibility: visible !important;
+}
+[data-row='2'] {
+  top: 150px;
+  visibility: visible !important;
+}
+[data-row='3'] {
+  top: 222px;
+  visibility: visible !important;
+}
+[data-row='4'] {
+  top: 297px;
+  visibility: visible !important;
+}
+[data-col='0'] {
+  left: 0;
+}
+[data-col='1'] {
+  left: 74px;
+}
+[data-col='2'] {
+  left: 148px;
+}
+[data-col='3'] {
+  left: 222px;
+}
+[data-col='4'] {
+  left: 297px;
+}
+#abilities {
+  border: solid 1px transparent;
+  height: 5em;
+  margin-top: 1em;
+  list-style: none;
+  width: 432px;
+  position: absolute;
+  display: block;
+  top: 525px;
+  left: calc(50% - 216px + 60px);
+  display: flex;
+  gap: 0;
+}
+
+#energy {
+  border: 1px solid transparent;
+  width: 500px;
+  height: 70px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+
+  position: absolute;
+  top: 619px;
+  left: calc(50% - 216px - 170px);
+
+  display: flex;
+  justify-content: flex-end;
+  gap: 0;
+  align-items: center;
+}
+[data-rolled="false"] #energy {
+  top: 542px;
+}
+[data-rolled="true"] #energy {
+  animation: bump .5s ease-in;
+}
+
+#energy li {
+  position: absolute;
+  transition: left 300ms ease;
+  --will-change: transform;
+  left: 160px;
+}
+#energy li[data-skill="unassigned"]:nth-child(1) {
+  left: 154px;
+}
+#energy li[data-skill="unassigned"]:nth-child(2){
+  left: 77px;
+}
+#energy li[data-skill="unassigned"]:nth-child(3){
+  left: 0;
+}
+#energy li[data-skill="speed"]{
+  left: 270px;
+}
+#energy li[data-skill="attack"]{
+  left: 345px;
+}
+#energy li[data-skill="defense"]{
+  left: 420px;
+}
+
+h1 {
+  margin: 15px 0 0;
+  font-size: 1.5em;
+  word-spacing: -.40em;
+}
+
+@keyframes bump {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  15% {
+    transform: translate3d(0, -8px, 0);
+  }
+  30% {
+    transform: translate3d(0, 0, 0);
+  }
+  45% {
+    transform: translate3d(0, -5px, 0);
+  }
+  60% {
+    transform: translate3d(0, 0, 0);
+  }
+  85% {
+    transform: translate3d(0, -2px, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+

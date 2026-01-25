@@ -5,3 +5,8 @@ An implementation of [One Card Dungeon](https://boardgamegeek.com/boardgame/3192
 ![One Card Dungeon](./media/banner.webp)
 
 Read [the rules](./OCD_rules_ENG.pdf).
+
+## Credits
+
+* Designed by Barney Skinner.
+* Dice art attributed to [Vircon32](https://opengameart.org/content/pixel-art-dice-faces).
