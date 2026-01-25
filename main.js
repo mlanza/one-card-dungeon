@@ -90,7 +90,7 @@ $.sub($state, function(state){
       const [row, col] = coord;
       const type = num == 0 ? "hero" : "monster";
       const tgt = el ?? die({"data-type": type});
-      dom.attr(tgt, "data-num", num, "data-face", health, "data-row", row, "data-col", col);
+      dom.attr(tgt, "data-num", num, "data-face", health, "data-health", health, "data-row", row, "data-col", col);
       if (!el) {
         dom.append(els.occupants, tgt);
       }

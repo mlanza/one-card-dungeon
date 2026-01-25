@@ -774,26 +774,10 @@ function track(monster, {dungeon, occupants}){
 }
 
 export function positions({dungeon, occupants}){
-  return _.chain(dungeon, _.reducekv(function(memo, r, row){
-    return _.reducekv(function(memo, c, id){
-      const coord = [r, c];
-      const occupant = _.get(occupants, id);
-      return _.isInt(id) ? _.conj(memo, {id, occupant, coord}) : memo;
-    }, memo, row);
-  }, [], _), _.sort(_.asc(_.get(_, "id")), _));
-}
-
-export function render({dungeon, occupants}){
-  function visible(cell){
-    if (cell == null) {
-      return ".";
-    }
-    const occupant = _.get(occupants, cell);
-    return !occupant || occupant.health > 0 ? cell : "."
-  }
-  return _.chain(dungeon, _.mapa(function(row){
-    return _.str(..._.mapa(visible, row));
-  }, _), _.join("\n", _));
+  return _.chain(occupants, _.mapIndexed(function(id, occupant){
+    const coord = where(id, dungeon) ?? occupant.spot;
+    return {id, occupant, coord};
+  }, _), _.toArray);
 }
 
 export function canAttack(attacker, defender, state){
