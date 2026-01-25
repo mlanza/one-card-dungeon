@@ -85,7 +85,7 @@ main {
   left: 28px;
 }
 #dungeon {
-  top: 38px;
+  top: 39px;
   left: 0;
   position: absolute;
   width: 432px;
@@ -94,14 +94,17 @@ main {
   background-repeat: no-repeat;
   background-image: url(./images/a-side.webp);
 }
-#dungeon[data-level='2'] {
-  background-image: url(./images/b-side.webp);
+#dungeon:is([data-level='1'], [data-level='5'], [data-level='9']) {
+  background-image: url(./images/a-side.webp);
   background-position: center -20px;
-
   transform: rotate(180deg);
 }
-#dungeon[data-level='3'] {
-  top: 39px;
+#dungeon:is([data-level='2'], [data-level='6'], [data-level='10']) {
+  background-image: url(./images/b-side.webp);
+  background-position: center -20px;
+  transform: rotate(180deg);
+}
+#dungeon:is([data-level='3'], [data-level='7'], [data-level='11']) {
   background-image: url(./images/a-side.webp);
   transform: rotate(0deg);
 }
