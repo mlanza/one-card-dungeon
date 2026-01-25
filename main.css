@@ -71,8 +71,8 @@ main {
   margin: 0 auto;
   text-align: center;
 }
-body[data-phase='end of level'] {
-  /*HERE*/
+body[data-phase='end of level'] #dungeon {
+  opacity: 0;
 }
 #credits {
   float: right;
