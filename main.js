@@ -133,4 +133,3 @@ $.on(document, "keydown", function(e){
 reg({ $state, o });
 //$.each(_.pipe(o.act, $.swap($state, _)), actions);
 dom.addClass(document.body, "ready");
-cmd();
