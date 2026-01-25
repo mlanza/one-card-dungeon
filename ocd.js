@@ -284,11 +284,19 @@ function closeMonsterAttackPhase(state){
 }
 
 function beginEndOfLevelPhase(state){
-  const acts = _.chain(skills, _.mapa(function(skill){
-    const type = "upgrade";
-    const details = {skill};
-    return {type, details};
-  }, _), _.conj(_, {type: "heal"}));
+  const {occupants} = state;
+  const {abilities} = _.get(occupants, HERO);
+  const acts = _.chain(skills,
+    _.filter(function(skill){
+      const curr = _.get(abilities, skill);
+      return curr < 6;
+    }, _),
+    _.mapa(function(skill){
+      const type = "upgrade";
+      const details = {skill};
+      return {type, details};
+    }, _),
+    _.conj(_, {type: "heal"}));
   return _.chain(state, listActions(acts), _.assoc(_, "phase", "end of level"));
 }
 
