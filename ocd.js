@@ -308,53 +308,61 @@ function direction(offset) {
   }
 }
 
-function listActions(acts){
-  const choices = _.chain(acts, _.mapIndexed(function(idx, {type, details}){
-    switch(type) {
-      case "allot-energy":
-        return {key: "r", desc: "roll energy dice"};
-      case "assign-energy": {
-        const {attribute, die} = details;
-        const key = _.first(attribute);
-        const desc = `energize ${attribute} by ${die}`;
-        return {key, desc};
-      }
-      case "monster-move": {
-        const {dest} = details;
-        const [row, col] = dest;
-        const key = idx + 1;
-        const desc = `monster to row ${row + 1} & col ${col + 1}`;
-        return {key, desc};
-      }
-      case "move": {
-        const {offset} = details;
-        const {key, dir} = direction(offset);
-        return {key, desc: `${dir}`};
-      }
-      case "attack": {
-        const {defender} = details;
-        return {key: "enter", desc: `${defender === 0 ? "monster" : "hero"} attack`};
-      }
-      case "pass":
-        return {key: "escape", desc: "pass"};
-      case "upgrade": {
-        const {skill} = details;
-        const key = _.first(skill);
-        const desc = `upgrade ${skill}`;
-        return {key, desc};
-      }
-      case "heal": {
-        return {key: "h", desc: "heal"};
-      }
-      default:
-        return {key: null, desc: null};
+function asChoice(idx, {type, details}){
+  switch(type) {
+    case "allot-energy":
+      return {key: "r", desc: "roll energy dice"};
+    case "assign-energy": {
+      const {attribute, die} = details;
+      const key = _.first(attribute);
+      const desc = `energize ${attribute} by ${die}`;
+      return {key, desc};
     }
-  }, _), _.toArray);
-  return function(state){
-    return _.chain(state,
-      _.assoc(_, "actions", acts),
-      _.assoc(_, "choices", choices));
+    case "monster-move": {
+      const {dest} = details;
+      const [row, col] = dest;
+      const key = idx + 1;
+      const desc = `monster to row ${row + 1} & col ${col + 1}`;
+      return {key, desc};
+    }
+    case "move": {
+      const {offset} = details;
+      const {key, dir} = direction(offset);
+      return {key, desc: `${dir}`};
+    }
+    case "attack": {
+      const {defender} = details;
+      return {key: "enter", desc: `${defender === 0 ? "monster" : "hero"} attack`};
+    }
+    case "pass":
+      return {key: "escape", desc: "pass"};
+    case "upgrade": {
+      const {skill} = details;
+      const key = _.first(skill);
+      const desc = `upgrade ${skill}`;
+      return {key, desc};
+    }
+    case "heal": {
+      return {key: "h", desc: "heal"};
+    }
+    default:
+      return {key: null, desc: null};
   }
+}
+
+function listActions(acts){
+  const choices = _.chain(acts, _.mapIndexed(asChoice, _), _.toArray);
+  const monsterMoves = _.filtera(function({type}){
+    return type === "monster-move";
+  }, acts);
+  const dests = _.chain(monsterMoves, _.mapa(_.getIn(_, ["details", "dest"]), _), _.seq);
+  const source = _.chain(monsterMoves, _.first, _.getIn(_, ["details", "source"]));
+  return _.pipe(
+    _.assoc(_, "actions", acts),
+    _.assoc(_, "choices", choices),
+    _.assoc(_, "source", source),
+    _.assoc(_, "dests", dests),
+    _.compact);
 }
 
 function heal(){
