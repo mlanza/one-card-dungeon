@@ -324,7 +324,7 @@ function listActions(acts){
         return {key, desc: `${dir}`};
       }
       case "attack": {
-        return {key: " ", desc: `attack`};
+        return {key: "enter", desc: `attack`};
       }
       case "pass":
         return {key: "escape", desc: "pass"};
