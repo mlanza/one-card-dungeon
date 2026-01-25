@@ -147,6 +147,7 @@ const beginEnergyPhase = _.pipe(
 const reset = _.pipe(
   _.assoc(_, "status", "adventuring"),
   _.assoc(_, "assigned", []),
+  _.assoc(_, "energy", []),
   _.assoc(_, "moved", []),
   _.dissoc(_, "passed"),
   _.dissoc(_, "attacked"),
@@ -308,7 +309,7 @@ function direction(offset) {
 }
 
 function listActions(acts){
-  const choices = _.mapa(function({type, details}){
+  const choices = _.chain(acts, _.mapIndexed(function(idx, {type, details}){
     switch(type) {
       case "allot-energy":
         return {key: "r", desc: "roll energy dice"};
@@ -318,13 +319,21 @@ function listActions(acts){
         const desc = `assign ${die} to ${attribute}`;
         return {key, desc};
       }
+      case "monster-move": {
+        const {dest} = details;
+        const [row, col] = dest;
+        const key = idx + 1;
+        const desc = `monster to row ${row + 1} & col ${col + 1}`;
+        return {key, desc};
+      }
       case "move": {
         const {offset} = details;
         const {key, dir} = direction(offset);
         return {key, desc: `${dir}`};
       }
       case "attack": {
-        return {key: "enter", desc: `attack`};
+        const {defender} = details;
+        return {key: "enter", desc: `${defender === 0 ? "monster" : "hero"} attack`};
       }
       case "pass":
         return {key: "escape", desc: "pass"};
@@ -340,7 +349,7 @@ function listActions(acts){
       default:
         return {key: null, desc: null};
     }
-  }, acts);
+  }, _), _.toArray);
   return function(state){
     return _.chain(state,
       _.assoc(_, "actions", acts),

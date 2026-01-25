@@ -24,7 +24,7 @@ const $state = $.atom(o.init());
 $.sub($state, function(state){
   const {level, phase, occupants, energy, assigned, actions, choices} = state;
   const hero = _.first(occupants);
-  const forced = _.count(actions) === 1 ? _.first(actions) : null;
+  const forced = _.includes(options, "forcing") && _.count(actions) === 1 ? _.first(actions) : null;
   const {abilities} = hero;
   const allocated = _.mapa(function(el, face, skill){
     return {el, face, skill};
