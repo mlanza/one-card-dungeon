@@ -15,11 +15,11 @@ const isMonster = _.notEq(HERO, _);
 export const skills = ["speed", "attack", "defense", "range"];
 const assignable = _.chain(skills, _.butlast, _.toArray);
 
-export function level(level = 1, h = hero()) {
-  const s = monster("spider"  , 2, 5, 4, 4, 3);
-  const k = monster("skeleton", 3, 4, 5, 4, 4);
-  const t = monster("troll"   , 5, 3, 7, 7, 2);
-  const d = monster("dragon"  , 5, 5, 5, 5, 5);
+export function level(level, hero, effs) {
+  const spider = monster("spider"  , 2, 5, 4, 4, 3);
+  const skeleton = monster("skeleton", 3, 4, 5, 4, 4);
+  const troll = monster("troll"   , 5, 3, 7, 7, 2);
+  const dragon = monster("dragon"  , 5, 5, 5, 5, 5);
   const v = null; //vacant
 
   const levels = [{
@@ -30,7 +30,7 @@ export function level(level = 1, h = hero()) {
       [v, X, v, X, v],
       [0, v, v, v, v],
     ],
-    occupants: [h, s, s]
+    occupants: [hero, spider, spider]
   }, {
     dungeon: [ //2
       [v, v, 2, v, v],
@@ -39,7 +39,7 @@ export function level(level = 1, h = hero()) {
       [v, v, v, X, v],
       [v, v, v, v, 0],
     ],
-    occupants: [h, k, k]
+    occupants: [hero, skeleton, skeleton]
   }, {
     dungeon: [ //3
       [v, v, v, v, v],
@@ -48,7 +48,7 @@ export function level(level = 1, h = hero()) {
       [v, X, v, v, v],
       [0, v, v, v, v],
     ],
-    occupants: [h, t]
+    occupants: [hero, troll]
   },{
     dungeon: [ //4
       [v, 1, v, v, v],
@@ -57,7 +57,7 @@ export function level(level = 1, h = hero()) {
       [v, v, v, v, v],
       [v, v, v, v, 0],
     ],
-    occupants: [h, d]
+    occupants: [hero, dragon]
   },{
     dungeon: [ //5
       [v, 1, v, v, v],
@@ -66,7 +66,7 @@ export function level(level = 1, h = hero()) {
       [v, X, v, X, v],
       [0, v, v, v, 3],
     ],
-    occupants: [h, s, s, s]
+    occupants: [hero, spider, spider, spider]
   }, {
     dungeon: [ //6
       [v, 1, v, v, v],
@@ -75,7 +75,7 @@ export function level(level = 1, h = hero()) {
       [v, v, v, X, v],
       [3, v, v, v, 0],
     ],
-    occupants: [h, k, k, k]
+    occupants: [hero, skeleton, skeleton, skeleton]
   }, { //7
     dungeon: [
       [v, v, v, v, v],
@@ -84,7 +84,7 @@ export function level(level = 1, h = hero()) {
       [v, X, v, v, 2],
       [0, v, v, v, v],
     ],
-    occupants: [h, t, t]
+    occupants: [hero, troll, troll]
   }, {
     dungeon: [ //8
       [v, v, v, 1, v],
@@ -93,7 +93,7 @@ export function level(level = 1, h = hero()) {
       [v, v, v, v, v],
       [v, 2, v, v, 0],
     ],
-    occupants: [h, d, d]
+    occupants: [hero, dragon, dragon]
   }, {
     dungeon: [ //9
       [1, v, v, v, v],
@@ -102,7 +102,7 @@ export function level(level = 1, h = hero()) {
       [v, X, v, X, v],
       [0, v, 3, v, v],
     ],
-    occupants: [h, s, s, s]
+    occupants: [hero, spider, spider, spider]
   }, {
     dungeon: [ //10
       [v, v, v, v, v],
@@ -111,7 +111,7 @@ export function level(level = 1, h = hero()) {
       [1, v, v, X, v],
       [v, v, v, v, 0],
     ],
-    occupants: [h, k, k, k]
+    occupants: [hero, skeleton, skeleton, skeleton]
   }, {
     dungeon: [ //11
       [v, 1, v, 2, v],
@@ -120,7 +120,7 @@ export function level(level = 1, h = hero()) {
       [v, X, v, v, v],
       [0, v, v, v, v],
     ],
-    occupants: [h, t, t, t]
+    occupants: [hero, troll, troll, troll]
   },{
     dungeon: [ //12
       [v, v, v, v, v],
@@ -129,12 +129,12 @@ export function level(level = 1, h = hero()) {
       [3, v, v, v, v],
       [v, v, v, v, 0],
     ],
-    occupants: [h, d, d, d]
+    occupants: [hero, dragon, dragon, dragon]
   }];
 
   const {dungeon, occupants} = _.get(levels, level - 1);
 
-  return _.chain({ level, dungeon, occupants }, reset, beginEnergyPhase);
+  return _.chain({ level, dungeon, occupants, effs }, reset, beginEnergyPhase);
 }
 
 function permalink(state){
@@ -147,12 +147,19 @@ function permalink(state){
   return _.assoc(state, "permalink", permalink);
 }
 
-const beginEnergyPhase = _.pipe(
-  _.dissocIn(_, ["occupants", HERO, "speed"]),
-  _.dissocIn(_, ["occupants", HERO, "defense"]),
-  _.dissocIn(_, ["occupants", HERO, "attack"]),
-  _.assoc(_, "phase", "energy"),
-  listActions([{type: "allot-energy", details: {rolling: [4, 5, 6]}}]));
+function beginEnergyPhase(state){
+  const {effs} = state;
+  const type = "allot-energy";
+  const rolling = _.chain(effs.dice, _.take(3, _), _.toArray);
+  const details = {rolling};
+  const action = {type, details};
+  return _.chain(state,
+    _.dissocIn(_, ["occupants", HERO, "speed"]),
+    _.dissocIn(_, ["occupants", HERO, "defense"]),
+    _.dissocIn(_, ["occupants", HERO, "attack"]),
+    _.assoc(_, "phase", "energy"),
+    listActions([action]));
+}
 
 const reset = _.pipe(
   permalink,
@@ -411,9 +418,9 @@ function upgrade({skill}){
 }
 
 function descend(state){
-  const {occupants} = state;
+  const {occupants, effs} = state;
   const hero = _.get(occupants, HERO);
-  return level(state.level + 1, hero);
+  return level(state.level + 1, hero, effs);
 }
 
 function handleOutcomes(state){

@@ -1,7 +1,7 @@
 import _ from "./libs/atomic_/core.js";
 import $ from "./libs/atomic_/shell.js";
 import dom from "./libs/atomic_/dom.js";
-//import * as eff from "./libs/effects.js";
+import * as eff from "./libs/effects.js";
 import { reg, cmd } from "./libs/cmd.js";
 import * as o from "./ocd.js";
 
@@ -18,11 +18,12 @@ const abilities = _.chain(o.skills, _.reduce(function(memo, key){
   return _.isNil(value) ? memo : _.assoc(memo, key, value);
 }, {}, _), _.blot);
 const hero = abilities ? o.hero(abilities) : o.hero();
+const dice = _.repeatedly(eff.rolling(4, 5, 6));
 
 dom.toggleClass(document.body, "abrupt", _.includes(options, "abrupt") || monitored);
 
 const els = elements();
-const $state = $.atom(o.level(level, hero));
+const $state = $.atom(o.level(level, hero, {dice}));
 
 function elements(){
   const occupants = dom.sel1("#occupants");
@@ -144,7 +145,6 @@ $.on(document, "keydown", function(e){
 
 reg({ $state, o });
 cmd();
-
 $.swap($state, o.act({type: "allot-energy", details: {rolling: [4,5,6]}}));
 $.swap($state, o.act({type: "assign-energy", details: {attribute: "speed", die: 4}}));
 $.swap($state, o.act({type: "assign-energy", details: {attribute: "attack", die: 5}}));
@@ -208,7 +208,7 @@ $.swap($state, o.act({type: "assign-energy", details: {attribute: "speed", die: 
 $.swap($state, o.act({type: "assign-energy", details: {attribute: "defense", die: 5}}));
 $.swap($state, o.act({type: "assign-energy", details: {attribute: "attack", die: 6}}));
 $.swap($state, o.act({type: "move", details: {source: [1, 3], offset: [0, -1], speed: 2}}));
-//$.swap($state, o.act({type: "attack", details: {attackers: [0], defender: 1}}));
-//$.swap($state, o.act({type: "heal"}));
+$.swap($state, o.act({type: "attack", details: {attackers: [0], defender: 1}}));
+$.swap($state, o.act({type: "heal"}));
 
 dom.addClass(document.body, "ready");
