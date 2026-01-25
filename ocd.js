@@ -350,6 +350,14 @@ function asChoice(idx, {type, details}){
   }
 }
 
+export function renderChoices(choices, dests){
+  return dests ?
+    _.chain(dests, _.count, _.inc, _.range(1, _), _.map(_.str("[",_,"]"), _), _.toArray, _.join(" or ", _), _.str("move monster to ", _, _.count(dests) > 1 ? "?" : "")) :
+    _.chain(choices, _.map(function({key, desc}){
+      return `${key} = ${desc}`;
+    }, _), _.join(", ", _));
+}
+
 function listActions(acts){
   const choices = _.chain(acts, _.mapIndexed(asChoice, _), _.toArray);
   const monsterMoves = _.filtera(function({type}){

@@ -137,6 +137,7 @@ main {
   list-style: none;
 }
 #source,
+
 #dests li {
   position: absolute;
   width: 74px;
@@ -144,6 +145,9 @@ main {
   margin-top: 42px;
   margin-left: 28px;
   visibility: hidden;
+  display: flex;
+  align-items: center;      /* vertical */
+  justify-content: center;  /* horizontal */
 
   background:
     linear-gradient(#fff 0 0) top left,

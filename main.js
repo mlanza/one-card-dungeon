@@ -6,6 +6,7 @@ import { reg, cmd } from "./libs/cmd.js";
 import * as o from "./ocd.js";
 
 const die = dom.tag("span", {class: "die"});
+const li = dom.tag("li");
 
 const params = new URLSearchParams(location.search)
 const options = params.get('options')?.split(",")
@@ -16,28 +17,41 @@ const occupants = dom.sel1("#occupants");
 const dungeon = dom.sel1("#dungeon");
 const energy = dom.sel1("#energy");
 const source = dom.sel1("#source");
+const dests = dom.sel1("#dests");
 const level = dom.sel1("[data-what='level']");
 const phase = dom.sel1("[data-what='phase']");
 
-const els = {level, phase, dungeon, occupants, energy, source};
+const els = {level, phase, dungeon, occupants, energy, source, dests};
 const $state = $.atom(o.init());
 
-function placeSource(el, source){
-  const [row, col] = source || [null, null];
+function place(el, coord){
+  const [row, col] = coord || [null, null];
   dom.attr(el, "data-row", row);
   dom.attr(el, "data-col", col);
 }
 
+function placeAll(el, coords){
+  dom.html(el, null);
+  _.chain(coords, _.mapIndexed(function(idx, dest){
+    const which = idx + 1;
+    return {which, dest};
+  }, _), $.each(function({which, dest}){
+    const child = li(which)
+    place(child, dest);
+    dom.append(el, child);
+  }, _))
+}
+
 $.sub($state, function(state){
-  const {level, phase, occupants, energy, assigned, actions, choices, source} = state;
+  const {level, phase, occupants, energy, assigned, actions, choices, source, dests} = state;
   const hero = _.first(occupants);
   const forced = _.includes(options, "forcing") && _.count(actions) === 1 ? _.first(actions) : null;
   const {abilities} = hero;
   const allocated = _.mapa(function(el, face, skill){
     return {el, face, skill};
   }, dom.sel("li", els.energy), _.concat(energy, _.repeat(3, null)), _.concat(assigned, _.repeat(3, "unassigned")));
-  placeSource(els.source, source);
-
+  place(els.source, source);
+  placeAll(els.dests, dests)
   $.each(function({el, face, skill}){
     dom.attr(el, "data-face", face);
     dom.attr(el, "data-skill", skill);
@@ -46,10 +60,7 @@ $.sub($state, function(state){
     return face
   }, allocated);
   dom.attr(document.body, "data-rolled", rolled);
-  const disp = _.chain(choices, _.map(function({key, desc}){
-    return `${key} = ${desc}`;
-  }, _), _.join(", ", _));
-  dom.text(dom.sel1("#choices"), disp);
+  dom.text(dom.sel1("#choices"), o.renderChoices(choices, dests));
   $.each(function(skill){
     const face = _.get(abilities, skill);
     dom.attr(dom.sel1(`#abilities [data-skill='${skill}']`), "data-face", face);
