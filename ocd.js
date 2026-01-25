@@ -316,7 +316,7 @@ function listActions(acts){
       case "assign-energy": {
         const {attribute, die} = details;
         const key = _.first(attribute);
-        const desc = `assign ${die} to ${attribute}`;
+        const desc = `energize ${attribute} by ${die}`;
         return {key, desc};
       }
       case "monster-move": {
