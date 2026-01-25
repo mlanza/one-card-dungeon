@@ -115,6 +115,11 @@ body[data-phase='end of level'] #dungeon {
   background-image: url(./images/b-side.webp);
   transform: rotate(0deg);
 }
+#occupants {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
 #occupants .die {
   margin-top: 0;
   margin-left: 0;

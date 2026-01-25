@@ -5,7 +5,7 @@ import dom from "./libs/atomic_/dom.js";
 import { reg, cmd } from "./libs/cmd.js";
 import * as o from "./ocd.js";
 
-const die = dom.tag("span", {class: "die"});
+const die = dom.tag("li", {class: "die"});
 const li = dom.tag("li");
 
 const params = new URLSearchParams(location.search)
@@ -39,6 +39,23 @@ function placeAll(el, dests){
   }, _))
 }
 
+function reconciledOccupants(els){
+  return function(state){
+    const lis = _.chain(els, dom.sel("li", _), _.mapIndexed(function(idx, el){
+      return {idx, el};
+    }, _), _.toArray);
+    const wanted = o.positions(state);
+    const size = _.max(_.count(lis), _.count(wanted));
+    function sized(xs, n){
+      return _.chain(_.concat(xs, _.repeat(n, {})), _.take(n, _));
+    }
+    return _.mapa(function({idx, el}, {id, coord, occupant}){
+      const num = id ?? idx;
+      return {num, el, coord, occupant};
+    }, sized(lis, size), sized(wanted, size));
+  }
+}
+
 $.sub($state, function(state){
   const {level, phase, occupants, energy, assigned, actions, choices, source, dests} = state;
   const hero = _.first(occupants);
@@ -66,12 +83,20 @@ $.sub($state, function(state){
   dom.attr(els.dungeon, "data-level", level);
   dom.text(els.level, level);
   dom.text(els.phase, phase);
-  dom.html(els.occupants, null);
-  _.chain(state, o.positions, $.each(function({id, occupant, coord}){
-    const {health} = occupant;
-    const [row, col] = coord;
-    const type = id == 0 ? "hero" : "monster";
-    health && dom.append(els.occupants, die({"data-type": type, "data-face": health, "data-row": row, "data-col": col}));
+
+  _.chain(state, reconciledOccupants(els.occupants), $.each(function({num, el, coord, occupant}){
+    if (occupant) {
+      const {health} = occupant;
+      const [row, col] = coord;
+      const type = num == 0 ? "hero" : "monster";
+      const tgt = el ?? die({"data-type": type});
+      dom.attr(tgt, "data-num", num, "data-face", health, "data-row", row, "data-col", col);
+      if (!el) {
+        dom.append(els.occupants, tgt);
+      }
+    } else {
+      _.maybe(els.occupants, dom.sel1(`li[data-num='${num}']`, _), dom.remove);
+    }
   }, _));
   if (forced && dom.hasClass(document.body, "ready")) {
     setTimeout(function(){
