@@ -443,7 +443,8 @@ function monster(type, health, speed, attack, defense, range) {
   return { type, health, speed, attack, defense, range };
 }
 
-export function hero(abilities = { speed: 1, attack: 1, defense: 1, range: 2 }) {
+export function hero({ speed = 1, attack = 1, defense = 1, range = 2 } = {}) {
+  const abilities = {speed, attack, defense, range};
   return { type: "hero", health: 6, abilities };
 }
 

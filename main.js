@@ -12,12 +12,12 @@ const a = dom.tag("a");
 const params = new URLSearchParams(location.search)
 const options = params.get('options')?.split(",")
 const monitored = !!_.chain(params.get('monitor')?.split(","), _.compact, _.blot);
-
 const level = _.maybe(params.get("level"), _.blot, parseInt) || 1;
-const hero = _.chain(o.skills, _.reduce(function(memo, key){
+const abilities = _.chain(o.skills, _.reduce(function(memo, key){
   const value = _.maybe(params.get(key), _.blot, parseInt);
   return _.isNil(value) ? memo : _.assoc(memo, key, value);
-}, {}, _), _.blot, o.hero) ?? o.hero();
+}, {}, _), _.blot);
+const hero = abilities ? o.hero(abilities) : o.hero();
 
 dom.toggleClass(document.body, "abrupt", _.includes(options, "abrupt") || monitored);
 
@@ -144,7 +144,7 @@ $.on(document, "keydown", function(e){
 
 reg({ $state, o });
 cmd();
-/*
+
 $.swap($state, o.act({type: "allot-energy", details: {rolling: [4,5,6]}}));
 $.swap($state, o.act({type: "assign-energy", details: {attribute: "speed", die: 4}}));
 $.swap($state, o.act({type: "assign-energy", details: {attribute: "attack", die: 5}}));
@@ -210,5 +210,5 @@ $.swap($state, o.act({type: "assign-energy", details: {attribute: "attack", die:
 $.swap($state, o.act({type: "move", details: {source: [1, 3], offset: [0, -1], speed: 2}}));
 //$.swap($state, o.act({type: "attack", details: {attackers: [0], defender: 1}}));
 //$.swap($state, o.act({type: "heal"}));
-*/
+
 dom.addClass(document.body, "ready");
