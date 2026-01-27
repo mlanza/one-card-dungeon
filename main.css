@@ -11,6 +11,22 @@ main, #dungeon, #abilities, #energy {
   opacity: 0;
   transition: opacity 1300ms ease;
 }
+#implementation {
+  position: fixed;
+  bottom: .5em;
+  right: .5em;
+  z-index: 999;
+}
+#implementation img {
+  height: 2em;
+  width: 2em;
+  cursor: pointer;
+  opacity: .2;
+}
+#implementation img:hover {
+  opacity: 1;
+  transition: opacity 1000ms ease;
+}
 #credits, #stats {
   opacity: 0;
   transition: opacity 1000ms ease 1000ms;
