@@ -1,7 +1,7 @@
 import _ from "./libs/atomic_/core.js";
 import $ from "./libs/atomic_/shell.js";
 import dom from "./libs/atomic_/dom.js";
-import { reg, cmd } from "./libs/cmd.js";
+import { reg } from "./libs/cmd.js";
 import * as o from "./ocd.js";
 import * as eff from "./libs/effects.js";
 //import {dice, actions} from "./libs/story.js";
@@ -32,9 +32,10 @@ function elements(){
   const energy = dom.sel1("#energy");
   const source = dom.sel1("#source");
   const dests = dom.sel1("#dests");
+  const sceptre = dom.sel1("#sceptre");
   const level = dom.sel1("[data-what='level']");
   const phase = dom.sel1("[data-what='phase']");
-  return {level, phase, dungeon, occupants, energy, source, dests};
+  return {level, phase, dungeon, occupants, energy, source, dests, sceptre};
 }
 
 function place(el, coord){
@@ -64,13 +65,14 @@ function reconciledOccupants(els){
     }
     return _.mapa(function({idx, el}, {id, coord, occupant}){
       const num = id ?? idx;
-      return {num, el, coord, occupant};
+      const health = _.maybe(el, dom.attr(_, "data-health"), parseInt);
+      return {num, el, coord, health, occupant};
     }, sized(lis, size), sized(wanted, size));
   }
 }
 
 $.sub($state, function(state){
-  const {level, phase, occupants, energy, assigned, actions, choices, source, dests, permalink} = state;
+  const {level, phase, status, occupants, energy, assigned, actions, choices, source, dests, permalink, sceptre} = state;
   const hero = _.first(occupants);
   const forced = _.includes(options, "forcing") && _.count(actions) === 1 ? _.first(actions) : null;
   const {abilities} = hero;
@@ -79,6 +81,8 @@ $.sub($state, function(state){
   }, dom.sel("li", els.energy), _.concat(energy, _.repeat(3, null)), _.concat(assigned, _.repeat(3, "unassigned")));
   place(els.source, source);
   placeAll(els.dests, dests)
+  dom.attr(els.sceptre, "data-row", _.get(sceptre, 0), "data-col", _.get(sceptre, 1));
+  dom.attr(document.body, "data-status", status);
   dom.attr(document.body, "data-phase", phase);
   $.each(function({el, face, skill}){
     dom.attr(el, "data-face", face);
@@ -97,13 +101,13 @@ $.sub($state, function(state){
   dom.html(els.level, a({href: permalink}, level));
   dom.text(els.phase, phase);
 
-  _.chain(state, reconciledOccupants(els.occupants), $.each(function({num, el, coord, occupant}){
+  _.chain(state, reconciledOccupants(els.occupants), $.each(function({num, el, coord, health, occupant}){
     if (occupant) {
-      const {health} = occupant;
       const [row, col] = coord;
       const type = num == 0 ? "hero" : "monster";
       const tgt = el ?? die({"data-type": type});
-      dom.attr(tgt, "data-num", num, "data-face", health, "data-health", health, "data-row", row, "data-col", col);
+      dom.attr(tgt, "data-num", num, "data-face", occupant.health, "data-health", occupant.health, "data-row", row, "data-col", col);
+      dom.toggleClass(tgt, "attacked", occupant.health < health);
       if (!el) {
         dom.append(els.occupants, tgt);
       }
