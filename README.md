@@ -26,6 +26,9 @@ Review [purchase options](https://boardgamegeek.com/boardgame/319263/one-card-du
 * Roughly 90% hand-written.
   The remaining 10% was delegated to an agent.
 
+* The hardest problem by far was line of sight.
+  Even with help, the algorithm remains… debatable.
+
 ## Credits
 
 * Game design by **Barny Skinner**
