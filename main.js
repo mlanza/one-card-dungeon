@@ -24,7 +24,7 @@ const hero = abilities ? o.hero(abilities) : o.hero();
 dom.toggleClass(document.body, "abrupt", _.includes(options, "abrupt") || monitored);
 
 const els = elements();
-const $state = $.atom(o.level(level, hero, {dice}));
+const $state = $.atom(_.journal(o.level(level, hero, {dice})));
 
 function elements(){
   const occupants = dom.sel1("#occupants");
@@ -71,7 +71,7 @@ function reconciledOccupants(els){
   }
 }
 
-$.sub($state, function(state){
+$.sub($state, _.map(_.deref), function(state){
   const {level, phase, status, occupants, energy, assigned, actions, choices, source, dests, permalink, sceptre} = state;
   const hero = _.first(occupants);
   const forced = _.includes(options, "forcing") && _.count(actions) === 1 ? _.first(actions) : null;
@@ -117,23 +117,31 @@ $.sub($state, function(state){
   }, _));
   if (forced && dom.hasClass(document.body, "ready")) {
     setTimeout(function(){
-      $.swap($state, o.act(forced));
+      $.swap($state, _.fmap(_, o.act(forced)));
     }, 750);
   }
 });
 
+function react(f){
+  return $.swap($state, _.fmap(_, f));
+}
+
 $.on(document, "keydown", function(e){
   const combo = o.keycombo(e);
-  const state = _.deref($state);
+  const state = _.chain($state, _.deref, _.deref);
   const {choices, actions} = state;
   const choice = _.detectIndex(function(choice){
     const {key} = choice || {key: null};
     return key == combo;
   }, choices);
   choice && e.preventDefault();
-  _.maybe(choice, _.get(actions, _), o.act, $.swap($state, _));
+  const nav = {
+    undo: _.undo,
+    redo: _.redo
+  };
+  _.maybe(combo, _.get(nav, _), $.swap($state, _)) || _.maybe(choice, _.get(actions, _), o.act, react);
 });
 
 reg({ $state, o });
-//$.each(_.pipe(o.act, $.swap($state, _)), actions);
+//$.each(_.pipe(o.act, react), actions);
 dom.addClass(document.body, "ready");
