@@ -1,6 +1,6 @@
 import * as eff from "./effects.js";
 import _ from "./atomic_/core.js";
-export const dice = _.repeatedly(eff.rolling(4, 5, 6));
+export const die = eff.rolling(4, 5, 6);
 export const actions = [
   {type: "allot-energy", details: {rolling: [4,5,6]}},
   {type: "assign-energy", details: {attribute: "speed", die: 4}},
@@ -68,5 +68,5 @@ export const actions = [
   {type: "attack", details: {attackers: [0], defender: 1}},
   {type: "heal"}];
 
-const story = {dice, actions};
+const story = {die, actions};
 export default story;

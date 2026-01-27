@@ -6,7 +6,6 @@ import * as o from "./ocd.js";
 import * as eff from "./libs/effects.js";
 //import {dice, actions} from "./libs/story.js";
 
-const dice = _.repeatedly(eff.die);
 const die = dom.tag("li", {class: "die"});
 const li = dom.tag("li");
 const a = dom.tag("a");
@@ -15,11 +14,13 @@ const params = new URLSearchParams(location.search)
 const options = params.get('options')?.split(",")
 const monitored = !!_.chain(params.get('monitor')?.split(","), _.compact, _.blot);
 const level = _.maybe(params.get("level"), _.blot, parseInt) || 1;
+const seed = _.maybe(params.get("seed"), _.blot, parseInt);
 const abilities = _.chain(o.skills, _.reduce(function(memo, key){
   const value = _.maybe(params.get(key), _.blot, parseInt);
   return _.isNil(value) ? memo : _.assoc(memo, key, value);
 }, {}, _), _.blot);
 const hero = abilities ? o.hero(abilities) : o.hero();
+const dice = eff.roll(eff.die(6, seed));
 
 dom.toggleClass(document.body, "abrupt", _.includes(options, "abrupt") || monitored);
 

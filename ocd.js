@@ -144,10 +144,8 @@ function permalink(state){
 }
 
 function beginEnergyPhase(state){
-  const {effs} = state;
-  effs.dice = _.chain(effs.dice, _.drop(3, _)); //set up roll
   const type = "allot-energy";
-  const rolling = _.chain(effs.dice, _.take(3, _), _.toArray);
+  const rolling = state.effs.dice();
   const details = {rolling};
   const action = {type, details};
   return _.chain(state,
