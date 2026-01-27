@@ -6,7 +6,7 @@ import * as o from "./ocd.js";
 import * as eff from "./libs/effects.js";
 //import {dice, actions} from "./libs/story.js";
 
-const dice = _.repeatedly(eff.die);
+const dice = eff.roll(eff.die());
 const die = dom.tag("li", {class: "die"});
 const li = dom.tag("li");
 const a = dom.tag("a");
