@@ -9,9 +9,11 @@ export function rolling(...dice){
   }
 }
 
-export function die(sides = 6){
+export function die(sides = 6, seed = null){
+  const luck = seed ? _.chance(seed) : Math;
+  const {random} = luck;
   return function(){
-    return _.randInt(sides) + 1;
+    return _.randInt(random, sides) + 1;
   }
 }
 
