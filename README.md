@@ -13,6 +13,9 @@ Review [purchase options](https://boardgamegeek.com/boardgame/319263/one-card-du
 * Keyboard-driven UI. Desktop browser assumed.
   The layout is not responsive.
 
+* Unadvertised **undo/redo** via CTRL+Z and CTRL+Y.
+  Play nice.
+
 * Character class variants are not implemented.
   Maybe one day.
 

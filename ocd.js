@@ -145,6 +145,7 @@ function permalink(state){
 
 function beginEnergyPhase(state){
   const {effs} = state;
+  effs.dice = _.chain(effs.dice, _.drop(3, _)); //set up roll
   const type = "allot-energy";
   const rolling = _.chain(effs.dice, _.take(3, _), _.toArray);
   const details = {rolling};
@@ -875,5 +876,5 @@ export function keycombo(e){
       return e.shiftKey ? _.conj(memo, what) : memo;
     }
     return memo;
-  }, [], _), _.join("+", _), _.replace(_, "Arrow", ""), _.lowerCase);
+  }, [], _), _.join("+", _), _.replace(_, "Arrow", ""), _.lowerCase, _.replace(_, "ctrl+z", "undo"), _.replace(_, "ctrl+y", "redo"));
 }
