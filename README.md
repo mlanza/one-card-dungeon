@@ -6,6 +6,8 @@ A browser-based implementation of [One Card Dungeon](https://boardgamegeek.com/b
 
 Read [the rules](./OCD_rules_ENG.pdf)
 
+Review [purchase options](https://boardgamegeek.com/boardgame/319263/one-card-dungeon/marketplace/stores).
+
 ## Design Notes
 
 * Keyboard-driven UI. Desktop browser assumed.
