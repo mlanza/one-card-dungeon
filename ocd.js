@@ -220,7 +220,7 @@ export function act(action){
         validate(action),
         attack(details),
         _.eq(details.defender, HERO) ? closeMonsterAttackPhase : closeAdventurerPhase,
-        handleOutcomes);
+        handleOutcomes(details));
 
     case "heal":
       return _.pipe(
@@ -419,19 +419,24 @@ function descend(state){
   return level(state.level + 1, hero, effs);
 }
 
-function handleOutcomes(state){
-  if (defeat(state)) {
-    return _.assoc(state, "status", "defeat");
-  } else if (victory(state)){
-    const {level} = state;
-    if (level === 12) {
-      return _.assoc(state, "status", "victory");
+function handleOutcomes({defender}){
+  return function(state){
+    if (defeat(state)) {
+      return _.assoc(state, "status", "defeat");
+    } else if (victory(state)) {
+      return state.level < 12 ? beginEndOfLevelPhase(state) : recoverSceptre(state, defender);
     } else {
-      return beginEndOfLevelPhase(state);
+      return state;
     }
-  } else {
-    return state;
   }
+}
+
+function recoverSceptre(state, defender){
+  const {occupants} = state;
+  const {spot} = _.get(occupants, defender);
+  return _.chain(state,
+    _.assoc(_, "sceptre", spot),
+    _.assoc(_, "status", "victory"));
 }
 
 function defeat({occupants}){
