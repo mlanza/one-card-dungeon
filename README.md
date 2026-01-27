@@ -26,8 +26,8 @@ Review [purchase options](https://boardgamegeek.com/boardgame/319263/one-card-du
 * Roughly 90% hand-written.
   The remaining 10% was delegated to an agent.
 
-* The most serious challenge was line of sight.
-  Even with help, the algorithm remains… debatable.
+* The most serious challenge, even with AI assistance, was devising a clean and intelligible line of sight algorithm.
+  That bit remains… debatable.
 
 ## Credits
 
