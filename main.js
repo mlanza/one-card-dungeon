@@ -4,9 +4,9 @@ import dom from "./libs/atomic_/dom.js";
 import { reg } from "./libs/cmd.js";
 import * as o from "./ocd.js";
 import * as eff from "./libs/effects.js";
-import {dice, actions} from "./libs/story.js";
+//import {dice, actions} from "./libs/story.js";
 
-//const dice = _.repeatedly(eff.die);
+const dice = _.repeatedly(eff.die);
 const die = dom.tag("li", {class: "die"});
 const li = dom.tag("li");
 const a = dom.tag("a");
@@ -65,7 +65,8 @@ function reconciledOccupants(els){
     }
     return _.mapa(function({idx, el}, {id, coord, occupant}){
       const num = id ?? idx;
-      return {num, el, coord, occupant};
+      const health = _.maybe(el, dom.attr(_, "data-health"), parseInt);
+      return {num, el, coord, health, occupant};
     }, sized(lis, size), sized(wanted, size));
   }
 }
@@ -100,13 +101,13 @@ $.sub($state, function(state){
   dom.html(els.level, a({href: permalink}, level));
   dom.text(els.phase, phase);
 
-  _.chain(state, reconciledOccupants(els.occupants), $.each(function({num, el, coord, occupant}){
+  _.chain(state, reconciledOccupants(els.occupants), $.each(function({num, el, coord, health, occupant}){
     if (occupant) {
-      const {health} = occupant;
       const [row, col] = coord;
       const type = num == 0 ? "hero" : "monster";
       const tgt = el ?? die({"data-type": type});
-      dom.attr(tgt, "data-num", num, "data-face", health, "data-health", health, "data-row", row, "data-col", col);
+      dom.attr(tgt, "data-num", num, "data-face", occupant.health, "data-health", occupant.health, "data-row", row, "data-col", col);
+      dom.toggleClass(tgt, "attacked", occupant.health < health);
       if (!el) {
         dom.append(els.occupants, tgt);
       }
@@ -134,5 +135,5 @@ $.on(document, "keydown", function(e){
 });
 
 reg({ $state, o });
-$.each(_.pipe(o.act, $.swap($state, _)), actions);
+//$.each(_.pipe(o.act, $.swap($state, _)), actions);
 dom.addClass(document.body, "ready");

@@ -143,6 +143,9 @@ body[data-phase='end of level'] #dungeon {
   height: 74px;
   width: 74px;
 }
+.die.attacked {
+  animation: bump .5s ease-in;
+}
 #choices {
   position: fixed;
   bottom: 0;
@@ -307,14 +310,6 @@ body[data-phase='end of level'] #dungeon {
   top: 542px;
 }
 [data-rolled="true"] #energy {
-  animation: bump .5s ease-in;
-}
-[data-health='5'],
-[data-health='4'],
-[data-health='3'],
-[data-health='2'],
-[data-health='1'],
-[data-health='0'] {
   animation: bump .5s ease-in;
 }
 [data-status='victory'] :is(#choices, #dests, #source, #abilities, #energy) {
