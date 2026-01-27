@@ -37,7 +37,7 @@ export const actions = [
   {type: "assign-energy", details: {attribute: "speed", die: 4}},
   {type: "assign-energy", details: {attribute: "defense", die: 5}},
   {type: "assign-energy", details: {attribute: "attack", die: 6}},
-  {type: "move", details: {source: [3, 4], offset: [-1, 0], speed: 2}},
+  {type: "move", details: {source: [3, 4], offset: [-1, 0], speed: 2}}/*,
   {type: "attack", details: {attackers: [0], defender: 2}},
   {type: "move", details: {source: [2, 4], offset: [1, 0], speed: 2}},
   {type: "monster-move", details: {occupant: 2, source: [1, 3], dest: [1, 4]}},
@@ -66,7 +66,7 @@ export const actions = [
   {type: "assign-energy", details: {attribute: "attack", die: 6}},
   {type: "move", details: {source: [1, 3], offset: [0, -1], speed: 2}},
   {type: "attack", details: {attackers: [0], defender: 1}},
-  {type: "heal"}];
+  {type: "heal"}*/];
 
 const story = {dice, actions};
 export default story;

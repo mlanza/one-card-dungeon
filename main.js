@@ -4,9 +4,9 @@ import dom from "./libs/atomic_/dom.js";
 import { reg } from "./libs/cmd.js";
 import * as o from "./ocd.js";
 import * as eff from "./libs/effects.js";
-//import {dice, actions} from "./libs/story.js";
+import {dice, actions} from "./libs/story.js";
 
-const dice = _.repeatedly(eff.die);
+//const dice = _.repeatedly(eff.die);
 const die = dom.tag("li", {class: "die"});
 const li = dom.tag("li");
 const a = dom.tag("a");
@@ -134,5 +134,5 @@ $.on(document, "keydown", function(e){
 });
 
 reg({ $state, o });
-//$.each(_.pipe(o.act, $.swap($state, _)), actions);
+$.each(_.pipe(o.act, $.swap($state, _)), actions);
 dom.addClass(document.body, "ready");
