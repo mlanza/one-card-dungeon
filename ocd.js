@@ -352,11 +352,11 @@ function asChoice(idx, {type, details}){
       return {key, desc: `${dir}`};
     }
     case "attack": {
-      const {source, dest, defender} = details;
+      const {source, dest} = details;
       if (source) {
         const offset = subtract(source, dest);
         const {key} = direction(offset);
-        return {key, desc: `attack ${defender}`};
+        return {key, desc: `attack`};
       } else {
         return {key: "enter", desc: `attack`};
       }
