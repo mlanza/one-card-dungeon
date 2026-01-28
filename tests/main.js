@@ -74,7 +74,7 @@ export const actions = [
 
 Deno.test("Choose from multiple defenders which to attack", function(){
   const dice = eff.roll(eff.rolling(4, 5, 6));
-  const here = _.chain([
+  _.chain([
     {type: "allot-energy", details: {rolling: [4,5,6]}},
     {type: "assign-energy", details: {attribute: "speed", die: 4}},
     {type: "assign-energy", details: {attribute: "attack", die: 5}},
