@@ -312,23 +312,53 @@ body[data-phase='end of level'] #dungeon {
 [data-rolled="true"] #energy {
   animation: bump .5s ease-in;
 }
-[data-status='victory'] :is(#choices, #dests, #source, #abilities, #energy) {
+:is([data-status='victory'], [data-status='defeat']) :is(#choices, #dests, #source, #abilities, #energy) {
   opacity: 0;
 }
-[data-status='victory'] :is(#victory) {
+[data-status='victory'] #victory {
   opacity: 1;
   animation: victoryZoom 700ms ease-out forwards 1300ms;
   transform-origin: center;
-
 }
-#victory {
+#victory, #defeat {
   margin: 1em auto;
   width: 600px;
   text-align: center;
   line-height: 1.5em;
+  position: absolute;
+  left: calc(50% - 300px);
+}
+#victory {
   opacity: 0;
   transition: opacity 2500ms ease 1300ms;
 }
+#defeat-1 {
+  opacity: 0;
+  transition: opacity 1000ms ease 1000ms;
+}
+#defeat-2 {
+  opacity: 0;
+  transition: opacity 1000ms ease 2000ms;
+}
+#defeat-3 {
+  opacity: 0;
+  transition: opacity 1000ms ease 4000ms;
+  margin-top: -4em;
+}
+#defeat-4 {
+  opacity: 1;
+  transition: opacity 1000ms ease 3000ms;
+}
+[data-status='defeat'] :is(#energy, #abilities) {
+  visibility: hidden;
+}
+[data-status='defeat'] :is(#defeat-1, #defeat-2, #defeat-3) {
+  opacity: 1
+}
+[data-status='defeat']  #defeat-4 {
+  opacity: 0;
+}
+
 #sceptre {
   position: absolute;
   width: 74px;
