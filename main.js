@@ -4,7 +4,6 @@ import dom from "./libs/atomic_/dom.js";
 import { reg } from "./libs/cmd.js";
 import * as o from "./ocd.js";
 import * as eff from "./libs/effects.js";
-//import {dice, actions} from "./libs/story.js";
 
 const die = dom.tag("li", {class: "die"});
 const li = dom.tag("li");
@@ -144,5 +143,5 @@ $.on(document, "keydown", function(e){
 });
 
 reg({ $state, o });
-//$.each(_.pipe(o.act, react), actions);
+
 dom.addClass(document.body, "ready");

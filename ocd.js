@@ -1,5 +1,5 @@
 import _ from "./libs/atomic_/core.js";
-import {add, paths} from "./libs/paths.js";
+import {add, subtract, paths} from "./libs/paths.js";
 
 const WALL = "#";
 const HERO = 0;
@@ -352,7 +352,14 @@ function asChoice(idx, {type, details}){
       return {key, desc: `${dir}`};
     }
     case "attack": {
-      return {key: "enter", desc: `attack`};
+      const {source, dest, defender} = details;
+      if (source) {
+        const offset = subtract(source, dest);
+        const {key} = direction(offset);
+        return {key, desc: `attack ${defender}`};
+      } else {
+        return {key: "enter", desc: `attack`};
+      }
     }
     case "pass":
       return {key: "escape", desc: "pass"};
@@ -395,7 +402,17 @@ function listActions(acts){
     const which = key;
     return {which, dest};
   }, _));
-  const dests = heroDests ?? monsterDests;
+  const heroAttacks = _.maybe(acts, _.filtera(function({type, details}){
+    const {attackers} = details || {};
+    return type === "attack" && _.eq([0], attackers);
+  }, _), _.seq, _.mapa(function({details}){
+    const {source, dest} = details;
+    const offset = subtract(source, dest);
+    const {key} = direction(offset);
+    const which = key;
+    return {which, dest};
+  }, _))
+  const dests = _.maybe(_.concat(heroDests, heroAttacks), _.seq, _.toArray) ?? monsterDests;
   return _.pipe(
     _.assoc(_, "actions", acts),
     _.assoc(_, "choices", choices),
@@ -798,7 +815,7 @@ function canAttack(attacker, defender, state){
 function strikes(friend = isHero) {
   const foe = _.complement(friend);
   return function (state) {
-    const { occupants } = state;
+    const { dungeon, occupants } = state;
     const friends = team(friend, occupants);
     const foes = team(foe, occupants);
     const attacks = _.chain(
@@ -809,8 +826,15 @@ function strikes(friend = isHero) {
     const defenders = uniq(attacks, "defender");
     const type = "attack";
     return (friend === isHero && !state.passed && !state.attacked) || (friend == isMonster && !state.attacked) ? _.chain(defenders, _.mapa(function(defender){
-      const details = {attackers, defender};
-      return {type, details};
+      if (friend === isHero) {
+        const source = where(HERO, dungeon);
+        const dest = where(defender, dungeon);
+        const details = {attackers, defender, source, dest};
+        return {type, details};
+      } else {
+        const details = {attackers, defender};
+        return {type, details};
+      }
     }, _), _.seq) : null;
   }
 }

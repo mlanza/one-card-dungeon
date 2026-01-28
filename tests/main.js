@@ -1,54 +1,96 @@
 import { assert, assertEquals } from "jsr:@std/assert";
 import _ from "../libs/atomic_/core.js";
-import $ from "../libs/atomic_/shell.js";
 import * as eff from "../libs/effects.js";
 import * as o from "../ocd.js";
 
-let n = 0;
+export const die = eff.rolling(4, 5, 6);
+export const actions = [
+  {type: "allot-energy", details: {rolling: [4,5,6]}},
+  {type: "assign-energy", details: {attribute: "speed", die: 4}},
+  {type: "assign-energy", details: {attribute: "attack", die: 5}},
+  {type: "assign-energy", details: {attribute: "defense", die: 6}},
+  {type: "move", details: {source: [4, 0], offset: [0, 1], speed: 2}},
+  {type: "move", details: {source: [4, 1], offset: [0, 1], speed: 2}},
+  {type: "monster-move", details: {occupant: 2, source: [2, 4], dest: [3, 2]}},
+  {type: "monster-move", details: {occupant: 1, source: [0, 3], dest: [2, 4]}},
+  {type: "attack", details: {attackers: [2], defender: 0}},
+  {type: "allot-energy", details: {rolling: [4,5,6]}},
+  {type: "assign-energy", details: {attribute: "speed", die: 4}},
+  {type: "assign-energy", details: {attribute: "defense", die: 5}},
+  {type: "assign-energy", details: {attribute: "attack", die: 6}},
+  {type: "attack", details: {attackers: [0], defender: 2}},
+  {type: "pass"},
+  {type: "monster-move", details: {occupant: 1, source: [2, 4], dest: [3, 2]}},
+  {type: "attack", details: {attackers: [1], defender: 0}},
+  {type: "allot-energy", details: {rolling: [4,5,6]}},
+  {type: "assign-energy", details: {attribute: "speed", die: 4}},
+  {type: "assign-energy", details: {attribute: "defense", die: 5}},
+  {type: "assign-energy", details: {attribute: "attack", die: 6}},
+  {type: "attack", details: {attackers: [0], defender: 1}},
+  {type: "upgrade", details: {skill: "range"}},
+  {type: "allot-energy", details: {rolling: [4,5,6]}},
+  {type: "assign-energy", details: {attribute: "speed", die: 4}},
+  {type: "assign-energy", details: {attribute: "defense", die: 5}},
+  {type: "assign-energy", details: {attribute: "attack", die: 6}},
+  {type: "move", details: {source: [4, 4], offset: [-1, 0], speed: 2}},
+  {type: "pass"},
+  {type: "monster-move", details: {occupant: 2, source: [0, 2], dest: [1, 3]}},
+  {type: "monster-move", details: {occupant: 1, source: [1, 0], dest: [2, 1]}},
+  {type: "allot-energy", details: {rolling: [4,5,6]}},
+  {type: "assign-energy", details: {attribute: "speed", die: 4}},
+  {type: "assign-energy", details: {attribute: "defense", die: 5}},
+  {type: "assign-energy", details: {attribute: "attack", die: 6}},
+  {type: "move", details: {source: [3, 4], offset: [-1, 0], speed: 2}},
+  {type: "attack", details: {attackers: [0], defender: 2}},
+  {type: "move", details: {source: [2, 4], offset: [1, 0], speed: 2}},
+  {type: "monster-move", details: {occupant: 2, source: [1, 3], dest: [1, 4]}},
+  {type: "monster-move", details: {occupant: 1, source: [2, 1], dest: [3, 2]}},
+  {type: "attack", details: {attackers: [2], defender: 0}},
+  {type: "allot-energy", details: {rolling: [4,5,6]}},
+  {type: "assign-energy", details: {attribute: "speed", die: 4}},
+  {type: "assign-energy", details: {attribute: "defense", die: 5}},
+  {type: "assign-energy", details: {attribute: "attack", die: 6}},
+  {type: "move", details: {source: [3, 4], offset: [-1, 0], speed: 2}},
+  {type: "attack", details: {attackers: [0], defender: 2}},
+  {type: "pass"},
+  {type: "monster-move", details: {occupant: 1, source: [3, 2], dest: [1, 2]}},
+  {type: "allot-energy", details: {rolling: [4,5,6]}},
+  {type: "assign-energy", details: {attribute: "speed", die: 4}},
+  {type: "assign-energy", details: {attribute: "defense", die: 5}},
+  {type: "assign-energy", details: {attribute: "attack", die: 6}},
+  {type: "move", details: {source: [2, 4], offset: [-1, -1], speed: 3}},
+  {type: "attack", details: {attackers: [0], defender: 1}},
+  {type: "pass"},
+  {type: "monster-move", details: {occupant: 1, source: [1, 2], dest: [1, 1]}},
+  {type: "attack", details: {attackers: [1], defender: 0}},
+  {type: "allot-energy", details: {rolling: [4,5,6]}},
+  {type: "assign-energy", details: {attribute: "speed", die: 4}},
+  {type: "assign-energy", details: {attribute: "defense", die: 5}},
+  {type: "assign-energy", details: {attribute: "attack", die: 6}},
+  {type: "move", details: {source: [1, 3], offset: [0, -1], speed: 2}},
+  {type: "attack", details: {attackers: [0], defender: 1}},
+  {type: "heal"}];
 
-function tee(state){
-  n++;
-  console.log(n, {state})
-  return state;
-}
 
-const game = _.pipe(
-  o.init,
-  o.energize(eff.rolling(4, 5, 6)),
-  $.tee(state => console.log({state})), //I already had `tee`!  It's side effecting, thus the `$`.
-  $.see("rolling(4, 5, 6) =>"), //like `tee` but provides the label directly
-  o.assignEnergy("speed"),
-  $.see("assignEnergy(speed) =>"),
-  o.assignEnergy("attack"),
-  $.see("assignEnergy(attack) =>"),
-  o.assignEnergy("defense"),
-  tee);
-
-const reality = game("paladin", 3); //someday parameters do nothing right now
-
-//Notice how similar the following chain for `run2` is to the `game` pipe.
-const alternateReality = _.chain(o.init("paladin", 3), //<= this is the only difference.
-  o.energize(eff.rolling(4, 5, 6)),
-  $.tee(state => console.log({state})), //I already had tee!
-  $.see("rolling(4, 5, 6) =>"), //see is like tee but provides the label outright
-  o.assignEnergy("speed"),
-  $.see("assignEnergy(speed) =>"),
-  o.assignEnergy("attack"),
-  $.see("assignEnergy(attack) =>"),
-  o.assignEnergy("defense"),
-  tee);
-
-console.log({reality, alternateReality});
-
-Deno.test("the representations of reality are not the same object", function(){
-  assert(reality !== alternateReality); //referential comparison
+Deno.test("Choose from multiple defenders which to attack", function(){
+  const dice = eff.roll(eff.rolling(4, 5, 6));
+  const here = _.reduce(function(memo, action){
+    return o.act(action)(memo);
+  }, o.level(2, o.hero(), {dice}), [
+    {type: "allot-energy", details: {rolling: [4,5,6]}},
+    {type: "assign-energy", details: {attribute: "speed", die: 4}},
+    {type: "assign-energy", details: {attribute: "attack", die: 5}},
+    {type: "assign-energy", details: {attribute: "defense", die: 6}},
+    {type: "move", details: {source: [4, 4], offset: [0, -1], speed: 2}},
+    {type: "move", details: {source: [4, 3], offset: [-1, -1], speed: 3}},
+    {type: "monster-move", details: {occupant: 1, source: [1, 0], dest: [1, 2]}},
+    {type: "monster-move", details: {occupant: 2, source: [0, 2], dest: [1, 1]}},
+    {type: "attack", details: {attackers: [1], defender: 0}},
+    {type: "allot-energy", details: {rolling: [4,5,6]}},
+    {type: "assign-energy", details: {attribute: "attack", die: 4}},
+    {type: "assign-energy", details: {attribute: "defense", die: 5}},
+    {type: "assign-energy", details: {attribute: "speed", die: 6}},
+    {type: "move", details: {source: [3, 2], offset: [-1, -1], speed: 3}}]);
+  console.log({here});
 });
 
-Deno.test("the representations of reality are structurally identical", function(){
-  assert(_.eq(reality, alternateReality)); //eq compares by value, based on structure not reference
-});
-
-Deno.test("the energy dice are depleted", function(){
-  const {energy} = reality;
-  assertEquals(energy.length, 0);
-});
