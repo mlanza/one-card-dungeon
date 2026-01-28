@@ -341,14 +341,14 @@ body[data-phase='end of level'] #dungeon {
   opacity: 0;
   transition: opacity 1000ms ease 3000ms;
 }
+#defeat .seq-3 {
+  opacity: 1;
+  transition: opacity 1000ms ease 5000ms;
+}
 #defeat .seq-4 {
   opacity: 0;
   transition: opacity 2000ms ease 7000ms;
   margin-top: -5em;
-}
-#defeat .seq-3 {
-  opacity: 1;
-  transition: opacity 1000ms ease 5000ms;
 }
 [data-status='defeat'] :is(#energy, #abilities) {
   visibility: hidden;
