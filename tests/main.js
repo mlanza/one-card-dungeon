@@ -74,9 +74,7 @@ export const actions = [
 
 Deno.test("Choose from multiple defenders which to attack", function(){
   const dice = eff.roll(eff.rolling(4, 5, 6));
-  const here = _.reduce(function(memo, action){
-    return o.act(action)(memo);
-  }, o.level(2, o.hero(), {dice}), [
+  const here = _.chain([
     {type: "allot-energy", details: {rolling: [4,5,6]}},
     {type: "assign-energy", details: {attribute: "speed", die: 4}},
     {type: "assign-energy", details: {attribute: "attack", die: 5}},
@@ -90,7 +88,9 @@ Deno.test("Choose from multiple defenders which to attack", function(){
     {type: "assign-energy", details: {attribute: "attack", die: 4}},
     {type: "assign-energy", details: {attribute: "defense", die: 5}},
     {type: "assign-energy", details: {attribute: "speed", die: 6}},
-    {type: "move", details: {source: [3, 2], offset: [-1, -1], speed: 3}}]);
-  console.log({here});
+    {type: "move", details: {source: [3, 2], offset: [-1, -1], speed: 3}}
+  ], _.reduce(function(memo, action){
+    return o.act(action)(memo);
+  }, o.level(2, o.hero(), {dice}), _), console.log);
 });
 
