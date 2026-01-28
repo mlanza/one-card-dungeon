@@ -209,8 +209,6 @@ body[data-phase='end of level'] #dungeon {
 
   background-repeat: no-repeat;
 }
-
-
 .die {
   width: 74px;
   height: 74px;
@@ -223,6 +221,9 @@ body[data-phase='end of level'] #dungeon {
   background-size: auto 160px;
   box-shadow: 14px 14px 12px rgba(0, 0, 0, 0.25);
   transition: left 1500ms ease, top 1500ms ease, opacity 700ms ease;
+}
+[data-status='defeat'] .die {
+  transition: opacity 10000ms ease-in;
 }
 :link, :visited {
   color: yellow;
@@ -332,33 +333,32 @@ body[data-phase='end of level'] #dungeon {
   opacity: 0;
   transition: opacity 2500ms ease 1300ms;
 }
-#defeat-1 {
+#defeat .seq-1 {
   opacity: 0;
   transition: opacity 1000ms ease 1000ms;
 }
-#defeat-2 {
+#defeat .seq-2 {
   opacity: 0;
-  transition: opacity 1000ms ease 2000ms;
-}
-#defeat-3 {
-  opacity: 0;
-  transition: opacity 1000ms ease 4000ms;
-  margin-top: -4em;
-}
-#defeat-4 {
-  opacity: 1;
   transition: opacity 1000ms ease 3000ms;
+}
+#defeat .seq-3 {
+  opacity: 0;
+  transition: opacity 2000ms ease 7000ms;
+  margin-top: -5em;
+}
+#defeat .seq-4 {
+  opacity: 1;
+  transition: opacity 1000ms ease 5000ms;
 }
 [data-status='defeat'] :is(#energy, #abilities) {
   visibility: hidden;
 }
-[data-status='defeat'] :is(#defeat-1, #defeat-2, #defeat-3) {
+[data-status='defeat'] :is(#defeat .seq-1, #defeat .seq-2, #defeat .seq-3) {
   opacity: 1
 }
-[data-status='defeat']  #defeat-4 {
+[data-status='defeat'] #defeat .seq-4 {
   opacity: 0;
 }
-
 #sceptre {
   position: absolute;
   width: 74px;
