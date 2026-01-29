@@ -13,6 +13,7 @@ Deno.test("Situate monsters for movement", function(){
     o.teleport(1, [0, 3]),
     o.teleport(2, [2, 4]),
     o.energizing(...rolled),
+    o.digest([{type: "pass"}]),
     console.log);
 });
 

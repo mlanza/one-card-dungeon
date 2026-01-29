@@ -392,7 +392,7 @@ function listActions(acts){
     const {dest} = details;
     const which = idx + 1;
     return {which, dest};
-  }, _));
+  }, _), _.toArray);
   const moves = _.chain(acts, _.filtera(function({type}){
     return type === "move";
   }, _), _.seq);
