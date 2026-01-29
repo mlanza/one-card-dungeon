@@ -1,5 +1,6 @@
 import _ from "./libs/atomic_/core.js";
 import {add, subtract, paths} from "./libs/paths.js";
+export {add, subtract, paths} from "./libs/paths.js";
 
 const WALL = "#";
 const HERO = 0;
@@ -572,7 +573,7 @@ function cheapest(paths) {
   }, [], paths) : null;
 }
 
-function los(source, target, dungeon){
+export function los(source, target, dungeon){
   if (_.eq(source, target)) return [[0, 0]];
   const modified = without(dungeon, source, target);
   const cleared = bulldoze(dungeon);
@@ -632,6 +633,10 @@ function moves(state) {
     const type = "move";
     const details = { source, offset, speed };
     return { type, details };
+  }, _), _.filtera(function({details}){
+    const {source, offset} = details;
+    const dest = add(source, offset);
+    return los(source, dest, state.dungeon);
   }, _));
 }
 
