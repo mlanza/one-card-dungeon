@@ -163,6 +163,7 @@ const reset = _.pipe(
   _.assoc(_, "assigned", []),
   _.assoc(_, "energy", []),
   _.assoc(_, "moved", []),
+  _.dissoc(_, "moving"),
   _.dissoc(_, "passed"),
   _.dissoc(_, "attacked"),
   _.dissoc(_, "damage"));
@@ -208,6 +209,12 @@ export function act(action){
         validate(action),
         pass(),
         closeAdventurerPhase);
+
+    case "monster-select":
+      return _.pipe(
+        validate(action),
+        monsterSelect(details),
+        closeMonsterMovementPhase);
 
     case "monster-move":
       return _.pipe(
@@ -271,7 +278,13 @@ function beginMonsterMovementPhase(state){
 }
 
 function closeMonsterMovementPhase(state){
-  const acts = _.chain(state, monsterMoves, _.seq);
+  const moves = _.chain(state, monsterMoves, _.seq);
+  const occupants = _.chain(moves, _.map(_.getIn(_, ["details", "occupant"]), _), _.unique, _.toArray);
+  const acts = _.count(occupants) > 1 ? _.mapa(function(occupant){
+    const type = "monster-select";
+    const details = {occupant};
+    return {type, details};
+  }, occupants) : moves;
   return _.chain(state, acts ? listActions(acts) : beginMonsterAttackPhase);
 }
 
@@ -341,6 +354,12 @@ function asChoice(idx, {type, details}){
       const desc = `energize ${attribute} by ${die}`;
       return {key, desc};
     }
+    case "monster-select": {
+      const {occupant} = details;
+      const key = occupant;
+      const desc = `move monster ${occupant}`;
+      return {key, desc};
+    }
     case "monster-move": {
       const {dest} = details;
       const key = idx + 1;
@@ -387,7 +406,7 @@ function listActions(acts){
   const monsterMoves = _.chain(acts, _.filtera(function({type}){
     return type === "monster-move";
   }, _), _.seq);
-  const sources = _.chain(monsterMoves, _.mapa(_.getIn(_, ["details", "occupant"]), _), _.unique, _.seq);
+  const sources = _.chain(monsterMoves, _.mapa(_.getIn(_, ["details", "occupant"]), _), _.unique, _.toArray, _.seq);
   const monsterDests = _.maybe(monsterMoves, _.mapIndexed(function(idx, {details}){
     const {dest} = details;
     const which = idx + 1;
@@ -751,6 +770,10 @@ export function energizing(...rolling){ //a testing aid
   return digest(actions);
 }
 
+function monsterSelect({occupant}) {
+  return _.assoc(_, "moving", occupant);
+}
+
 function monsterMove({occupant, source, dest}){
   return function(state){
     return _.chain(state,
@@ -761,7 +784,8 @@ function monsterMove({occupant, source, dest}){
 }
 
 function monsterMoves(state){
-  const {dungeon} = state;
+  const {dungeon, moving} = state;
+  console.log({moving})
   return _.maybe(state, closestMonsters, _.mapcat(function(occupant){
     const source = where(occupant, dungeon);
     return _.chain(track(occupant, state), dests, _.map(function(dest){
@@ -770,7 +794,10 @@ function monsterMoves(state){
       const details = {occupant, source, dest}; //TODO add route?
       return {type, details};
     }, _));
-  }, _), _.toArray);
+  }, _), moving == null ? _.toArray : _.filtera(function({details}){
+    const {occupant} = details;
+    return occupant === moving;
+  }, _));
 }
 
 const dests = _.mapa(_.get(_, "coord"), _);
