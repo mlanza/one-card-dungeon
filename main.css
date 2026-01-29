@@ -143,6 +143,43 @@ body[data-phase='end of level'] #dungeon {
   height: 74px;
   width: 74px;
 }
+
+body:not(.sources) #occupants .die {
+  color: transparent;
+}
+
+body.sources #occupants .die::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  
+  background:
+    linear-gradient(#fff 0 0) top left,
+    linear-gradient(#fff 0 0) top left,
+    linear-gradient(#fff 0 0) top right,
+    linear-gradient(#fff 0 0) top right,
+    linear-gradient(#fff 0 0) bottom left,
+    linear-gradient(#fff 0 0) bottom left,
+    linear-gradient(#fff 0 0) bottom right,
+    linear-gradient(#fff 0 0) bottom right;
+
+  background-size:
+    16px 4px,  /* TL horizontal */
+    4px 16px,  /* TL vertical */
+    16px 4px,  /* TR horizontal */
+    4px 16px,  /* TR vertical */
+    16px 4px,  /* BL horizontal */
+    4px 16px,  /* BL vertical */
+    16px 4px,  /* BR horizontal */
+    4px 16px;  /* BR vertical */
+
+  background-repeat: no-repeat;
+  z-index: 1;
+}
 .die.attacked {
   animation: bump .5s ease-in;
 }
