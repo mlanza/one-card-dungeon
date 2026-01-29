@@ -13,7 +13,19 @@ export function scenario(which) {
         o.teleport(1, [2, 0]),
         o.teleport(2, [2, 4]),
         o.energizing(...rolled),
-        o.digest([{type: "pass"}, {type: "monster-select", details: {occupant: 1}}]));
+        o.digest([{type: "pass"}]));
+    }
+
+    case "A1": {
+      return _.chain(
+        scenario("A"),
+        o.digest([{type: "monster-select", details: {occupant: 1}}]));
+    }
+
+    case "A2": {
+      return _.chain(
+        scenario("A"),
+        o.digest([{type: "monster-select", details: {occupant: 2}}]));
     }
 
     case "B": { //for choosing from multiple defenders

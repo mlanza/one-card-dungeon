@@ -406,7 +406,10 @@ function listActions(acts){
   const monsterMoves = _.chain(acts, _.filtera(function({type}){
     return type === "monster-move";
   }, _), _.seq);
-  const sources = _.chain(monsterMoves, _.mapa(_.getIn(_, ["details", "occupant"]), _), _.unique, _.toArray, _.seq);
+  const monsterSelects = _.chain(acts, _.filtera(function({type}){
+    return type === "monster-select";
+  }, _), _.seq);
+  const sources = _.chain(_.concat(monsterMoves, monsterSelects), _.mapa(_.getIn(_, ["details", "occupant"]), _), _.unique, _.toArray, _.seq);
   const monsterDests = _.maybe(monsterMoves, _.mapIndexed(function(idx, {details}){
     const {dest} = details;
     const which = idx + 1;
