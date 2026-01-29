@@ -765,12 +765,13 @@ export function teleport(occupant, coord){ //a testing aid
   }
 }
 
-export function energizing(...rolling){ //a testing aid
+export function energizing(defense, attack, speed){ //a testing aid
+  const rolling = [defense, attack, speed];
   return act(
     {type: "allot-energy", details: {rolling}},
-    {type: "assign-energy", details: {attribute: "speed", die: _.nth(rolling, 2)}},
-    {type: "assign-energy", details: {attribute: "attack", die: _.nth(rolling, 1)}},
-    {type: "assign-energy", details: {attribute: "defense", die: _.nth(rolling, 0)}}
+    {type: "assign-energy", details: {attribute: "speed", die: speed}},
+    {type: "assign-energy", details: {attribute: "attack", die: attack}},
+    {type: "assign-energy", details: {attribute: "defense", die: defense}}
   );
 }
 
