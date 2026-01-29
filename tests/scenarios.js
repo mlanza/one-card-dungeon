@@ -13,19 +13,22 @@ export function scenario(which) {
         o.teleport(1, [2, 0]),
         o.teleport(2, [2, 4]),
         o.energizing(...rolled),
-        o.act({type: "pass"}));
+        o.act({type: "pass"})
+      );
     }
 
     case "A1": {
       return _.chain(
         scenario("A"),
-        o.act({type: "monster-select", details: {occupant: 1}}));
+        o.act({type: "monster-select", details: {occupant: 1}})
+      );
     }
 
     case "A2": {
       return _.chain(
         scenario("A"),
-        o.act({type: "monster-select", details: {occupant: 2}}));
+        o.act({type: "monster-select", details: {occupant: 2}})
+      );
     }
 
     case "B": { //for choosing from multiple defenders
@@ -47,7 +50,8 @@ export function scenario(which) {
           {type: "assign-energy", details: {attribute: "defense", die: 5}},
           {type: "assign-energy", details: {attribute: "speed", die: 6}},
           {type: "move", details: {source: [3, 2], offset: [-1, -1], speed: 3}}
-        ));
+        )
+      );
     }
 
     case "C": {// original story
@@ -120,7 +124,8 @@ export function scenario(which) {
           {type: "move", details: {source: [1, 3], offset: [0, -1], speed: 2}},
           {type: "attack", details: {attackers: [0], defender: 1}},
           {type: "heal"}
-        ));
+        )
+      );
     }
   }
 }
