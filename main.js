@@ -35,7 +35,9 @@ function elements(){
   const sceptre = dom.sel1("#sceptre");
   const level = dom.sel1("[data-what='level']");
   const phase = dom.sel1("[data-what='phase']");
-  return {level, phase, dungeon, occupants, energy, source, dests, sceptre};
+  const speed = dom.sel1("[data-what='speed']");
+  const attack = dom.sel1("[data-what='attack']");
+  return {level, phase, speed, attack, dungeon, occupants, energy, source, dests, sceptre};
 }
 
 function place(el, coord){
@@ -75,7 +77,7 @@ $.sub($state, _.map(_.deref), function(state){
   const {level, phase, status, occupants, energy, assigned, actions, choices, source, dests, permalink, sceptre} = state;
   const hero = _.first(occupants);
   const forced = _.includes(options, "forcing") && _.count(actions) === 1 ? _.first(actions) : null;
-  const {abilities} = hero;
+  const {abilities, speed, attack} = hero;
   const allocated = _.mapa(function(el, face, skill){
     return {el, face, skill};
   }, dom.sel("li", els.energy), _.concat(energy, _.repeat(3, null)), _.concat(assigned, _.repeat(3, "unassigned")));
@@ -100,7 +102,8 @@ $.sub($state, _.map(_.deref), function(state){
   dom.attr(els.dungeon, "data-level", level);
   dom.html(els.level, a({href: permalink}, level));
   dom.text(els.phase, phase);
-
+  dom.text(els.speed, speed);
+  dom.text(els.attack, attack);
   _.chain(state, reconciledOccupants(els.occupants), $.each(function({num, el, coord, health, occupant}){
     if (occupant) {
       const [row, col] = coord;

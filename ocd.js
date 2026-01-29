@@ -808,9 +808,11 @@ function canAttack(attacker, defender, state){
   const source = where(attacker, dungeon);
   const target = where(defender, dungeon);
   if (source && target) {
-    const range = _.chain(_.get(occupants, attacker), skill("range"));
+    const att = _.get(occupants, attacker);
+    const def = _.get(occupants, defender);
+    const range = _.chain(att, skill("range"));
     const distance = _.chain(los(source, target, dungeon), _.first, dist);
-    const able = distance && distance <= range;
+    const able = distance && distance <= range && (attacker !== HERO || att.attack >= def.defense);
     return able ? {attacker, defender, range, distance} : null;
   } else {
     return null;
@@ -871,10 +873,10 @@ function attack({attackers, defender}){
       return total + attack;
     }, 0, attackers);
     const {defense} = _.get(occupants, defender);
-    const damage = Math.round(attack / defense);
+    const damage = defender === HERO ? Math.round(attack / defense) : 1;
     return _.chain(state,
-      _.assoc(_, "attacked", attackers),
       _.assoc(_, "damage", damage),
+      defender === HERO ? _.assoc(_, "attacked", attackers) : _.updateIn(_, ["occupants", HERO, "attack"], _.comp(nonneg, _.subtract(_, defense))),
       _.updateIn(_, ["occupants", defender, "health"], _.comp(nonneg, _.subtract(_, damage))),
       takeOutTheDead);
   }
