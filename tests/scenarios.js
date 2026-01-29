@@ -15,6 +15,7 @@ export function scenario(which) {
         o.energizing(...rolled),
         o.digest([{type: "pass"}, {type: "monster-select", details: {occupant: 1}}]));
     }
+
     case "B": { //for choosing from multiple defenders
       const dice = eff.roll(eff.rolling(4, 5, 6));
       return _.chain(
@@ -36,6 +37,7 @@ export function scenario(which) {
           {type: "move", details: {source: [3, 2], offset: [-1, -1], speed: 3}}
         ]));
     }
+
     case "C": {// original story
       const dice = eff.roll(eff.rolling(4, 5, 6));
       return _.chain(
