@@ -133,8 +133,7 @@ $.sub($state, _.map(_.deref), function(state){
 
 $.on(document, "keydown", function(e){
   const combo = o.keycombo(e);
-  const state = _.chain($state, _.deref, _.deref);
-  const {choices, actions} = state;
+  const {choices, actions} = _.chain($state, _.deref, _.deref);
   const choice = _.detectIndex(function(choice){
     const {key} = choice || {key: null};
     return key == combo;
