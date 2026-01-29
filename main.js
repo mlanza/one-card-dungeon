@@ -4,7 +4,7 @@ import dom from "./libs/atomic_/dom.js";
 import { reg } from "./libs/cmd.js";
 import * as o from "./ocd.js";
 import * as eff from "./libs/effects.js";
-import scenario from "./tests/scenarios.js";
+import * as s from "./tests/scenarios.js";
 
 const die = dom.tag("li", {class: "die"});
 const li = dom.tag("li");
@@ -22,6 +22,23 @@ function elements(){
   const speed = dom.sel1("[data-what='speed']");
   const attack = dom.sel1("[data-what='attack']");
   return {level, phase, speed, attack, dungeon, occupants, energy, source, dests, sceptre};
+}
+
+function config(){
+  const params = new URLSearchParams(location.search)
+  const options = params.get('options')?.split(",")
+  const monitored = !!_.chain(params.get('monitor')?.split(","), _.compact, _.blot);
+  const level = _.maybe(params.get("level"), _.blot, parseInt) || 1;
+  const seed = _.maybe(params.get("seed"), _.blot, parseInt);
+  const scenario = params.get("scenario");
+  const abilities = _.chain(o.skills, _.reduce(function(memo, key){
+    const value = _.maybe(params.get(key), _.blot, parseInt);
+    return _.isNil(value) ? memo : _.assoc(memo, key, value);
+  }, {}, _), _.blot);
+  const hero = abilities ? o.hero(abilities) : o.hero();
+  const dice = eff.roll(eff.die(6, seed));
+  const init = scenario ? s.scenario(scenario) : o.level(level, hero, {dice});
+  return {init, monitored, options};
 }
 
 function place(el, coord){
@@ -57,22 +74,7 @@ function reconciledOccupants(els){
   }
 }
 
-function react(f){
-  return $.swap($state, _.fmap(_, f));
-}
-
-const params = new URLSearchParams(location.search)
-const options = params.get('options')?.split(",")
-const monitored = !!_.chain(params.get('monitor')?.split(","), _.compact, _.blot);
-const level = _.maybe(params.get("level"), _.blot, parseInt) || 1;
-const seed = _.maybe(params.get("seed"), _.blot, parseInt);
-const abilities = _.chain(o.skills, _.reduce(function(memo, key){
-  const value = _.maybe(params.get(key), _.blot, parseInt);
-  return _.isNil(value) ? memo : _.assoc(memo, key, value);
-}, {}, _), _.blot);
-const hero = abilities ? o.hero(abilities) : o.hero();
-const dice = eff.roll(eff.die(6, seed));
-const init = scenario("A"); //o.level(level, hero, {dice});
+const {options, monitored, level, init} = config();
 const els = elements();
 const $state = _.chain(init, _.journal, $.atom);
 
@@ -142,7 +144,13 @@ $.on(document, "keydown", function(e){
     undo: _.undo,
     redo: _.redo
   };
-  _.maybe(combo, _.get(nav, _), $.swap($state, _)) || _.maybe(choice, _.get(actions, _), o.act, react);
+  _.maybe(combo,
+    _.get(nav, _),
+    $.swap($state, _)) ||
+    _.maybe(choice,
+      _.get(actions, _),
+      o.act,
+      (f) => $.swap($state, _.fmap(_, f)));
 });
 
 reg({ $state, o });

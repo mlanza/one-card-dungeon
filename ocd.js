@@ -785,7 +785,6 @@ function monsterMove({occupant, source, dest}){
 
 function monsterMoves(state){
   const {dungeon, moving} = state;
-  console.log({moving})
   return _.maybe(state, closestMonsters, _.mapcat(function(occupant){
     const source = where(occupant, dungeon);
     return _.chain(track(occupant, state), dests, _.map(function(dest){

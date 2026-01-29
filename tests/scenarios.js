@@ -2,7 +2,7 @@ import _ from "../libs/atomic_/core.js";
 import * as eff from "../libs/effects.js";
 import * as o from "../ocd.js";
 
-export default function scenario(which) {
+export function scenario(which) {
   switch (which) {
     case "A": { //for monster selection
       const rolled = [6, 6, 6];
