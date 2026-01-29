@@ -19,6 +19,7 @@ function manhattan(a, b) {
 export function add(pos, step) {
   return [pos[0] + step[0], pos[1] + step[1]];
 }
+
 export function subtract(x, y) {
   return [y[0] - x[0], y[1] - x[1]];
 }
