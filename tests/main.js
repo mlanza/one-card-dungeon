@@ -10,6 +10,19 @@ Deno.test("Situate monsters for movement", function(){
   _.chain(
     o.level(1, o.hero(), {dice}),
     o.teleport(0, [2, 2]),
+    o.teleport(1, [2, 0]),
+    o.teleport(2, [2, 4]),
+    o.energizing(...rolled),
+    o.digest([{type: "pass"}]),
+    console.log);
+});
+
+false && Deno.test("Situate monsters for movement", function(){
+  const rolled = [6, 6, 6];
+  const dice = eff.roll(eff.rolling(...rolled));
+  _.chain(
+    o.level(1, o.hero(), {dice}),
+    o.teleport(0, [2, 2]),
     o.teleport(1, [0, 3]),
     o.teleport(2, [2, 4]),
     o.energizing(...rolled),
