@@ -112,6 +112,7 @@ $.sub($state, _.map(_.deref), function(state){
       dom.attr(tgt, "data-num", num, "data-face", occupant.health, "data-health", occupant.health, "data-row", row, "data-col", col);
       dom.toggleClass(tgt, "attacked", occupant.health < health);
       if (!el) {
+        dom.text(tgt, num);
         dom.append(els.occupants, tgt);
       }
     } else {
