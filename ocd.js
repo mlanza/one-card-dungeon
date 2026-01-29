@@ -183,7 +183,7 @@ function validate(action){
   }
 }
 
-export function act(action){
+function act1(action){
   const {type, details} = action;
   switch(type){
     case "allot-energy":
@@ -242,6 +242,17 @@ export function act(action){
         descend);
   }
 }
+
+function actN(...actions){ //a testing aid
+  return function(state){
+    return _.reduce(function(state, action){
+      const f = act(action);
+      return f(state);
+    }, state, actions);
+  }
+}
+
+export const act = _.overload(null, act1, actN);
 
 function assignments(state){
   const {energy, assigned} = state;
@@ -741,15 +752,6 @@ function vacated(dungeon){
   }, [], dungeon);
 }
 
-export function digest(actions){ //a testing aid
-  return function(state){
-    return _.reduce(function(state, action){
-      const f = act(action);
-      return f(state);
-    }, state, actions);
-  }
-}
-
 export function teleport(occupant, coord){ //a testing aid
   return function(state){
     const {dungeon} = state;
@@ -764,13 +766,12 @@ export function teleport(occupant, coord){ //a testing aid
 }
 
 export function energizing(...rolling){ //a testing aid
-  const actions = [
+  return act(
     {type: "allot-energy", details: {rolling}},
     {type: "assign-energy", details: {attribute: "speed", die: _.nth(rolling, 2)}},
     {type: "assign-energy", details: {attribute: "attack", die: _.nth(rolling, 1)}},
     {type: "assign-energy", details: {attribute: "defense", die: _.nth(rolling, 0)}}
-  ];
-  return digest(actions);
+  );
 }
 
 function monsterSelect({occupant}) {
