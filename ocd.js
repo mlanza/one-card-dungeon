@@ -387,7 +387,7 @@ function listActions(acts){
   const monsterMoves = _.chain(acts, _.filtera(function({type}){
     return type === "monster-move";
   }, _), _.seq);
-  const source = _.chain(monsterMoves, _.first, _.getIn(_, ["details", "source"]));
+  const sources = _.chain(monsterMoves, _.mapa(_.getIn(_, ["details", "occupant"]), _), _.unique, _.seq);
   const monsterDests = _.maybe(monsterMoves, _.mapIndexed(function(idx, {details}){
     const {dest} = details;
     const which = idx + 1;
@@ -417,7 +417,7 @@ function listActions(acts){
   return _.pipe(
     _.assoc(_, "actions", acts),
     _.assoc(_, "choices", choices),
-    _.assoc(_, "source", source),
+    _.assoc(_, "sources", sources),
     _.assoc(_, "dests", dests),
     _.compact);
 }
@@ -719,7 +719,16 @@ function vacated(dungeon){
   }, [], dungeon);
 }
 
-export function teleport(occupant, coord){ //for testing purposes
+export function digest(actions){ //a testing aid
+  return function(state){
+    return _.reduce(function(state, action){
+      const f = act(action);
+      return f(state);
+    }, state, actions);
+  }
+}
+
+export function teleport(occupant, coord){ //a testing aid
   return function(state){
     const {dungeon} = state;
     const target = where(occupant, dungeon);
@@ -730,6 +739,16 @@ export function teleport(occupant, coord){ //for testing purposes
       _.assocIn(_, ["dungeon", ...target], null),
       _.assocIn(_, ["dungeon", ...coord], occupant));
   }
+}
+
+export function energizing(...rolling){ //a testing aid
+  const actions = [
+    {type: "allot-energy", details: {rolling}},
+    {type: "assign-energy", details: {attribute: "speed", die: _.nth(rolling, 2)}},
+    {type: "assign-energy", details: {attribute: "attack", die: _.nth(rolling, 1)}},
+    {type: "assign-energy", details: {attribute: "defense", die: _.nth(rolling, 0)}}
+  ];
+  return digest(actions);
 }
 
 function monsterMove({occupant, source, dest}){

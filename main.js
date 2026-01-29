@@ -74,16 +74,16 @@ function reconciledOccupants(els){
 }
 
 $.sub($state, _.map(_.deref), function(state){
-  const {level, phase, status, occupants, energy, assigned, actions, choices, source, dests, permalink, sceptre} = state;
+  const {level, phase, status, occupants, energy, assigned, actions, choices, sources, dests, permalink, sceptre} = state;
   const hero = _.first(occupants);
   const forced = _.includes(options, "forcing") && _.count(actions) === 1 ? _.first(actions) : null;
   const {abilities, speed, attack} = hero;
   const allocated = _.mapa(function(el, face, skill){
     return {el, face, skill};
   }, dom.sel("li", els.energy), _.concat(energy, _.repeat(3, null)), _.concat(assigned, _.repeat(3, "unassigned")));
-  place(els.source, source);
   placeAll(els.dests, dests)
   dom.attr(els.sceptre, "data-row", _.get(sceptre, 0), "data-col", _.get(sceptre, 1));
+  dom.attr(document.body, "data-sources", _.maybe(sources, _.join(" ", _)));
   dom.attr(document.body, "data-status", status);
   dom.attr(document.body, "data-phase", phase);
   $.each(function({el, face, skill}){
