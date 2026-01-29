@@ -765,7 +765,7 @@ export function teleport(occupant, coord){ //a testing aid
   }
 }
 
-export function energizing(defense, attack, speed){ //a testing aid
+export function energizing(speed, attack, defense){ //a testing aid
   const rolling = [defense, attack, speed];
   return act(
     {type: "allot-energy", details: {rolling}},
