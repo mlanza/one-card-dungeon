@@ -150,7 +150,7 @@ $.on(document, "keydown", function(e){
     _.maybe(choice,
       _.get(actions, _),
       o.act,
-      (f) => $.swap($state, _.fmap(_, f)));
+      f => $.swap($state, _.fmap(_, f)));
 });
 
 reg({ $state, o });
