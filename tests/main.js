@@ -71,7 +71,6 @@ export const actions = [
   {type: "attack", details: {attackers: [0], defender: 1}},
   {type: "heal"}];
 
-
 Deno.test("Choose from multiple defenders which to attack", function(){
   const dice = eff.roll(eff.rolling(4, 5, 6));
   _.chain([
@@ -93,4 +92,3 @@ Deno.test("Choose from multiple defenders which to attack", function(){
     return o.act(action)(memo);
   }, o.level(2, o.hero(), {dice}), _), console.log);
 });
-
