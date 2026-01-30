@@ -780,20 +780,18 @@ function monsterSelect({occupant}) {
 }
 
 function monsterMove({occupant, source, dest}){
-  return function(state){
-    return _.chain(state,
-      _.update(_, "moved", _.conj(_, occupant)),
-      _.assoc(_, "moving", null),
-      _.assocIn(_, ["dungeon", ...source], null),
-      _.assocIn(_, ["dungeon", ...dest], occupant));
-  }
+  return _.pipe(
+    _.update(_, "moved", _.conj(_, occupant)),
+    _.assoc(_, "moving", null),
+    _.assocIn(_, ["dungeon", ...source], null),
+    _.assocIn(_, ["dungeon", ...dest], occupant));
 }
 
 function monsterMoves(state){
   const {dungeon, moving} = state;
   return _.maybe(state, closestMonsters, _.mapcat(function(occupant){
     const source = where(occupant, dungeon);
-    return _.chain(track(occupant, state), dests, _.map(function(dest){
+    return _.chain(state, track(occupant), dests, _.map(function(dest){
       //const route = _.first(paths(source, dest, dungeon));
       const type = "monster-move";
       const details = {occupant, source, dest}; //TODO add route?
@@ -832,29 +830,31 @@ export function seek(monster, spd = null){
   }
 }
 
-function track(monster, state){
-  const ranked =
-    _.chain(state,
-      seek(monster),
-      _.sort(
-        _.desc(function({maximum, striking}){
-          return maximum && striking;
-        }),
-        _.desc(function({striking}){
-          return striking;
-        }),
-        _.desc(function({maximum}){
-          return maximum;
-        }),
-        _.asc(function({gap}){
-          return gap;
-        }), _));
-  const best = _.maybe(ranked, _.first, function({striking, maximum, sight, gap}){
-    return {striking, maximum, sight, gap};
-  });
-  return _.filtera(function({striking, maximum, sight, gap}){
-    return _.eq({striking, maximum, sight, gap}, best);
-  }, ranked);
+function track(monster){
+  return function(state){
+    const ranked =
+      _.chain(state,
+        seek(monster),
+        _.sort(
+          _.desc(function({maximum, striking}){
+            return maximum && striking;
+          }),
+          _.desc(function({striking}){
+            return striking;
+          }),
+          _.desc(function({maximum}){
+            return maximum;
+          }),
+          _.asc(function({gap}){
+            return gap;
+          }), _));
+    const best = _.maybe(ranked, _.first, function({striking, maximum, sight, gap}){
+      return {striking, maximum, sight, gap};
+    });
+    return _.filtera(function({striking, maximum, sight, gap}){
+      return _.eq({striking, maximum, sight, gap}, best);
+    }, ranked);
+  }
 }
 
 export function positions({dungeon, occupants}){
