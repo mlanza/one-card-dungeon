@@ -783,6 +783,7 @@ function monsterMove({occupant, source, dest}){
   return function(state){
     return _.chain(state,
       _.update(_, "moved", _.conj(_, occupant)),
+      _.assoc(_, "moving", null),
       _.assocIn(_, ["dungeon", ...source], null),
       _.assocIn(_, ["dungeon", ...dest], occupant));
   }
@@ -806,38 +807,48 @@ function monsterMoves(state){
 
 const dests = _.mapa(_.get(_, "coord"), _);
 
-function track(monster, {dungeon, occupants}){
-  const target = where(HERO, dungeon);
-  const source = where(monster, dungeon);
-  const occupant = _.get(occupants, monster);
-  const rng = _.chain(occupant, skill("range"));
-  const speed = _.chain(occupant, skill("speed"));
-  const modified = without(dungeon, target, source);
-  const ranked = _.chain(dungeon, vacated,
-    _.mapa(function(coord){
-      const gap = range(coord, target, modified);
-      const distance  = range(source, coord, modified);
-      const sight = !!los(coord, target, modified);
-      const maximum = gap === rng;
-      const striking = gap <= rng && !!sight;
-      return {coord, distance, gap, striking, maximum, sight};
-    }, _),
-    _.filtera(function({distance}){
-      return distance <= speed;
-    }, _),
-    _.sort(
-      _.desc(function({maximum, striking}){
-        return maximum && striking;
-      }),
-      _.desc(function({striking}){
-        return striking;
-      }),
-      _.desc(function({maximum}){
-        return maximum;
-      }),
-      _.asc(function({gap}){
-        return gap;
-      }), _));
+export function seek(monster, spd = null){
+  return function({dungeon, occupants}){
+    const target = where(HERO, dungeon);
+    const source = where(monster, dungeon);
+    const occupant = _.get(occupants, monster);
+    const rng = _.chain(occupant, skill("range"));
+    const speed = spd ?? _.chain(occupant, skill("speed"));
+    const modified = without(dungeon, target, source);
+    return _.chain(dungeon, vacated,
+      _.map(function(coord){
+        const ps = paths(coord, target, dungeon);
+        const gap = range(coord, target, modified);
+        const distance  = range(source, coord, dungeon);
+        const way = los(coord, target, modified);
+        const sight = !!way;
+        const maximum = gap === rng;
+        const striking = gap <= rng && !!sight;
+        return {coord, distance, speed, gap, striking, maximum, source, way, target, sight};
+      }, _),
+      _.filtera(function({distance, speed}){
+        return distance <= speed;
+      }, _));
+  }
+}
+
+function track(monster, state){
+  const ranked =
+    _.chain(state,
+      seek(monster),
+      _.sort(
+        _.desc(function({maximum, striking}){
+          return maximum && striking;
+        }),
+        _.desc(function({striking}){
+          return striking;
+        }),
+        _.desc(function({maximum}){
+          return maximum;
+        }),
+        _.asc(function({gap}){
+          return gap;
+        }), _));
   const best = _.maybe(ranked, _.first, function({striking, maximum, sight, gap}){
     return {striking, maximum, sight, gap};
   });

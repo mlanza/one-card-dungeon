@@ -24,12 +24,24 @@ export function scenario(which) {
       );
     }
 
+    case "A1a": {
+      return _.chain(
+        scenario("A"),
+        o.act(
+          {type: "monster-select", details: {occupant: 1}},
+          {type: "monster-move", details: {occupant: 1, source: [2, 0], dest: [0, 0]}}
+        )
+      );
+    }
+
     case "A2": {
       return _.chain(
         scenario("A"),
         o.act({type: "monster-select", details: {occupant: 2}})
       );
     }
+
+
 
     case "B": { //for choosing from multiple defenders
       const dice = eff.roll(eff.rolling(4, 5, 6));
