@@ -8,7 +8,7 @@ import {scenario} from "./scenarios.js";
 Deno.test("path", function(){
   _.chain(
     scenario("A"),
-    o.seek(1, Infinity),
+    o.seek(1),
     console.log);
 });
 
