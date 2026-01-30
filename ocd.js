@@ -791,7 +791,7 @@ function monsterMoves(state){
   const {dungeon, moving} = state;
   return _.maybe(state, closestMonsters, _.mapcat(function(occupant){
     const source = where(occupant, dungeon);
-    return _.chain(state, track(occupant), dests, _.map(function(dest){
+    return _.chain(state, seek(occupant), dests, _.map(function(dest){
       //const route = _.first(paths(source, dest, dungeon));
       const type = "monster-move";
       const details = {occupant, source, dest}; //TODO add route?
@@ -805,7 +805,7 @@ function monsterMoves(state){
 
 const dests = _.mapa(_.get(_, "coord"), _);
 
-export function seek(monster, spd = null){
+export function track(monster, spd = null){
   return function({dungeon, occupants}){
     const target = where(HERO, dungeon);
     const source = where(monster, dungeon);
@@ -830,11 +830,11 @@ export function seek(monster, spd = null){
   }
 }
 
-function track(monster){
+export function seek(monster, spd = null){
   return function(state){
     const ranked =
       _.chain(state,
-        seek(monster),
+        track(monster, spd),
         _.sort(
           _.desc(function({maximum, striking}){
             return maximum && striking;
