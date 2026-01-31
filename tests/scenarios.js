@@ -73,7 +73,11 @@ export function scenario(which) {
         o.teleport(1, [2, 1]),
         o.kill(2),
         o.energizing(...rolled),
-        o.act({type: "pass"})
+        o.act({type: "pass"}),
+        function(state){
+          _.chain(state, o.track(1), console.log);
+          return state;
+        }
       );
     }
   }
