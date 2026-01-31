@@ -826,13 +826,13 @@ export function track(monster, spd = null){
     const occupant = _.get(occupants, monster);
     const rng = _.chain(occupant, skill("range"));
     const speed = spd ?? _.chain(occupant, skill("speed"));
-    const modified = without(dungeon, target, source);
-    const elsewhere = without(dungeon, source);
-    return _.chain(elsewhere, vacated,
+    const obstacled = without(dungeon, target, source);
+    return _.chain(without(dungeon, source),
+      vacated,
       _.map(function(coord){
-        const gap = range(coord, target, modified);
+        const gap = range(coord, target, obstacled);
         const distance  = range(source, coord, dungeon);
-        const way = los(coord, target, modified);
+        const way = los(coord, target, obstacled);
         const sight = !!way;
         const maximum = gap === rng;
         const striking = gap <= rng && !!sight;
