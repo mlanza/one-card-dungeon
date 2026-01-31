@@ -794,6 +794,13 @@ function monsterMove({occupant, source, dest}){
     _.assocIn(_, ["dungeon", ...dest], occupant));
 }
 
+function stay(moves){
+  const move = _.first(moves);
+  const {details} = move ?? {};
+  const {source, dest} = details ?? {};
+  return _.count(moves) === 1 && _.eq(source, dest);
+}
+
 function monsterMoves(state){
   const {dungeon, moving} = state;
   return _.maybe(state, closestMonsters, _.mapcat(function(occupant){
@@ -807,7 +814,7 @@ function monsterMoves(state){
   }, _), moving == null ? _.toArray : _.filtera(function({details}){
     const {occupant} = details;
     return occupant === moving;
-  }, _));
+  }, _), _.branch(stay, _.constantly(null), _.identity));
 }
 
 const dests = _.mapa(_.get(_, "coord"), _);
