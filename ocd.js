@@ -752,6 +752,12 @@ function vacated(dungeon){
   }, [], dungeon);
 }
 
+export function kill(occupant){
+  return _.pipe(
+    _.assocIn(_, ["occupants", occupant, "health"], 0),
+    takeOutTheDead);
+}
+
 export function teleport(occupant, coord){ //a testing aid
   return function(state){
     const {dungeon} = state;
