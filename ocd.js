@@ -820,6 +820,9 @@ function monsterMoves(state){
 const dests = _.mapa(_.get(_, "coord"), _);
 
 export function track(monster, spd = null){
+  if (!_.isInt(monster)) {
+    throw new Error(`Monsters are identified by ints.`);
+  }
   return function({dungeon, occupants}){
     const target = where(HERO, dungeon);
     const source = where(monster, dungeon);
@@ -845,6 +848,9 @@ export function track(monster, spd = null){
 }
 
 export function seek(monster, spd = null){
+  if (!_.isInt(monster)) {
+    throw new Error(`Monsters are identified by ints.`);
+  }
   return function(state){
     const ranked =
       _.chain(state,
