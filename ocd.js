@@ -992,5 +992,5 @@ export function keycombo(e){
       return e.shiftKey ? _.conj(memo, what) : memo;
     }
     return memo;
-  }, [], _), _.join("+", _), _.replace(_, "Arrow", ""), _.lowerCase, _.replace(_, "ctrl+z", "undo"), _.replace(_, "ctrl+y", "redo"));
+  }, [], _), _.join("+", _), _.replace(_, "Arrow", ""), _.lowerCase);
 }

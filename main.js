@@ -140,8 +140,8 @@ $.on(document, "keydown", function(e){
   }, choices);
   choice && e.preventDefault();
   const nav = {
-    undo: _.undo,
-    redo: _.redo
+    "ctrl+z": _.undo,
+    "ctrl+y": _.redo
   };
   _.maybe(combo,
     _.get(nav, _),
