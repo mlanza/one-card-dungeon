@@ -753,13 +753,19 @@ function vacated(dungeon){
   }, [], dungeon);
 }
 
-export function kill(occupant){
+export function kill(occupant){ //a tests aid
+  if (!_.isInt(occupant)) {
+    throw new Error(`Occupants are identified by ints.`);
+  }
   return _.pipe(
     _.assocIn(_, ["occupants", occupant, "health"], 0),
     takeOutTheDead);
 }
 
-export function teleport(occupant, coord){ //a testing aid
+export function teleport(occupant, coord){ //a tests aid
+  if (!_.isInt(occupant)) {
+    throw new Error(`Occupants are identified by ints.`);
+  }
   return function(state){
     const {dungeon} = state;
     const target = where(occupant, dungeon);
@@ -772,7 +778,7 @@ export function teleport(occupant, coord){ //a testing aid
   }
 }
 
-export function energizing(speed, attack, defense){ //a testing aid
+export function energizing(speed, attack, defense){ //a tests aid
   const rolling = [defense, attack, speed];
   return act(
     {type: "allot-energy", details: {rolling}},
