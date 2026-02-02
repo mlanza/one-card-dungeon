@@ -39,22 +39,23 @@ Review [purchase options](https://boardgamegeek.com/boardgame/319263/one-card-du
 
 ### Notes on a Functional Bias
 
-FP has been a game changer for how I write code. I'm eager to evangelize to whoever has not experienced how it makes programming fun.
+Functional programming has completely changed how I write code, and I'd love to share what makes it so enjoyable. If you haven't experienced this approach yet, I hope this gives you a sense of the fun and clarity it can bring to development.
 
-I start with simulation. It means I'm focused on the core domain logic, what is effectively the most important part of any software product.  All of software begins in `main.js` with an atom seeded with some initial, usually configured state.
+My process always starts with simulation. I focus on the core domain logic first—the heart of any software product. Everything begins in `main.js` with an atom seeded with some initial state:
 
 ```js
 const $state = $.atom(init(1));
 ```
 
-It doesn't much matter what helper initially forms that initial state, it will often evolve as things develop.  It just acknowledges that all things need to spring into existence before they can be manipulated.
+The exact form of that initial state doesn't matter much at the beginning; it evolves naturally as development progresses. The important thing is that everything needs a starting point before it can be manipulated.
 
-The atom gets updated line by line with swaps:
+From there, the atom updates step by step with swaps:
 
 ```js
 $.swap($state, o.allotEnergy(eff.rolling(4, 5, 6)));
 ```
-That requires writing `allotEnergy`  in [ocd.js](./ocd.js), the functional core.  This is how the domain logic is first conceived.  Then it grows organically, to allow the story to develop.  Next comes `assignEnergy`.
+
+This means I need to write `allotEnergy` in [ocd.js](./ocd.js)—the functional core. The domain logic takes shape this way, growing organically as the story unfolds. Next comes `assignEnergy`:
 
 ```js
 $.swap($state, o.assignEnergy("speed"));
@@ -62,7 +63,7 @@ $.swap($state, o.assignEnergy("attack"));
 $.swap($state, o.assignEnergy("defense"));
 ```
 
-And so on:
+And the pattern continues:
 
 ```js
 $.swap($state, o.move({offset: [0, 1], speed: 2}))
@@ -72,11 +73,9 @@ $.swap($state, o.monsterMove({occupant: 1, source: [0, 3], dest: [2, 4]}));
 $.swap($state, o.monsterAttack({attackers: [2], defender: 0}));
 ```
 
-All the while, just enough is added to the core to allows the next scene in the performance to come into being.  In this way, the scaffolding is minimal.  The verbs materialize just in time for the tale to be told.
+Throughout this process, I add just enough to the core to enable the next scene in the story. The scaffolding stays minimal, with each verb appearing exactly when needed. This approach means I'm productive from day one—making tangible progress right from the start, even while the overall design continues to take shape.
 
-What this all means is I'm fruitful immediately: session one.  That's not to say I won't haven't given some thought to design, but I feel progress being made right out of the gate.
-
-I sometimes later pivot away from exposing the commands driving transitions to using something more akin to event sourcing.  I've used lots of varitions, but the idea remains.  Instead of telling the story directly with verbs, I create generic verbs and reorient the original verbs as data describing the changes.  Once you're used to it, it's a small pivot to make, a layer of indirection which for a little added complexity has its own unique benefits.  It's not necessary, but often useful.  It's a small evolution of the prior form:
+Sometimes I evolve this approach toward event sourcing. The idea is to create generic verbs and treat the original actions as data describing changes. It's a small pivot once you're used to it—a layer of indirection that adds a bit of complexity but brings its own benefits. Here's how that evolution looks:
 
 ```js
 $.swap($state, o.act({type: "allot-energy", details: {rolling: [4,5,6]}}));
@@ -90,17 +89,15 @@ $.swap($state, o.act({type: "monster-move", details: {occupant: 1, source: [0, 3
 $.swap($state, o.act({type: "attack", details: {attackers: [2], defender: 0}}));
 ```
 
-All the while these swaps are happending the register monitoring offered by this line
+While these swaps happen, this monitoring line:
 
 ```js
 reg({ $state, o });
 ```
 
-means that every single swap projects an update to the console for your immediate inspection. I liken that signal to a movie reel because each frame's data model tells the same cumulative story.  And each is concrete and unchanging, like a physical frame in that reel.
+projects every update to the console for immediate inspection. I think of this signal like a movie reel—each frame's data model tells the cumulative story, and each frame remains concrete and unchanging, just like a physical frame of film.
 
-Once you realize that these verbs both compose and pipeline you find you can form your data in compound, transaction-like statements.  This means you write whatever frame your reel demands.
-
-Are you seeing this? Cheap tests similar to the what appears in [scenarios.js](./tests/scenarios.js).
+Once you discover that these verbs compose and pipeline, you can create compound, transaction-like statements. This means you can write whatever frame your story demands, leading to fully-coreographed moments like those in [scenarios.js](./tests/scenarios.js):
 
 ```js
 const state = _.chain(
@@ -116,11 +113,9 @@ const state = _.chain(
   o.monsterAttack({attackers: [2], defender: 0}));
 ```
 
-Going further.  How hard is it to write undo/redo outside the functional paradigm?  In the land of purity this is [a trivial few lines of code](https://github.com/mlanza/one-card-dungeon/commit/35633d02d0b1b30b4a8d1ffee5828ffd17ae0dea).
+And here's a practical benefit: think about how hard undo/redo can be in traditional programming. In this functional approach, it's [a trivial few lines of code](https://github.com/mlanza/one-card-dungeon/commit/35633d02d0b1b30b4a8d1ffee5828ffd17ae0dea).
 
-FP segregates you from all of the messy harms of the side-effecting world.  Things like time and sequencing are separate concern and now relegated to the orchestration layer.
-
-I could go on and on.  There a certain kind of Nirvana you miss out on when you've not learned to tease side effects out of your domain logic.
+Functional programming separates you from the messy world of side effects. Concerns like time and sequencing become separate responsibilities, relegated to the orchestration layer. There's a certain kind of clarity and peace you discover when you learn to tease side effects out of your domain logic—and it's a discovery I hope you get to experience too.
 
 ### A Useful Lesson
 
