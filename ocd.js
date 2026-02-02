@@ -296,6 +296,12 @@ function closeMonsterMovementPhase(state){
     const details = {occupant};
     return {type, details};
   }, occupants) : moves;
+  if (_.chain(acts, stay)) {
+    const occupant = _.chain(acts, _.first, _.getIn(_, ["details", "occupant"]));
+    return _.chain(state,
+      _.update(_, "moved", _.conj(_, occupant)),
+      closeMonsterMovementPhase);
+  }
   return _.chain(state, acts ? listActions(acts) : beginMonsterAttackPhase);
 }
 
@@ -728,7 +734,7 @@ function uniq(items, key){
   return _.chain(items, _.mapa(_.get(_, key), _), _.set, _.toArray);
 }
 
-const range = _.pipe(paths, cheapest, _.first, dist);
+const range = _.pipe(paths, cheapest, _.first, dist, _.otherwise(_, Infinity));
 
 function closestMonsters(state){
   const {occupants, dungeon, moved} = state;
@@ -820,7 +826,7 @@ function monsterMoves(state){
   }, _), moving == null ? _.toArray : _.filtera(function({details}){
     const {occupant} = details;
     return occupant === moving;
-  }, _), _.branch(stay, _.constantly(null), _.identity));
+  }, _));
 }
 
 const dests = _.mapa(_.get(_, "coord"), _);
@@ -960,7 +966,7 @@ function attack({attackers, defender}){
       return total + attack;
     }, 0, attackers);
     const {defense} = _.get(occupants, defender);
-    const damage = defender === HERO ? Math.round(attack / defense) : 1;
+    const damage = defender === HERO ? Math.floor(attack / defense) : 1;
     return _.chain(state,
       _.assoc(_, "damage", damage),
       defender === HERO ? _.assoc(_, "attacked", attackers) : _.updateIn(_, ["occupants", HERO, "attack"], _.comp(nonneg, _.subtract(_, defense))),

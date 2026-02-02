@@ -80,5 +80,45 @@ export function scenario(which) {
         }
       );
     }
+
+    case "D": {
+      const rolled = [6, 6, 6];
+      const dice = eff.roll(eff.rolling(...rolled));
+      return _.chain(
+        o.level(1, o.hero(), {dice}),
+        o.teleport(0, [4, 2]),
+        o.teleport(1, [3, 2]),
+        o.teleport(2, [1, 1]),
+        o.kill(2),
+        o.energizing(...rolled),
+        o.act({type: "pass"}),
+
+        //o.act({type: "monster-move", details: {occupant: 2, source: [1, 1], dest: [3, 0]}}),
+        function(state){
+          _.chain(state, o.track(1), console.log);
+          return state;
+        }
+      );
+    }
+
+    case "E": {
+      const rolled = [6, 6, 6];
+      const dice = eff.roll(eff.rolling(...rolled));
+      return _.chain(
+        o.level(1, o.hero(), {dice}),
+        o.teleport(0, [4, 2]),
+        o.teleport(1, [3, 2]),
+        o.teleport(2, [2, 4]),
+        o.energizing(...rolled),
+        o.act({type: "pass"}),
+
+        //o.act({type: "monster-move", details: {occupant: 2, source: [1, 1], dest: [3, 0]}}),
+        function(state){
+          _.chain(state, o.track(1), console.log);
+          return state;
+        }
+      );
+    }
+
   }
 }
