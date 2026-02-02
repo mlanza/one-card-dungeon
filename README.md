@@ -55,7 +55,7 @@ From there, the atom updates step by step with swaps:
 $.swap($state, o.allotEnergy(eff.rolling(4, 5, 6)));
 ```
 
-This means I need to write `allotEnergy` in [ocd.js](./ocd.js)—the functional core. The domain logic takes shape this way, growing organically as the story unfolds. Next comes `assignEnergy`:
+This means I need to write `allotEnergy` in [ocd.js](./ocd.js)—the functional core[^1]. The domain logic takes shape this way, growing organically as the story unfolds. Next comes `assignEnergy`:
 
 ```js
 $.swap($state, o.assignEnergy("speed"));
@@ -119,7 +119,7 @@ Functional programming separates you from the messy world of side effects. Conce
 
 ### A Useful Lesson
 
-Early in this project, the dungeon state *was* the interface. Before any UI existed, the game ran frame by frame in the console[^1], and the only way to understand what was happening was to read the data itself. So the model was shaped to be immediately legible: a grid that looked like a dungeon, with occupants living neatly inside it.
+Early in this project, the dungeon state *was* the interface. Before any UI existed, the game ran frame by frame in the console[^2], and the only way to understand what was happening was to read the data itself. So the model was shaped to be immediately legible: a grid that looked like a dungeon, with occupants living neatly inside it.
 
 That approach worked—right up until it didn’t.
 
@@ -131,7 +131,8 @@ In hindsight, the better approach would have been to model occupants and obstacl
 
 The takeaway is straightforward. Don’t start by asking what’s easiest for humans to read. Start with what the system needs to express. If you want something pretty to look at later, write a signal that renders it. The model shouldn’t pay rent for the UI.
 
-[^1]: Play the game [from this link](https://mlanza.com/one-card-dungeon/?monitor=*) to reveal the console messages.
+[^1]: Randomness is itself impure and needs to managed as an effect.  You can't tell a story with frames which aren't fixed.
+[^2]: Play the game [from this link](https://mlanza.com/one-card-dungeon/?monitor=*) to reveal the console messages.
 
 ## Credits
 
