@@ -4,28 +4,11 @@ import dom from "./libs/atomic_/dom.js";
 import { reg } from "./libs/cmd.js";
 import * as o from "./ocd.js";
 import * as eff from "./libs/effects.js";
-//import {dice, actions} from "./libs/story.js";
+import * as s from "./tests/scenarios.js";
 
 const die = dom.tag("li", {class: "die"});
 const li = dom.tag("li");
 const a = dom.tag("a");
-
-const params = new URLSearchParams(location.search)
-const options = params.get('options')?.split(",")
-const monitored = !!_.chain(params.get('monitor')?.split(","), _.compact, _.blot);
-const level = _.maybe(params.get("level"), _.blot, parseInt) || 1;
-const seed = _.maybe(params.get("seed"), _.blot, parseInt);
-const abilities = _.chain(o.skills, _.reduce(function(memo, key){
-  const value = _.maybe(params.get(key), _.blot, parseInt);
-  return _.isNil(value) ? memo : _.assoc(memo, key, value);
-}, {}, _), _.blot);
-const hero = abilities ? o.hero(abilities) : o.hero();
-const dice = eff.roll(eff.die(6, seed));
-
-dom.toggleClass(document.body, "abrupt", _.includes(options, "abrupt") || monitored);
-
-const els = elements();
-const $state = $.atom(_.journal(o.level(level, hero, {dice})));
 
 function elements(){
   const occupants = dom.sel1("#occupants");
@@ -36,7 +19,26 @@ function elements(){
   const sceptre = dom.sel1("#sceptre");
   const level = dom.sel1("[data-what='level']");
   const phase = dom.sel1("[data-what='phase']");
-  return {level, phase, dungeon, occupants, energy, source, dests, sceptre};
+  const speed = dom.sel1("[data-what='speed']");
+  const attack = dom.sel1("[data-what='attack']");
+  return {level, phase, speed, attack, dungeon, occupants, energy, source, dests, sceptre};
+}
+
+function config(){
+  const params = new URLSearchParams(location.search)
+  const options = params.get('options')?.split(",")
+  const monitored = !!_.chain(params.get('monitor')?.split(","), _.compact, _.blot);
+  const level = _.maybe(params.get("level"), _.blot, parseInt) || 1;
+  const seed = _.maybe(params.get("seed"), _.blot, parseInt);
+  const scenario = params.get("scenario");
+  const abilities = _.chain(o.skills, _.reduce(function(memo, key){
+    const value = _.maybe(params.get(key), _.blot, parseInt);
+    return _.isNil(value) ? memo : _.assoc(memo, key, value);
+  }, {}, _), _.blot);
+  const hero = abilities ? o.hero(abilities) : o.hero();
+  const dice = eff.roll(eff.die(6, seed));
+  const init = scenario ? s.scenario(scenario) : o.level(level, hero, {dice});
+  return {init, monitored, options};
 }
 
 function place(el, coord){
@@ -72,17 +74,21 @@ function reconciledOccupants(els){
   }
 }
 
+const {options, monitored, level, init} = config();
+const els = elements();
+const $state = _.chain(init, _.journal, $.atom);
+
 $.sub($state, _.map(_.deref), function(state){
-  const {level, phase, status, occupants, energy, assigned, actions, choices, source, dests, permalink, sceptre} = state;
+  const {level, phase, status, occupants, energy, assigned, actions, choices, sources, dests, permalink, sceptre} = state;
   const hero = _.first(occupants);
   const forced = _.includes(options, "forcing") && _.count(actions) === 1 ? _.first(actions) : null;
-  const {abilities} = hero;
+  const {abilities, speed, attack} = hero;
   const allocated = _.mapa(function(el, face, skill){
     return {el, face, skill};
   }, dom.sel("li", els.energy), _.concat(energy, _.repeat(3, null)), _.concat(assigned, _.repeat(3, "unassigned")));
-  place(els.source, source);
   placeAll(els.dests, dests)
   dom.attr(els.sceptre, "data-row", _.get(sceptre, 0), "data-col", _.get(sceptre, 1));
+  dom.attr(document.body, "data-sources", _.maybe(sources, _.join(" ", _)));
   dom.attr(document.body, "data-status", status);
   dom.attr(document.body, "data-phase", phase);
   $.each(function({el, face, skill}){
@@ -101,7 +107,8 @@ $.sub($state, _.map(_.deref), function(state){
   dom.attr(els.dungeon, "data-level", level);
   dom.html(els.level, a({href: permalink}, level));
   dom.text(els.phase, phase);
-
+  dom.text(els.speed, speed);
+  dom.text(els.attack, attack);
   _.chain(state, reconciledOccupants(els.occupants), $.each(function({num, el, coord, health, occupant}){
     if (occupant) {
       const [row, col] = coord;
@@ -110,6 +117,7 @@ $.sub($state, _.map(_.deref), function(state){
       dom.attr(tgt, "data-num", num, "data-face", occupant.health, "data-health", occupant.health, "data-row", row, "data-col", col);
       dom.toggleClass(tgt, "attacked", occupant.health < health);
       if (!el) {
+        dom.text(tgt, num);
         dom.append(els.occupants, tgt);
       }
     } else {
@@ -123,26 +131,28 @@ $.sub($state, _.map(_.deref), function(state){
   }
 });
 
-function react(f){
-  return $.swap($state, _.fmap(_, f));
-}
-
 $.on(document, "keydown", function(e){
   const combo = o.keycombo(e);
-  const state = _.chain($state, _.deref, _.deref);
-  const {choices, actions} = state;
+  const {choices, actions} = _.chain($state, _.deref, _.deref);
   const choice = _.detectIndex(function(choice){
     const {key} = choice || {key: null};
     return key == combo;
   }, choices);
   choice && e.preventDefault();
   const nav = {
-    undo: _.undo,
-    redo: _.redo
+    "ctrl+z": _.undo,
+    "ctrl+y": _.redo
   };
-  _.maybe(combo, _.get(nav, _), $.swap($state, _)) || _.maybe(choice, _.get(actions, _), o.act, react);
+  _.maybe(combo,
+    _.get(nav, _),
+    $.swap($state, _)) ||
+    _.maybe(choice,
+      _.get(actions, _),
+      o.act,
+      f => $.swap($state, _.fmap(_, f)));
 });
 
 reg({ $state, o });
-//$.each(_.pipe(o.act, react), actions);
+
+dom.toggleClass(document.body, "abrupt", _.includes(options, "abrupt") || monitored);
 dom.addClass(document.body, "ready");

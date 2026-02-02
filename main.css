@@ -143,6 +143,47 @@ body[data-phase='end of level'] #dungeon {
   height: 74px;
   width: 74px;
 }
+#occupants .die:not(:is(body[data-sources~="0"] [data-num="0"], body[data-sources~="1"] [data-num="1"], body[data-sources~="2"] [data-num="2"], body[data-sources~="3"] [data-num="3"])) {
+  color: transparent;
+}
+body[data-phase="monster movement"]:is([data-sources="1"],[data-sources="2"],[data-sources="3"]) #occupants .die {
+  color: transparent;
+}
+body[data-sources~="0"] #occupants .die[data-num="0"]::before,
+body[data-sources~="1"] #occupants .die[data-num="1"]::before,
+body[data-sources~="2"] #occupants .die[data-num="2"]::before,
+body[data-sources~="3"] #occupants .die[data-num="3"]::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+
+  background:
+    linear-gradient(#fff 0 0) top left,
+    linear-gradient(#fff 0 0) top left,
+    linear-gradient(#fff 0 0) top right,
+    linear-gradient(#fff 0 0) top right,
+    linear-gradient(#fff 0 0) bottom left,
+    linear-gradient(#fff 0 0) bottom left,
+    linear-gradient(#fff 0 0) bottom right,
+    linear-gradient(#fff 0 0) bottom right;
+
+  background-size:
+    16px 4px,  /* TL horizontal */
+    4px 16px,  /* TL vertical */
+    16px 4px,  /* TR horizontal */
+    4px 16px,  /* TR vertical */
+    16px 4px,  /* BL horizontal */
+    4px 16px,  /* BL vertical */
+    16px 4px,  /* BR horizontal */
+    4px 16px;  /* BR vertical */
+
+  background-repeat: no-repeat;
+  z-index: 1;
+}
 .die.attacked {
   animation: bump .5s ease-in;
 }
@@ -209,20 +250,23 @@ body[data-phase='end of level'] #dungeon {
 
   background-repeat: no-repeat;
 }
-
-
 .die {
   width: 74px;
   height: 74px;
-  display: inline-block;
   padding: 0;
   margin: 0;
   opacity: 1;
+  display: flex;
+  align-items: center;      /* vertical */
+  justify-content: center;  /* horizontal */
   background-image: url(./images/dice.png);
   background-repeat: no-repeat;
   background-size: auto 160px;
   box-shadow: 14px 14px 12px rgba(0, 0, 0, 0.25);
   transition: left 1500ms ease, top 1500ms ease, opacity 700ms ease;
+}
+[data-status='defeat'] .die {
+  transition: opacity 10000ms ease-in;
 }
 :link, :visited {
   color: yellow;
@@ -312,22 +356,51 @@ body[data-phase='end of level'] #dungeon {
 [data-rolled="true"] #energy {
   animation: bump .5s ease-in;
 }
-[data-status='victory'] :is(#choices, #dests, #source, #abilities, #energy) {
+:is([data-status='victory'], [data-status='defeat']) :is(#choices, #dests, #source, #abilities, #energy) {
   opacity: 0;
 }
-[data-status='victory'] :is(#victory) {
+[data-status='victory'] #victory {
   opacity: 1;
   animation: victoryZoom 700ms ease-out forwards 1300ms;
   transform-origin: center;
-
 }
-#victory {
+#victory, #defeat {
   margin: 1em auto;
   width: 600px;
   text-align: center;
   line-height: 1.5em;
+  position: absolute;
+  left: calc(50% - 300px);
+}
+#victory {
   opacity: 0;
   transition: opacity 2500ms ease 1300ms;
+}
+#defeat .seq-1 {
+  opacity: 0;
+  transition: opacity 1000ms ease 1000ms;
+}
+#defeat .seq-2 {
+  opacity: 0;
+  transition: opacity 1000ms ease 3000ms;
+}
+#defeat .seq-3 {
+  opacity: 1;
+  transition: opacity 1000ms ease 5000ms;
+}
+#defeat .seq-4 {
+  opacity: 0;
+  transition: opacity 2000ms ease 7000ms;
+  margin-top: -5em;
+}
+[data-status='defeat'] :is(#energy, #abilities) {
+  visibility: hidden;
+}
+[data-status='defeat'] :is(#defeat .seq-1, #defeat .seq-2, #defeat .seq-4) {
+  opacity: 1
+}
+[data-status='defeat'] #defeat .seq-3 {
+  opacity: 0;
 }
 #sceptre {
   position: absolute;

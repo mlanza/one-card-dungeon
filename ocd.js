@@ -1,5 +1,6 @@
 import _ from "./libs/atomic_/core.js";
-import {add, paths} from "./libs/paths.js";
+import {add, subtract, paths} from "./libs/paths.js";
+export {add, subtract, paths} from "./libs/paths.js";
 
 const WALL = "#";
 const HERO = 0;
@@ -162,6 +163,7 @@ const reset = _.pipe(
   _.assoc(_, "assigned", []),
   _.assoc(_, "energy", []),
   _.assoc(_, "moved", []),
+  _.dissoc(_, "moving"),
   _.dissoc(_, "passed"),
   _.dissoc(_, "attacked"),
   _.dissoc(_, "damage"));
@@ -181,7 +183,7 @@ function validate(action){
   }
 }
 
-export function act(action){
+function act1(action){
   const {type, details} = action;
   switch(type){
     case "allot-energy":
@@ -207,6 +209,12 @@ export function act(action){
         validate(action),
         pass(),
         closeAdventurerPhase);
+
+    case "monster-select":
+      return _.pipe(
+        validate(action),
+        monsterSelect(details),
+        closeMonsterMovementPhase);
 
     case "monster-move":
       return _.pipe(
@@ -234,6 +242,17 @@ export function act(action){
         descend);
   }
 }
+
+function actN(...actions){ //a testing aid
+  return function(state){
+    return _.reduce(function(state, action){
+      const f = act(action);
+      return f(state);
+    }, state, actions);
+  }
+}
+
+export const act = _.overload(null, act1, actN);
 
 function assignments(state){
   const {energy, assigned} = state;
@@ -270,7 +289,20 @@ function beginMonsterMovementPhase(state){
 }
 
 function closeMonsterMovementPhase(state){
-  const acts = _.chain(state, monsterMoves, _.seq);
+  const moves = _.chain(state, monsterMoves, _.seq);
+  const occupants = _.chain(moves, _.map(_.getIn(_, ["details", "occupant"]), _), _.unique, _.toArray);
+  const acts = _.count(occupants) > 1 ? _.mapa(function(occupant){
+    const type = "monster-select";
+    const details = {occupant};
+    return {type, details};
+  }, occupants) : moves;
+  if (_.chain(acts, stay)) {
+    const occupant = _.chain(acts, _.first, _.getIn(_, ["details", "occupant"]));
+    return _.chain(state,
+      _.update(_, "moved", _.conj(_, occupant)),
+      _.dissoc(_, "moving"),
+      closeMonsterMovementPhase);
+  }
   return _.chain(state, acts ? listActions(acts) : beginMonsterAttackPhase);
 }
 
@@ -340,10 +372,17 @@ function asChoice(idx, {type, details}){
       const desc = `energize ${attribute} by ${die}`;
       return {key, desc};
     }
+    case "monster-select": {
+      const {occupant} = details;
+      const key = occupant;
+      const desc = `move monster ${occupant}`;
+      return {key, desc};
+    }
     case "monster-move": {
-      const {dest} = details;
+      const {source, dest} = details;
       const key = idx + 1;
-      const desc = `monster to ${cellAddress(dest)}`; //user sees locations as col:row
+      const cell = cellAddress(dest);
+      const desc = _.eq(source, dest) ? `monster stays at ${cell}` : `monster to ${cell}`; //user sees locations as col:row
       return {key, desc};
     }
     case "move": {
@@ -352,7 +391,14 @@ function asChoice(idx, {type, details}){
       return {key, desc: `${dir}`};
     }
     case "attack": {
-      return {key: "enter", desc: `attack`};
+      const {source, dest} = details;
+      if (source) {
+        const offset = subtract(source, dest);
+        const {key} = direction(offset);
+        return {key, desc: `attack`};
+      } else {
+        return {key: "enter", desc: `attack`};
+      }
     }
     case "pass":
       return {key: "escape", desc: "pass"};
@@ -379,12 +425,15 @@ function listActions(acts){
   const monsterMoves = _.chain(acts, _.filtera(function({type}){
     return type === "monster-move";
   }, _), _.seq);
-  const source = _.chain(monsterMoves, _.first, _.getIn(_, ["details", "source"]));
+  const monsterSelects = _.chain(acts, _.filtera(function({type}){
+    return type === "monster-select";
+  }, _), _.seq);
+  const sources = _.chain(_.concat(monsterMoves, monsterSelects), _.mapa(_.getIn(_, ["details", "occupant"]), _), _.unique, _.toArray, _.seq);
   const monsterDests = _.maybe(monsterMoves, _.mapIndexed(function(idx, {details}){
     const {dest} = details;
     const which = idx + 1;
     return {which, dest};
-  }, _));
+  }, _), _.toArray);
   const moves = _.chain(acts, _.filtera(function({type}){
     return type === "move";
   }, _), _.seq);
@@ -395,11 +444,21 @@ function listActions(acts){
     const which = key;
     return {which, dest};
   }, _));
-  const dests = heroDests ?? monsterDests;
+  const heroAttacks = _.maybe(acts, _.filtera(function({type, details}){
+    const {attackers} = details || {};
+    return type === "attack" && _.eq([0], attackers);
+  }, _), _.seq, _.mapa(function({details}){
+    const {source, dest} = details;
+    const offset = subtract(source, dest);
+    const {key} = direction(offset);
+    const which = key;
+    return {which, dest};
+  }, _))
+  const dests = _.maybe(_.concat(heroDests, heroAttacks), _.seq, _.toArray) ?? monsterDests;
   return _.pipe(
     _.assoc(_, "actions", acts),
     _.assoc(_, "choices", choices),
-    _.assoc(_, "source", source),
+    _.assoc(_, "sources", sources),
     _.assoc(_, "dests", dests),
     _.compact);
 }
@@ -555,7 +614,7 @@ function cheapest(paths) {
   }, [], paths) : null;
 }
 
-function los(source, target, dungeon){
+export function los(source, target, dungeon){
   if (_.eq(source, target)) return [[0, 0]];
   const modified = without(dungeon, source, target);
   const cleared = bulldoze(dungeon);
@@ -615,6 +674,10 @@ function moves(state) {
     const type = "move";
     const details = { source, offset, speed };
     return { type, details };
+  }, _), _.filtera(function({details}){
+    const {source, offset} = details;
+    const dest = add(source, offset);
+    return los(source, dest, state.dungeon);
   }, _));
 }
 
@@ -672,7 +735,7 @@ function uniq(items, key){
   return _.chain(items, _.mapa(_.get(_, key), _), _.set, _.toArray);
 }
 
-const range = _.pipe(paths, cheapest, _.first, dist);
+const range = _.pipe(paths, cheapest, _.first, dist, _.otherwise(_, Infinity));
 
 function closestMonsters(state){
   const {occupants, dungeon, moved} = state;
@@ -697,7 +760,19 @@ function vacated(dungeon){
   }, [], dungeon);
 }
 
-export function teleport(occupant, coord){ //for testing purposes
+export function kill(occupant){ //a tests aid
+  if (!_.isInt(occupant)) {
+    throw new Error(`Occupants are identified by ints.`);
+  }
+  return _.pipe(
+    _.assocIn(_, ["occupants", occupant, "health"], 0),
+    takeOutTheDead);
+}
+
+export function teleport(occupant, coord){ //a tests aid
+  if (!_.isInt(occupant)) {
+    throw new Error(`Occupants are identified by ints.`);
+  }
   return function(state){
     const {dungeon} = state;
     const target = where(occupant, dungeon);
@@ -710,68 +785,109 @@ export function teleport(occupant, coord){ //for testing purposes
   }
 }
 
+export function energizing(speed, attack, defense){ //a tests aid
+  const rolling = [defense, attack, speed];
+  return act(
+    {type: "allot-energy", details: {rolling}},
+    {type: "assign-energy", details: {attribute: "speed", die: speed}},
+    {type: "assign-energy", details: {attribute: "attack", die: attack}},
+    {type: "assign-energy", details: {attribute: "defense", die: defense}}
+  );
+}
+
+function monsterSelect({occupant}) {
+  return _.assoc(_, "moving", occupant);
+}
+
 function monsterMove({occupant, source, dest}){
-  return function(state){
-    return _.chain(state,
-      _.update(_, "moved", _.conj(_, occupant)),
-      _.assocIn(_, ["dungeon", ...source], null),
-      _.assocIn(_, ["dungeon", ...dest], occupant));
-  }
+  return _.pipe(
+    _.update(_, "moved", _.conj(_, occupant)),
+    _.assoc(_, "moving", null),
+    _.assocIn(_, ["dungeon", ...source], null),
+    _.assocIn(_, ["dungeon", ...dest], occupant));
+}
+
+function stay(moves){
+  const move = _.first(moves);
+  const {details} = move ?? {};
+  const {source, dest} = details ?? {};
+  return _.count(moves) === 1 && _.eq(source, dest);
 }
 
 function monsterMoves(state){
-  const {dungeon} = state;
+  const {dungeon, moving} = state;
   return _.maybe(state, closestMonsters, _.mapcat(function(occupant){
     const source = where(occupant, dungeon);
-    return _.chain(track(occupant, state), dests, _.map(function(dest){
+    return _.chain(state, seek(occupant), dests, _.map(function(dest){
       //const route = _.first(paths(source, dest, dungeon));
       const type = "monster-move";
       const details = {occupant, source, dest}; //TODO add route?
       return {type, details};
     }, _));
-  }, _), _.toArray);
+  }, _), moving == null ? _.toArray : _.filtera(function({details}){
+    const {occupant} = details;
+    return occupant === moving;
+  }, _));
 }
 
 const dests = _.mapa(_.get(_, "coord"), _);
 
-function track(monster, {dungeon, occupants}){
-  const target = where(HERO, dungeon);
-  const source = where(monster, dungeon);
-  const occupant = _.get(occupants, monster);
-  const rng = _.chain(occupant, skill("range"));
-  const speed = _.chain(occupant, skill("speed"));
-  const modified = without(dungeon, target, source);
-  const ranked = _.chain(dungeon, vacated,
-    _.mapa(function(coord){
-      const gap = range(coord, target, modified);
-      const distance  = range(source, coord, modified);
-      const sight = !!los(coord, target, modified);
-      const maximum = gap === rng;
-      const striking = gap <= rng && !!sight;
-      return {coord, distance, gap, striking, maximum, sight};
-    }, _),
-    _.filtera(function({distance}){
-      return distance <= speed;
-    }, _),
-    _.sort(
-      _.desc(function({maximum, striking}){
-        return maximum && striking;
-      }),
-      _.desc(function({striking}){
-        return striking;
-      }),
-      _.desc(function({maximum}){
-        return maximum;
-      }),
-      _.asc(function({gap}){
-        return gap;
-      }), _));
-  const best = _.maybe(ranked, _.first, function({striking, maximum, sight, gap}){
-    return {striking, maximum, sight, gap};
-  });
-  return _.filtera(function({striking, maximum, sight, gap}){
-    return _.eq({striking, maximum, sight, gap}, best);
-  }, ranked);
+export function track(monster, spd = null){
+  if (!_.isInt(monster)) {
+    throw new Error(`Monsters are identified by ints.`);
+  }
+  return function({dungeon, occupants}){
+    const target = where(HERO, dungeon);
+    const source = where(monster, dungeon);
+    const occupant = _.get(occupants, monster);
+    const rng = _.chain(occupant, skill("range"));
+    const speed = spd ?? _.chain(occupant, skill("speed"));
+    const obstacled = without(dungeon, target, source);
+    return _.chain(without(dungeon, source),
+      vacated,
+      _.map(function(coord){
+        const gap = range(coord, target, obstacled);
+        const distance  = range(source, coord, dungeon);
+        const way = los(coord, target, obstacled);
+        const sight = !!way;
+        const maximum = gap === rng;
+        const striking = gap <= rng && !!sight;
+        return {coord, distance, speed, gap, striking, maximum, source, way, target, sight};
+      }, _),
+      _.filtera(function({distance, speed}){
+        return distance <= speed;
+      }, _));
+  }
+}
+
+export function seek(monster, spd = null){
+  if (!_.isInt(monster)) {
+    throw new Error(`Monsters are identified by ints.`);
+  }
+  return function(state){
+    const ranked =
+      _.chain(state,
+        track(monster, spd),
+        _.sort(
+          _.desc(function({maximum, striking}){
+            return maximum && striking;
+          }),
+          _.desc(function({striking}){
+            return striking;
+          }),
+          _.desc(function({maximum}){
+            return maximum;
+          }),
+          _.asc(function({gap}){
+            return gap;
+          }), _));
+    const best = _.maybe(ranked, _.first, function({striking, maximum, sight, gap}){
+      return {striking, maximum, sight, gap};
+    });
+    return _.filtera(function({striking, maximum, sight, gap}){
+      return _.eq({striking, maximum, sight, gap}, best);
+    }, ranked);
+  }
 }
 
 export function positions({dungeon, occupants}){
@@ -786,9 +902,11 @@ function canAttack(attacker, defender, state){
   const source = where(attacker, dungeon);
   const target = where(defender, dungeon);
   if (source && target) {
-    const range = _.chain(_.get(occupants, attacker), skill("range"));
+    const att = _.get(occupants, attacker);
+    const def = _.get(occupants, defender);
+    const range = _.chain(att, skill("range"));
     const distance = _.chain(los(source, target, dungeon), _.first, dist);
-    const able = distance && distance <= range;
+    const able = distance && distance <= range && (attacker !== HERO || att.attack >= def.defense);
     return able ? {attacker, defender, range, distance} : null;
   } else {
     return null;
@@ -798,7 +916,7 @@ function canAttack(attacker, defender, state){
 function strikes(friend = isHero) {
   const foe = _.complement(friend);
   return function (state) {
-    const { occupants } = state;
+    const { dungeon, occupants } = state;
     const friends = team(friend, occupants);
     const foes = team(foe, occupants);
     const attacks = _.chain(
@@ -809,8 +927,15 @@ function strikes(friend = isHero) {
     const defenders = uniq(attacks, "defender");
     const type = "attack";
     return (friend === isHero && !state.passed && !state.attacked) || (friend == isMonster && !state.attacked) ? _.chain(defenders, _.mapa(function(defender){
-      const details = {attackers, defender};
-      return {type, details};
+      if (friend === isHero) {
+        const source = where(HERO, dungeon);
+        const dest = where(defender, dungeon);
+        const details = {attackers, defender, source, dest};
+        return {type, details};
+      } else {
+        const details = {attackers, defender};
+        return {type, details};
+      }
     }, _), _.seq) : null;
   }
 }
@@ -842,10 +967,10 @@ function attack({attackers, defender}){
       return total + attack;
     }, 0, attackers);
     const {defense} = _.get(occupants, defender);
-    const damage = Math.round(attack / defense);
+    const damage = defender === HERO ? Math.floor(attack / defense) : 1;
     return _.chain(state,
-      _.assoc(_, "attacked", attackers),
       _.assoc(_, "damage", damage),
+      defender === HERO ? _.assoc(_, "attacked", attackers) : _.updateIn(_, ["occupants", HERO, "attack"], _.comp(nonneg, _.subtract(_, defense))),
       _.updateIn(_, ["occupants", defender, "health"], _.comp(nonneg, _.subtract(_, damage))),
       takeOutTheDead);
   }
@@ -874,5 +999,5 @@ export function keycombo(e){
       return e.shiftKey ? _.conj(memo, what) : memo;
     }
     return memo;
-  }, [], _), _.join("+", _), _.replace(_, "Arrow", ""), _.lowerCase, _.replace(_, "ctrl+z", "undo"), _.replace(_, "ctrl+y", "redo"));
+  }, [], _), _.join("+", _), _.replace(_, "Arrow", ""), _.lowerCase);
 }

@@ -14,6 +14,8 @@
   <dl id="stats">
     <dt>Level:</dt><dd data-what="level"></dd>
     <dt>Phase:</dt><dd data-what="phase"></dd>
+    <dt>Speed:</dt><dd data-what="speed"></dd>
+    <dt>Attack:</dt><dd data-what="attack"></dd>
   </dl>
   <div id="choices"></div>
   <a id="implementation" href="https://github.com/mlanza/one-card-dungeon"><img src="./images/github.svg"></a>
@@ -21,11 +23,17 @@
     <h1>One Card Dungeon</h1>
     <div id="dungeon" data-level="1"></div>
     <ol id="occupants"></ol>
-    <div id="source"></div>
     <ol id="dests"></ol>
     <img id="sceptre" src="./images/sceptre.png">
   </main>
   <div id="victory">Victory.<br>You claim the Sceptre of M’Guf-yn.</div>
+  <div id="defeat">
+    <div class="seq-3">
+      <p class="seq-1">The world fades from your eyes</p>
+      <p class="seq-2">as you reach</p>
+    </div>
+    <p class="seq-4">The End</p>
+  </div>
   <ul id="abilities">
     <li class="die" data-skill="speed"></li>
     <li class="die" data-skill="attack"></li>
