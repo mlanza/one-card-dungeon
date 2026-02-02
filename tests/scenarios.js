@@ -120,5 +120,22 @@ export function scenario(which) {
       );
     }
 
+    case "F": {
+      const rolled = [6, 6, 6];
+      const dice = eff.roll(eff.rolling(...rolled));
+      return _.chain(
+        o.level(2, o.hero(), {dice}),
+        o.teleport(0, [2, 4]),
+        o.teleport(1, [1, 2]),
+        o.teleport(2, [0, 4]),
+        o.energizing(...rolled),
+        o.act({type: "pass"}),
+        o.act({type: "monster-select", details: {occupant: 2}}),
+        function(state){
+          _.chain(state, o.track(1), console.log);
+          return state;
+        }
+      );
+    }
   }
 }

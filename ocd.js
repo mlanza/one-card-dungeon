@@ -300,6 +300,7 @@ function closeMonsterMovementPhase(state){
     const occupant = _.chain(acts, _.first, _.getIn(_, ["details", "occupant"]));
     return _.chain(state,
       _.update(_, "moved", _.conj(_, occupant)),
+      _.dissoc(_, "moving"),
       closeMonsterMovementPhase);
   }
   return _.chain(state, acts ? listActions(acts) : beginMonsterAttackPhase);
