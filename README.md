@@ -75,7 +75,7 @@ $.swap($state, o.monsterAttack({attackers: [2], defender: 0}));
 
 Throughout this process, I add just enough to the core to enable the next scene in the story. The scaffolding stays minimal, with each verb appearing exactly when needed. This approach means I'm productive from day one—making tangible progress right from the start, even while the overall design continues to take shape.
 
-Sometimes I evolve this approach toward event sourcing. The idea is to create generic verbs and treat the original actions as data describing changes. It's a small pivot once you're used to it—a layer of indirection that adds a bit of complexity but brings its own benefits. Here's how that evolution looks:
+Sometimes, and usually much later, I bend the approach toward event sourcing. The idea is to create generic verbs and treat the original actions as data describing changes. It's a small pivot once you're used to it—a layer of indirection that adds a bit of complexity but brings its own benefits. Here's how that looks:
 
 ```js
 $.swap($state, o.act({type: "allot-energy", details: {rolling: [4,5,6]}}));
@@ -89,13 +89,13 @@ $.swap($state, o.act({type: "monster-move", details: {occupant: 1, source: [0, 3
 $.swap($state, o.act({type: "attack", details: {attackers: [2], defender: 0}}));
 ```
 
-While these swaps happen, this monitoring line:
+While swaps are happening, this line helps with monitoring:
 
 ```js
 reg({ $state, o });
 ```
 
-projects every update to the console for immediate inspection. I think of this signal like a movie reel—each frame's data model tells the cumulative story, and each frame remains concrete and unchanging, just like a physical frame of film.
+It projects every update to the console for immediate inspection. I think of this signal like a movie reel—each frame's data model tells the cumulative story, and each frame remains concrete and unchanging, just like a physical frame of film.
 
 Once you discover that these verbs compose and pipeline, you can create compound, transaction-like statements. This means you can write whatever frame your story demands, leading to fully-coreographed moments like those in [scenarios.js](./tests/scenarios.js):
 
@@ -115,7 +115,7 @@ const state = _.chain(
 
 And here's a practical benefit: think about how hard undo/redo can be in traditional programming. In this functional approach, it's [a trivial few lines of code](https://github.com/mlanza/one-card-dungeon/commit/35633d02d0b1b30b4a8d1ffee5828ffd17ae0dea).
 
-Functional programming separates you from the messy world of side effects. Concerns like time and sequencing become separate responsibilities, relegated to the orchestration layer. There's a certain kind of clarity and peace you discover when you learn to tease side effects out of your domain logic—and it's a discovery I hope you get to experience too.
+Functional programming separates you from the messy world of side effects. Concerns like time and sequencing become separate responsibilities, relegated to the orchestration layer. There's a certain kind of clarity and peace that comes when you learn to tease side effects out of your domain logic—and one I hope you get to experience.
 
 ### A Useful Lesson
 
