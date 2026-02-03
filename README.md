@@ -72,7 +72,7 @@ $.swap($state, o.monsterMove({occupant: 1, source: [0, 3], dest: [2, 4]}));
 $.swap($state, o.monsterAttack({attackers: [2], defender: 0}));
 ```
 
-Throughout this process, I add just enough to the core to enable the next scene in the story. The scaffolding stays minimal, with each verb appearing exactly when needed. This approach means I'm productive from day one—making tangible progress right from the start, even while the overall design continues to take shape. Notice what this means: I can conjure literally any valid game state just by describing its history. Want to test what happens when three monsters surround the player? Just describe the sequence of events that creates that scenario.
+Throughout this process, I add just enough to the core to enable the next scene in the story. The scaffolding stays minimal, with each verb appearing exactly when needed. This approach means I'm productive from day one—making tangible progress right from the start, even while the overall design continues to take shape. Notice what this means: I can conjure literally any valid game state just by describing its history. Want to test what happens when three monsters surround the player? Just describe [the sequence that creates that scenario](./tests/scenario.js).
 
 Sometimes, and usually much later, I bend the approach toward event sourcing. The idea is to create generic verbs and treat the original actions as data describing changes. This is exactly how databases achieve immortality—through write-ahead logs that capture every discrete change. We're doing the same thing for our application state. It's a small pivot once you're used to it—a layer of indirection that adds a bit of complexity but brings its own benefits. Here's what that might look like:
 
@@ -96,7 +96,7 @@ reg({ $state, o });
 
 It projects every update to the console for immediate inspection. I think of this signal like a movie reel—each frame's data model tells the cumulative story, and each frame remains concrete and unchanging, just like a physical frame of film.
 
-This is where the real magic happens. I can introspect these realities down to the atom level, watching how the material is shaped every step of the way. Effectually, since I understand my data model and what I'm aiming to do, I am comparing frames to identify the very moment things turn wrong. This makes finding the culprit a breeze. I look to the verbs in scope to locate the one responsible for the misstep.
+This is where the real magic happens. I can introspect these realities down to the atom level, watching how the material is shaped every step of the way. Effectually, since I understand my data model and what I'm aiming to do, I am comparing frames to identify the very moment things turn wrong. This makes locating the faulty logic a breeze. I look to the verbs in scope and locate the one responsible for the misstep.
 
 These verbs compose and pipeline and can be used to write compound, transaction-like statements. They're a vocabulary for [capturing moments in time](./tests/scenarios.js) and a perfect foundation for incrementally developing user stories or for specifying tests:
 
