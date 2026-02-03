@@ -34,7 +34,7 @@ Review [purchase options](https://boardgamegeek.com/boardgame/319263/one-card-du
 * The most serious challenge, even with AI assistance, was devising a clean and intelligible line of sight algorithm.
   That bit remains… debatable.
 
-* Monster movement was a bit finicky too.
+* Monster movement was a bit finicky too. And it gets handled even if the only choice is to stay.  In practice, skipping the choice was confusing.
 
 ### Conjuring Realities
 
