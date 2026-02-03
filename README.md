@@ -134,7 +134,7 @@ In hindsight, the better approach would have been to model occupants and obstacl
 
 The takeaway is straightforward. Don’t start by asking what’s easiest for humans to read. Start with what the system needs to express. If you want something pretty to look at later, write a signal that renders it. The model shouldn’t pay rent for the UI.
 
-[^1]: We're skipping the details of the function providing the initial world state.  It's a moving target and one that'll evolve during development.
+[^1]: We're skipping the details of the function providing the initial world state.  It's a moving target and one that evolves during development.
 [^2]: Randomness is itself impure and needs to managed as an effect.  You can't tell a story without determinism.
 [^3]: Play the game [from this link](https://mlanza.com/one-card-dungeon/?monitor=*) to reveal the console messages.
 
