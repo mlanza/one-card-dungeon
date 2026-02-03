@@ -590,11 +590,11 @@ function adjacencies(origin, { occupants, dungeon }) {
 
 function cost(offset) {
   const [r, c] = offset;
-  return _.eq([0, 0], offset) ? 0 : Math.abs(r) + Math.abs(c) == 2 ? 3 : 2;
+  return _.eq([0, 0], offset) ? 0 : Math.abs(r) + Math.abs(c) < 2 ? 2 : 3;
 }
 
 function dist(path) {
-  return _.reduce(function (sum, offset) {
+  return _.eq(path, []) ? 0 : _.reduce(function (sum, offset) {
     return sum + cost(offset);
   }, 0, path) || null;
 }
@@ -602,9 +602,9 @@ function dist(path) {
 function cheapest(paths) {
   const distances = _.mapa(dist, paths);
   const cheapest = _.count(distances) ? _.min(...distances) : null;
-  return cheapest ? _.reducekv(function (memo, idx, path) {
+  return _.isNil(cheapest) ? null : _.reducekv(function (memo, idx, path) {
     return _.get(distances, idx) === cheapest ? _.conj(memo, path) : memo;
-  }, [], paths) : null;
+  }, [], paths);
 }
 
 export function los(source, target, dungeon){

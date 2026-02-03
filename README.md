@@ -72,7 +72,7 @@ $.swap($state, o.monsterMove({occupant: 1, source: [0, 3], dest: [2, 4]}));
 $.swap($state, o.monsterAttack({attackers: [2], defender: 0}));
 ```
 
-Throughout this process, I add just enough to the core to enable the next scene in the story. The scaffolding stays minimal, with each verb appearing exactly when needed. This approach means I'm productive from day one—making tangible progress right from the start, even while the overall design continues to take shape. Notice what this means: I can conjure literally any valid game state just by describing its history. Want to test what happens when three monsters surround the player? Just describe [the sequence that creates that scenario](./tests/scenarios.js).
+Throughout this process, I add just enough to the core to enable the next scene in the story. The scaffolding stays minimal, with each verb appearing exactly when needed. This approach means I'm productive from day one—making tangible progress right from the start, even while the overall design continues to take shape. Notice what this means: I can [conjure](https://mlanza.com/one-card-dungeon/?scenario=A) [literally](https://mlanza.com/one-card-dungeon/?scenario=B) [any](https://mlanza.com/one-card-dungeon/?scenario=C) [valid](https://mlanza.com/one-card-dungeon/?scenario=D) [game](https://mlanza.com/one-card-dungeon/?scenario=E) [state](https://mlanza.com/one-card-dungeon/?scenario=F) just by describing its history. Want to see what happens when three monsters surround the player? [Conjure it into being](https://mlanza.com/one-card-dungeon/?scenario=G)!
 
 Sometimes, and usually much later, I bend the approach toward event sourcing. The idea is to create generic verbs and treat the original actions as data describing changes. This is exactly how databases achieve immortality—through write-ahead logs that capture every discrete change. We're doing the same thing for our application state. It's a small pivot once you're used to it—a layer of indirection that adds a bit of complexity but brings its own benefits. Here's what that might look like:
 
@@ -98,11 +98,11 @@ It projects every update to the console for immediate inspection. I think of thi
 
 This is where the real magic happens. I can introspect these realities down to the atom level, watching how the material is shaped every step of the way. Effectually, since I understand my data model and what I'm aiming to do, I am comparing frames to identify the very moment things turn wrong. This makes locating the faulty logic a breeze. I look to the verbs in scope and locate the one responsible for the misstep.
 
-These verbs compose and pipeline and can be used to write compound, transaction-like statements. They're a vocabulary for [capturing moments in time](./tests/scenarios.js) and a perfect foundation for incrementally developing user stories or for specifying tests:
+These verbs compose and pipeline and can be used to write compound, transaction-like statements. They're a vocabulary for capturing moments in time and a perfect foundation for incrementally developing user stories or for specifying tests:
 
 ```js
 const state = _.chain(
-  init(),
+  init(1),
   o.allotEnergy(eff.rolling(4, 5, 6)),
   o.assignEnergy("speed"),
   o.assignEnergy("attack"),
@@ -114,7 +114,7 @@ const state = _.chain(
   o.monsterAttack({attackers: [2], defender: 0}));
 ```
 
-This is what makes this approach so liberating. I'm not just coding—I'm writing the laws of physics for my own little universe, with the power to summon any configuration I can describe. Because I can conjure moments into existence, I can readily replay any particular clip in my reel. This transparency is unmatched in less structured environments where side effects and transitions are intertwined.
+This is what makes this approach so liberating. I'm not just coding—I'm writing the laws of physics for my own little universe[^3], with the power to summon any configuration I can describe. Because I can conjure moments into existence, I can readily replay any particular clip in my reel. This transparency is unmatched in less structured environments where side effects and transitions are intertwined and unmanaged.
 
 Take undo/redo as an example. Due to the nature of this approach, it costs just [a few lines of code](https://github.com/mlanza/one-card-dungeon/commit/35633d02d0b1b30b4a8d1ffee5828ffd17ae0dea).
 
@@ -122,7 +122,7 @@ Functional programming separates you from the messy world of side effects. In th
 
 ### A Useful Lesson
 
-Early in this project, the dungeon state *was* the interface. Before any UI existed, the game ran frame by frame in the console[^3], and the only way to understand what was happening was to read the data itself. So the model was shaped to be immediately legible: a grid that looked like a dungeon, with occupants living neatly inside it.
+Early in this project, the dungeon state *was* the interface. Before any UI existed, the game ran frame by frame in the console[^4], and the only way to understand what was happening was to read the data itself. So the model was shaped to be immediately legible: a grid that looked like a dungeon, with occupants living neatly inside it.
 
 That approach worked—right up until it didn’t.
 
@@ -134,15 +134,17 @@ In hindsight, the better approach would have been to model occupants and obstacl
 
 The takeaway is straightforward. Don’t start by asking what’s easiest for humans to read. Start with what the system needs to express. If you want something pretty to look at later, write a signal that renders it. The model shouldn’t pay rent for the UI.
 
-[^1]: We're skipping the details of the function providing the initial world state.  It's a moving target and one that'll evolve during development.
-[^2]: Randomness is itself impure and needs to managed as an effect.  You can't tell a story without determinism.
-[^3]: Play the game [from this link](https://mlanza.com/one-card-dungeon/?monitor=*) to reveal the console messages.
+[^1]: We're skipping the details of the function providing the initial world state.  It's a moving target and one that evolves during development.
+[^2]: Randomness is itself impure and needs to managed as an effect.  You can't tell a predetermined story without determinism.
+[^3]: I demo the approach with games to keep things fun. I use the same principles professionally in shop code I'm not privileged to share.
+[^4]: Play the game [from this link](https://mlanza.com/one-card-dungeon/?monitor=*) to reveal the console messages.
 
 ## Credits
 
-* Game design by **Barny Skinner**
-* Card art by **Marco Salogni**
-* Dice art by [Vircon32](https://opengameart.org/content/pixel-art-dice-faces)
+* Published by [Little Rocket Games](https://www.littlerocketgames.com)
+* Designed by **Barny Skinner**
+* Illustrated by **Marco Salogni**
+* Dice by [Vircon32](https://opengameart.org/content/pixel-art-dice-faces)
 
 ## License
 

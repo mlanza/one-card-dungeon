@@ -52,6 +52,7 @@ export function scenario(which) {
           {type: "assign-energy", details: {attribute: "defense", die: 6}},
           {type: "move", details: {source: [4, 4], offset: [0, -1], speed: 2}},
           {type: "move", details: {source: [4, 3], offset: [-1, -1], speed: 3}},
+          {type: "monster-select", details: {occupant: 1}},
           {type: "monster-move", details: {occupant: 1, source: [1, 0], dest: [1, 2]}},
           {type: "monster-move", details: {occupant: 2, source: [0, 2], dest: [1, 1]}},
           {type: "attack", details: {attackers: [1], defender: 0}},
@@ -130,9 +131,27 @@ export function scenario(which) {
         o.teleport(2, [0, 4]),
         o.energizing(...rolled),
         o.act({type: "pass"}),
-        o.act({type: "monster-select", details: {occupant: 2}}),
         function(state){
           _.chain(state, o.track(1), console.log);
+          return state;
+        }
+      );
+    }
+
+    case "G": {
+      const rolled = [6, 6, 6];
+      const dice = eff.roll(eff.rolling(...rolled));
+      return _.chain(
+        o.level(5, o.hero(), {dice}),
+        o.teleport(0, [2, 2]),
+        o.teleport(1, [1, 2]),
+        o.teleport(2, [2, 1]),
+        o.teleport(3, [3, 2]),
+        o.energizing(...rolled),
+        o.act({type: "pass"}),
+        o.act({type: "monster-select", details: {occupant: 3}}),
+        function(state){
+          _.chain(state, o.track(3), console.log);
           return state;
         }
       );
