@@ -102,7 +102,7 @@ These verbs compose and pipeline and can be used to write compound, transaction-
 
 ```js
 const state = _.chain(
-  init(),
+  init(1),
   o.allotEnergy(eff.rolling(4, 5, 6)),
   o.assignEnergy("speed"),
   o.assignEnergy("attack"),
