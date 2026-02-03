@@ -114,7 +114,7 @@ const state = _.chain(
   o.monsterAttack({attackers: [2], defender: 0}));
 ```
 
-This is what makes this approach so liberating. I'm not just coding—I'm writing the laws of physics for my own little universe, with the power to summon any configuration I can describe. Because I can conjure moments into existence, I can readily replay any particular clip in my reel. This transparency is unmatched in less structured environments where side effects and transitions are intertwined.
+This is what makes this approach so liberating. I'm not just coding—I'm writing the laws of physics for my own little universe, with the power to summon any configuration I can describe. Because I can conjure moments into existence, I can readily replay any particular clip in my reel. This transparency is unmatched in less structured environments where side effects and transitions are intertwined and unmanaged.
 
 Take undo/redo as an example. Due to the nature of this approach, it costs just [a few lines of code](https://github.com/mlanza/one-card-dungeon/commit/35633d02d0b1b30b4a8d1ffee5828ffd17ae0dea).
 
