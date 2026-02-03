@@ -141,9 +141,10 @@ The takeaway is straightforward. Don’t start by asking what’s easiest for hu
 
 ## Credits
 
-* Game design by **Barny Skinner**
-* Card art by **Marco Salogni**
-* Dice art by [Vircon32](https://opengameart.org/content/pixel-art-dice-faces)
+* Published by [Little Rocket Games](https://www.littlerocketgames.com)
+* Designed by **Barny Skinner**
+* Illustrated by **Marco Salogni**
+* Dice by [Vircon32](https://opengameart.org/content/pixel-art-dice-faces)
 
 ## License
 
