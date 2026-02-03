@@ -114,7 +114,7 @@ const state = _.chain(
   o.monsterAttack({attackers: [2], defender: 0}));
 ```
 
-This is what makes this approach so liberating. I'm not just coding—I'm writing the laws of physics for my own little universe, with the power to summon any configuration I can describe. Because I can conjure moments into existence, I can readily replay any particular clip in my reel. This transparency is unmatched in less structured environments where side effects and transitions are intertwined and unmanaged.
+This is what makes this approach so liberating. I'm not just coding—I'm writing the laws of physics for my own little universe[^3], with the power to summon any configuration I can describe. Because I can conjure moments into existence, I can readily replay any particular clip in my reel. This transparency is unmatched in less structured environments where side effects and transitions are intertwined and unmanaged.
 
 Take undo/redo as an example. Due to the nature of this approach, it costs just [a few lines of code](https://github.com/mlanza/one-card-dungeon/commit/35633d02d0b1b30b4a8d1ffee5828ffd17ae0dea).
 
@@ -122,7 +122,7 @@ Functional programming separates you from the messy world of side effects. In th
 
 ### A Useful Lesson
 
-Early in this project, the dungeon state *was* the interface. Before any UI existed, the game ran frame by frame in the console[^3], and the only way to understand what was happening was to read the data itself. So the model was shaped to be immediately legible: a grid that looked like a dungeon, with occupants living neatly inside it.
+Early in this project, the dungeon state *was* the interface. Before any UI existed, the game ran frame by frame in the console[^4], and the only way to understand what was happening was to read the data itself. So the model was shaped to be immediately legible: a grid that looked like a dungeon, with occupants living neatly inside it.
 
 That approach worked—right up until it didn’t.
 
@@ -136,7 +136,8 @@ The takeaway is straightforward. Don’t start by asking what’s easiest for hu
 
 [^1]: We're skipping the details of the function providing the initial world state.  It's a moving target and one that evolves during development.
 [^2]: Randomness is itself impure and needs to managed as an effect.  You can't tell a predetermined story without determinism.
-[^3]: Play the game [from this link](https://mlanza.com/one-card-dungeon/?monitor=*) to reveal the console messages.
+[^3]: I demo the approach with games to keep things fun. I use the same principles professionally in shop code I'm not privileged to share.
+[^4]: Play the game [from this link](https://mlanza.com/one-card-dungeon/?monitor=*) to reveal the console messages.
 
 ## Credits
 
