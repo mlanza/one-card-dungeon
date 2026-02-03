@@ -47,17 +47,15 @@ function inBounds([row, col], size = [5, 5]) {
 export function paths(source, target, grid) {
   const grid_size = [grid.length, grid.length ? grid[0].length : 0];
 
-  // If target is not vacant, find paths to adjacent positions instead
-  const actualTarget = vacant(_.getIn(grid, target)) ? target : null;
-  const adjacentTargets = actualTarget === null ?
-    STEPS.map(step => add(target, step)).filter(pos =>
-      inBounds(pos, grid_size) && vacant(_.getIn(grid, pos))
-    ) : [];
+  // If target is occupied, temporarily remove it to find path
+  const modifiedGrid = vacant(_.getIn(grid, target)) ? grid : 
+    _.assocIn(grid, target, null);
 
   function passable(pos) {
     if (!inBounds(pos, grid_size)) return false;
     if (samePos(pos, source)) return true;
-    return vacant(_.getIn(grid, pos));
+    if (samePos(pos, target)) return true; // Target is now passable
+    return vacant(_.getIn(modifiedGrid, pos));
   }
 
   function diagonalIsLegit(from, step) {
@@ -98,11 +96,8 @@ export function paths(source, target, grid) {
       continue;
     }
 
-    // Check if we've reached a valid goal
-    const isGoal = actualTarget !== null ? samePos(current, actualTarget) :
-      adjacentTargets.some(adj => samePos(current, adj));
-
-    if (isGoal) {
+    // Check if we've reached the target
+    if (samePos(current, target)) {
       if (currentDist < minGoalDist) {
         minGoalDist = currentDist;
         goals = [currentKey];

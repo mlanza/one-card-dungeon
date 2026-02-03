@@ -72,7 +72,7 @@ $.swap($state, o.monsterMove({occupant: 1, source: [0, 3], dest: [2, 4]}));
 $.swap($state, o.monsterAttack({attackers: [2], defender: 0}));
 ```
 
-Throughout this process, I add just enough to the core to enable the next scene in the story. The scaffolding stays minimal, with each verb appearing exactly when needed. This approach means I'm productive from day one—making tangible progress right from the start, even while the overall design continues to take shape. Notice what this means: I can [conjure](https://mlanza.com/one-card-dungeon/?scenario=A) [literally](https://mlanza.com/one-card-dungeon/?scenario=B) [any](https://mlanza.com/one-card-dungeon/?scenario=C) [valid](https://mlanza.com/one-card-dungeon/?scenario=D) [game](https://mlanza.com/one-card-dungeon/?scenario=E) [state](https://mlanza.com/one-card-dungeon/?scenario=F) just by describing its history. Want to test what happens when three monsters surround the player? Just describe [a sequence that creates the scenario](./tests/scenarios.js).
+Throughout this process, I add just enough to the core to enable the next scene in the story. The scaffolding stays minimal, with each verb appearing exactly when needed. This approach means I'm productive from day one—making tangible progress right from the start, even while the overall design continues to take shape. Notice what this means: I can [conjure](https://mlanza.com/one-card-dungeon/?scenario=A) [literally](https://mlanza.com/one-card-dungeon/?scenario=B) [any](https://mlanza.com/one-card-dungeon/?scenario=C) [valid](https://mlanza.com/one-card-dungeon/?scenario=D) [game](https://mlanza.com/one-card-dungeon/?scenario=E) [state](https://mlanza.com/one-card-dungeon/?scenario=F) just by describing its history. Want to see what happens when three monsters surround the player? [Conjure it into being](https://mlanza.com/one-card-dungeon/?scenario=F)!
 
 Sometimes, and usually much later, I bend the approach toward event sourcing. The idea is to create generic verbs and treat the original actions as data describing changes. This is exactly how databases achieve immortality—through write-ahead logs that capture every discrete change. We're doing the same thing for our application state. It's a small pivot once you're used to it—a layer of indirection that adds a bit of complexity but brings its own benefits. Here's what that might look like:
 
@@ -98,7 +98,7 @@ It projects every update to the console for immediate inspection. I think of thi
 
 This is where the real magic happens. I can introspect these realities down to the atom level, watching how the material is shaped every step of the way. Effectually, since I understand my data model and what I'm aiming to do, I am comparing frames to identify the very moment things turn wrong. This makes locating the faulty logic a breeze. I look to the verbs in scope and locate the one responsible for the misstep.
 
-These verbs compose and pipeline and can be used to write compound, transaction-like statements. They're a vocabulary for [capturing moments in time](./tests/scenarios.js) and a perfect foundation for incrementally developing user stories or for specifying tests:
+These verbs compose and pipeline and can be used to write compound, transaction-like statements. They're a vocabulary for capturing moments in time and a perfect foundation for incrementally developing user stories or for specifying tests:
 
 ```js
 const state = _.chain(
