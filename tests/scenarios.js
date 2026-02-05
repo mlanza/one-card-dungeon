@@ -156,5 +156,24 @@ export function scenario(which) {
         }
       );
     }
+
+    case "H": {
+      const rolled = [6, 6, 6];
+      const dice = eff.roll(eff.rolling(...rolled));
+      return _.chain(
+        o.level(2, o.hero(), {dice}),
+        o.teleport(1, [0, 4]),
+        o.teleport(2, [1, 2]),
+        o.teleport(0, [2, 4]),
+        o.energizing(...rolled),
+        o.act({type: "pass"}),
+        o.act({type: "monster-move", details: {occupant: 1, source: [0, 4], dest: [0, 4]}}),
+        function(state){
+          _.chain(state, o.track(2), console.log);
+          return state;
+        }
+      );
+    }
+
   }
 }
