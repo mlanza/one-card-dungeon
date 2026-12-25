@@ -86,10 +86,11 @@ def boxes(face,top=True):
     s=''
     # Original box rects measured by border-line projection: w68, pitch ~76; top y27 h69, bottom y502 h70.
     # (Was w64/pitch74 — box 4 drifted ~6px on a swap; Director pixel-perfect requirement.)
-    xs=[30,106,182,258] if top else [101,177,254,330]; y=27 if top else 502; h=69 if top else 70; nt=38 if top else 31  # measured original rects; PNG export compensates screenshot +1px shift separately
+    xs=[30,106,182,258] if top else [101,177,254,330]; y=27 if top else 502; h=69 if top else 70; nt=38 if top else 34  # numeral line: bottom glyphs ~538-564 clear of icons above and box border below (Director)
     for i,key in enumerate(ORDER):
         x=xs[i]; iw,ih=ICON_SIZE[key]
-        _imt=('margin-top:-4px;' if top else 'margin-top:-8px;') if key=='defense' else ('margin-top:-2px;' if top else '')  # shield bumped up 2px (Director); top-row icons -2 so rotated icons land on original spots (skin-swap check)
+        # Icons overlap box top border as in originals (orig icon tops rel box: boots-12 sword-5 shield-9 bow-5; shield incl. Director's -2 bump = -11). Top row rotated: -2 (shield -4) lands rotated icons on original spots.
+        _imt=f"margin-top:{ {'defense':-4,'speed':-2,'attack':-2,'range':-2}[key] if top else {'defense':-11,'speed':-12,'attack':-5,'range':-5}[key] }px;"
         s+=f'<div class="box" style="left:{x}px;top:{y}px;height:{h}px;{rot}"><img class="icon" style="width:{iw}px;height:{ih}px;{_imt}" src="{ICONS[key]}"><div class="num" style="top:{nt}px">{d["nums"][i]}</div></div>'
     return s
 def fit(d):
@@ -104,7 +105,7 @@ def portrait(face):
     # hero-side heart: upright, overlapping portrait's top-right shoulder
     s+=f'<div class="heartwrap" style="left:18px;top:492px"><img src="{ICONS["health"]}"><span class="heartnum">{b["hp"]}</span></div>'  # hero heart DELIBERATELY left (Director): Troll/Chimera sprites leave their space at left, not at original heart spot
     def _mk(d): return ''.join(f'<span style="color:{c};margin-left:{0 if i==0 else 8}px">{v}</span>' for i,(v,c) in enumerate(d['markers']))  # per-stat colors; tight spacing matched to originals (stat starts ~21px apart, was 26-28px)
-    s+=f'<div class="tilenum corner-nums" style="left:28px;top:562px">{_mk(b)}</div>'  # lifted from 566: glyphs were clipping at game crop edge (~579) incl. shadow box
+    s+=f'<div class="tilenum corner-nums" style="left:28px;top:560px">{_mk(b)}</div>'  # glyphs ~562-574: inside game crop (~579), clear of clipped bottoms
     s+=f'<div class="tilenum corner-nums" style="left:337px;top:15px;transform:rotate(180deg);transform-origin:center">{_mk(t)}</div>'  # top markers: opponent frame is rotated 180, so 'drop away from monster' = UP here (Director correction)
     return s
 def numerals(face):
