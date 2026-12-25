@@ -98,7 +98,7 @@ def portrait(face):
     s+=f'<img class="mon" style="left:{30+b.get("dx",0)}px;top:{490+b.get("dy",0)}px;width:{bw}px;height:{bh}px" src="{b["sprite"]}">'
     # hero-side heart: upright, overlapping portrait's top-right shoulder
     s+=f'<div class="heartwrap" style="left:18px;top:492px"><img src="{ICONS["health"]}"><span class="heartnum">{b["hp"]}</span></div>'
-    def _mk(d): return ' '.join(f'<span style="color:{c}">{v}</span>' for v,c in d['markers'])  # per-stat colors (whole stat incl. both digits)
+    def _mk(d): return ''.join(f'<span style="color:{c};margin-left:{0 if i==0 else 8}px">{v}</span>' for i,(v,c) in enumerate(d['markers']))  # per-stat colors; tight spacing matched to originals (stat starts ~21px apart, was 26-28px)
     s+=f'<div class="tilenum corner-nums" style="left:21px;top:566px">{_mk(b)}</div>'
     s+=f'<div class="tilenum corner-nums" style="left:337px;top:15px;transform:rotate(180deg);transform-origin:center">{_mk(t)}</div>'  # top markers: opponent frame is rotated 180, so 'drop away from monster' = UP here (Director correction)
     return s
@@ -137,7 +137,7 @@ def build(face):
 .heartwrap{{position:absolute;width:28px;height:27px}}
 .heartwrap img{{width:28px;height:27px;display:block}}
 .heartnum{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000,1px 1px #000,-1px -1px #000,1px -1px #000,-1px 1px #000}}
-.corner-nums{{letter-spacing:1px}}  /* markers share .tilenum wholesale (size/outline/shadows) — Director */
+.corner-nums{{letter-spacing:0}}  /* markers share .tilenum wholesale (size/outline/shadows) — Director */
 .tilenum{{position:absolute;font-size:12px;line-height:1;padding:1px 3px;margin:-1px -3px;background:rgba(20,12,6,.20);border-radius:3px;box-shadow:1px 1px 5px rgba(0,0,0,.55);text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000,1px 1px #000,-1px -1px #000,1px -1px #000,-1px 1px #000,2px 2px 0 rgba(0,0,0,.45)}}
 </style><div class="card">
 {tiles}{shadow_imgs(grid)}{boxes(face,True)}{boxes(face,False)}{portrait(face)}{numerals(face)}
