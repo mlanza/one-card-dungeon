@@ -113,22 +113,22 @@ body[data-phase='end of level'] #dungeon {
 }
 #dungeon:is([data-level='1'], [data-level='5'], [data-level='9']) {
   background-position: center -18px;
-  background-image: url(./images/a-side.png?v=6);
+  background-image: url(./images/a-side.png?v=7);
   transform: rotate(180deg);
 }
 #dungeon:is([data-level='2'], [data-level='6'], [data-level='10']) {
   background-position: center -18px;
-  background-image: url(./images/b-side.png?v=6);
+  background-image: url(./images/b-side.png?v=7);
   transform: rotate(180deg);
 }
 #dungeon:is([data-level='3'], [data-level='7'], [data-level='11']) {
   background-position: center -107px;
-  background-image: url(./images/a-side.png?v=6);
+  background-image: url(./images/a-side.png?v=7);
   transform: rotate(0deg);
 }
 #dungeon:is([data-level='4'], [data-level='8'], [data-level='12']) {
   background-position: center -107px;
-  background-image: url(./images/b-side.png?v=6);
+  background-image: url(./images/b-side.png?v=7);
   transform: rotate(0deg);
 }
 /* skin=orig (query string; alt is default): original card art */

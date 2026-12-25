@@ -87,12 +87,13 @@ def boxes(face,top=True):
     # Original box rects measured by border-line projection: w68, pitch ~76; top y27 h69, bottom y502 h70.
     # (Was w64/pitch74 — box 4 drifted ~6px on a swap; Director pixel-perfect requirement.)
     xs=[30,106,182,258] if top else [101,177,254,330]; y=27 if top else 502; h=69 if top else 70; nt=37 if top else 34  # numeral lines: top rotated glyph rel5 (orig), bottom glyphs clear of icons/border
-    for i,key in enumerate(ORDER):
+    for i in range(4):
+        j=(3-i) if top else i; key=ORDER[j]  # top row is bottom row rotated 180: positions+stats reversed (reciprocal card)
         x=xs[i]; iw,ih=ICON_SIZE[key]
         # Icons overlap box top border as in originals. Bottom row rel tops: boots-12 sword-5 shield-11(incl bump) bow-5.
         # Top row (rotated 180 by box): design margins boots-14 sword-15 shield-19 bow-12 land rotated icons at orig hero rel ~45 (skin-swap L1/L2 check).
         _imt=f"margin-top:{ {'defense':-13,'speed':-8,'attack':-15,'range':-12}[key] if top else {'defense':-8,'speed':-9,'attack':-5,'range':-5}[key] }px;"  # shield/boots lowered 3px in rotated view too (mt maps directly through both rotations)
-        s+=f'<div class="box" style="left:{x}px;top:{y}px;height:{h}px;{rot}"><img class="icon" style="width:{iw}px;height:{ih}px;{_imt}" src="{ICONS[key]}"><div class="num" style="top:{nt}px">{d["nums"][i]}</div></div>'
+        s+=f'<div class="box" style="left:{x}px;top:{y}px;height:{h}px;{rot}"><img class="icon" style="width:{iw}px;height:{ih}px;{_imt}" src="{ICONS[key]}"><div class="num" style="top:{nt}px">{d["nums"][j]}</div></div>'
     return s
 def fit(d):
     w0,h0=d['nat']; bw,bh=d['box']; sc=min(bw/w0,bh/h0); return round(w0*sc),round(h0*sc)
