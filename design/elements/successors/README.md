@@ -78,3 +78,9 @@
   = prototyping only; Sunburst preferred). `nt post` is broken in this
   install — `post.ps1` pipes through a missing `nt blocks` command;
   workaround: `... | nt parse | deno run --allow-all nt.d/note.js update <page>`.
+- Layer-test ruling (Director, 2026-12-25): CSS gradient shading does not
+  work; CSS halftone dots do. Six dot variants added on the Dungeon board
+  (`tiles/html/layer-dots-{fine,med,coarse}-{dense,sparse}.html`): pitch
+  14/26/40px in the 1000px test wrap (~1/2/3px at 74px tile scale), dot
+  radius 30% (dense) vs 17% (sparse) of pitch, alpha .62, same 42% fade
+  mask. Director to pick size/density before floors are rebuilt flat.

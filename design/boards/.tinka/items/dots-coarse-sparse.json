@@ -1,0 +1,33 @@
+{
+  "id": "dots-coarse-sparse",
+  "title": "Dots — coarse, sparse",
+  "description": "Pitch 40px, radius 17% of pitch, alpha .62, fade 42%.",
+  "content": {
+    "kind": "html",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/tiles/html/layer-dots-coarse-sparse.html"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "Dot size/density variant ready for Director pick.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T18:45:53.812Z",
+  "updatedAt": "2026-12-25T18:45:53.812Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T18:45:53.813Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:3284d8674c4bb34f"
+  }
+}

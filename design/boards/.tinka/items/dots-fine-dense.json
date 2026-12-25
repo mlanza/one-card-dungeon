@@ -1,0 +1,33 @@
+{
+  "id": "dots-fine-dense",
+  "title": "Dots — fine, dense",
+  "description": "Pitch 14px in the 1000px test wrap (~1px at 74px tile scale), dot radius 30% of pitch, alpha .62, fade mask 42%. Top row = dense.",
+  "content": {
+    "kind": "html",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/tiles/html/layer-dots-fine-dense.html"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "Dot size/density variant ready for Director pick.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T18:45:53.310Z",
+  "updatedAt": "2026-12-25T18:45:53.310Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T18:45:53.310Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:185eab568eaf277e"
+  }
+}

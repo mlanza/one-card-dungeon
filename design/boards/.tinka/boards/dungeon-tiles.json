@@ -5,7 +5,7 @@
   "title": "Dungeon tiles",
   "description": "The 5x5 dungeon tile variants: plain A, stone-block, stairs, plain B, brick wall. Originals as muse, successors to the right, 16-bit retro style; plain successors need several crack variants. All art must stay cohesive with the other boards.",
   "createdAt": "2026-12-25T16:48:59.974Z",
-  "updatedAt": "2026-12-25T18:43:30.487Z",
+  "updatedAt": "2026-12-25T18:45:53.813Z",
   "placements": [
     {
       "x": 40,
@@ -443,6 +443,108 @@
       },
       "id": "placement-7a9567b9-bf19-4eaf-9204-576158ff2031",
       "itemId": "layer-css-halftone"
+    },
+    {
+      "x": 40,
+      "y": 5120,
+      "width": 260,
+      "height": 290,
+      "z": 34,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 1000,
+          "height": 1000
+        },
+        "paper": "#000000"
+      },
+      "id": "placement-73b89eb1-5fa2-4f66-9ada-203fb7ec41dc",
+      "itemId": "dots-fine-dense"
+    },
+    {
+      "x": 380,
+      "y": 5120,
+      "width": 260,
+      "height": 290,
+      "z": 35,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 1000,
+          "height": 1000
+        },
+        "paper": "#000000"
+      },
+      "id": "placement-1b8e32e6-e961-4059-bb6e-93202038bad8",
+      "itemId": "dots-med-dense"
+    },
+    {
+      "x": 720,
+      "y": 5120,
+      "width": 260,
+      "height": 290,
+      "z": 36,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 1000,
+          "height": 1000
+        },
+        "paper": "#000000"
+      },
+      "id": "placement-d1f985df-d630-44e6-9641-61612d9999b8",
+      "itemId": "dots-coarse-dense"
+    },
+    {
+      "x": 40,
+      "y": 5520,
+      "width": 260,
+      "height": 290,
+      "z": 37,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 1000,
+          "height": 1000
+        },
+        "paper": "#000000"
+      },
+      "id": "placement-cafe3848-17b1-4449-87df-57c312824917",
+      "itemId": "dots-fine-sparse"
+    },
+    {
+      "x": 380,
+      "y": 5520,
+      "width": 260,
+      "height": 290,
+      "z": 38,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 1000,
+          "height": 1000
+        },
+        "paper": "#000000"
+      },
+      "id": "placement-5a372570-637f-4f86-970b-2900f16fa071",
+      "itemId": "dots-med-sparse"
+    },
+    {
+      "x": 720,
+      "y": 5520,
+      "width": 260,
+      "height": 290,
+      "z": 39,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 1000,
+          "height": 1000
+        },
+        "paper": "#000000"
+      },
+      "id": "placement-14a97b52-e1d0-4839-abfb-da26cd68bd22",
+      "itemId": "dots-coarse-sparse"
     }
   ],
   "reviewOrder": [
@@ -471,7 +573,13 @@
     "placement-6146ec8e-68a2-47ee-ab44-93b3e0a50178",
     "placement-d22f1bc3-cda7-43f0-8b06-e74ba2f69247",
     "placement-e7346e39-4429-4281-9a83-92fcce3aa7f7",
-    "placement-7a9567b9-bf19-4eaf-9204-576158ff2031"
+    "placement-7a9567b9-bf19-4eaf-9204-576158ff2031",
+    "placement-73b89eb1-5fa2-4f66-9ada-203fb7ec41dc",
+    "placement-1b8e32e6-e961-4059-bb6e-93202038bad8",
+    "placement-d1f985df-d630-44e6-9641-61612d9999b8",
+    "placement-cafe3848-17b1-4449-87df-57c312824917",
+    "placement-5a372570-637f-4f86-970b-2900f16fa071",
+    "placement-14a97b52-e1d0-4839-abfb-da26cd68bd22"
   ],
   "rounds": [],
   "decorations": [
@@ -530,15 +638,26 @@
       "width": 1400,
       "height": 980,
       "z": 27
+    },
+    {
+      "type": "region",
+      "color": "palette:slate",
+      "id": "area-dot-variants",
+      "text": "Dot variants — size across, density down (Director: dots yes, CSS gradient no)",
+      "x": -40,
+      "y": 4980,
+      "width": 1400,
+      "height": 900,
+      "z": 33
     }
   ],
   "changed": {
-    "at": "2026-12-25T18:43:30.487Z",
+    "at": "2026-12-25T18:45:53.813Z",
     "what": [
       "added",
       "drawings",
       "removed"
     ],
-    "sum": "1:c25b71e22b66ff46"
+    "sum": "1:bec13a44862f9947"
   }
 }
