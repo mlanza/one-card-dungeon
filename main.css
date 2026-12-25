@@ -131,6 +131,19 @@ body[data-phase='end of level'] #dungeon {
   background-image: url(./images/b-side.png);
   transform: rotate(0deg);
 }
+/* skin=orig (query string; alt is default): original card art */
+#dungeon:is([data-level='1'], [data-level='5'], [data-level='9'])[data-skin='orig'] {
+  background-image: url(./images/a-side-orig.webp);
+}
+#dungeon:is([data-level='2'], [data-level='6'], [data-level='10'])[data-skin='orig'] {
+  background-image: url(./images/b-side-orig.webp);
+}
+#dungeon:is([data-level='3'], [data-level='7'], [data-level='11'])[data-skin='orig'] {
+  background-image: url(./images/a-side-orig.webp);
+}
+#dungeon:is([data-level='4'], [data-level='8'], [data-level='12'])[data-skin='orig'] {
+  background-image: url(./images/b-side-orig.webp);
+}
 #occupants {
   list-style: none;
   padding: 0;
