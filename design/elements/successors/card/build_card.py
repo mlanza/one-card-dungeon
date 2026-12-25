@@ -50,7 +50,7 @@ FACES={
  },
 }
 ICONS={'speed':ICO+'speed-sunburst.png','attack':ICO+'attack-sunburst.png','defense':ICO+'defense-sunburst.png','range':ICO+'range-sunburst-v2.png','health':ICO+'health-sunburst.png'}
-ICON_SIZE={'speed':(53,40),'attack':(47,39),'defense':(42,43),'range':(50,36),'health':(35,34)}  # original icon crop sizes (originals/README) — pixel-aligned swap
+ICON_SIZE={'speed':(50,38),'attack':(47,39),'defense':(39,40),'range':(50,36),'health':(35,34)}  # original icon crop sizes, except speed/defense scaled down slightly (Director: shield/boots too high when rotated) — pixel-aligned swap
 ORDER=['speed','attack','defense','range']  # upright reading order of ability boxes
 # tile-edge numerals: (row, col, x, y, value, color, rot180). Tile/value/color/rotation MEASURED from the originals
 # (colour-cluster bboxes, .work/numerals/); positions then SNAPPED to one consistent inset relative to the tile
@@ -91,7 +91,7 @@ def boxes(face,top=True):
         x=xs[i]; iw,ih=ICON_SIZE[key]
         # Icons overlap box top border as in originals. Bottom row rel tops: boots-12 sword-5 shield-11(incl bump) bow-5.
         # Top row (rotated 180 by box): design margins boots-14 sword-15 shield-19 bow-12 land rotated icons at orig hero rel ~45 (skin-swap L1/L2 check).
-        _imt=f"margin-top:{ {'defense':-19,'speed':-14,'attack':-15,'range':-12}[key] if top else {'defense':-11,'speed':-12,'attack':-5,'range':-5}[key] }px;"
+        _imt=f"margin-top:{ {'defense':-13,'speed':-8,'attack':-15,'range':-12}[key] if top else {'defense':-8,'speed':-9,'attack':-5,'range':-5}[key] }px;"  # shield/boots lowered 3px in rotated view too (mt maps directly through both rotations)
         s+=f'<div class="box" style="left:{x}px;top:{y}px;height:{h}px;{rot}"><img class="icon" style="width:{iw}px;height:{ih}px;{_imt}" src="{ICONS[key]}"><div class="num" style="top:{nt}px">{d["nums"][i]}</div></div>'
     return s
 def fit(d):
