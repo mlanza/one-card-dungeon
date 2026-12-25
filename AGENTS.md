@@ -83,8 +83,9 @@ the original card's geometry exactly. Concretely:
 ## The design folder (`design/`)
 
 `design/README.md` explains what's what and how to use it — read it
-before art work. Shape, per area (`monsters/`, `attributes/`,
-`dungeon/`):
+before art work. The graphics were produced using the Hats (the
+Visual Designer-led process in `image-replacement.md`). Shape, per area
+(`monsters/`, `attributes/`, `dungeon/`):
 
 - `originals/` — crops isolated from the original card sides, with source
   coordinates and stats in the area README. The muse: proportions are

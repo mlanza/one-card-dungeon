@@ -6,6 +6,9 @@ image was made, so it can be remade or varied), and **provenance docs**.
 Scratch lived in `.work/` until 2026-12-25; anything key was rescued into
 here before `.work/` was deleted, and the rest (board screenshots, card
 iteration screenshots, Python venvs, preview/outtake PNGs) was let go.
+The graphics were made using the Hats — the Visual Designer-led hat
+process recorded in `image-replacement.md`, under Producer coordination
+and the Director's acceptance.
 Deleted material remains recoverable from git history.
 
 The live game images stay in `images/` at the repo root — `a-side.png` /
