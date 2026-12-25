@@ -133,7 +133,7 @@ def build(face):
 .shadow{{position:absolute;width:74px;height:74px}}
 .box{{position:absolute;width:64px;height:72px;background:#050505;border:2px solid rgba(170,170,185,0.22);border-radius:8px;text-align:center}}
 .box .icon{{object-fit:contain;margin-top:-6px}}
-.box .num{{color:#fff;font-size:30px;margin-top:4px;line-height:1}}
+.box .num{{position:absolute;left:0;right:0;top:36px;color:#fff;font-size:30px;line-height:1}}  /* fixed numeral line for every box (shield icon is tallest; flow pushed its numeral down) */
 .mon{{position:absolute}}
 .hp{{position:absolute;font-size:11px}}
 .heartwrap{{position:absolute;width:28px;height:27px}}  /* deliberate size for the left-side Troll/Chimera heart placement (Director) */
