@@ -1,0 +1,13 @@
+{
+ "prompt": "a glossy red heart icon with a bright highlight, slightly plump and gamey. Fresh shape and plate shading, not a trace of the reference heart. 16-bit pixel art game icon, single item centered on a fully transparent background, limited palette, dark outlines, two-tone shading, matching the reference sprites' rendering style, no text, no numbers, no letters, no other objects.",
+ "refs": [
+  "design/attributes/originals/health.png",
+  "design/monsters/successors/lizard-man-sprite.png"
+ ],
+ "model": "openai/gpt-image-2.6-sunburst",
+ "size": "1024x1024",
+ "quality": "medium",
+ "output_format": "png",
+ "background": "transparent",
+ "n": 1
+}

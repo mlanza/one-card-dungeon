@@ -1,0 +1,88 @@
+{
+ "raw_path": "design/dungeon/successors/tiles/raw-plain-a-flat.png",
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "final_path": "design/dungeon/successors/tiles/plain-a-flat.png",
+ "final_size": [
+  74,
+  74
+ ],
+ "final_mode": "RGB",
+ "colour_count_final": 27,
+ "palette_count": 64,
+ "band_check": {
+  "final_flat": {
+   "mid30_45": {
+    "rows": "30-45",
+    "mean_luminance": 137.715,
+    "mean_darkness": 117.285,
+    "n": 1184
+   },
+   "bottom60_73": {
+    "rows": "60-73",
+    "mean_luminance": 139.77,
+    "mean_darkness": 115.23,
+    "n": 1036
+   }
+  },
+  "raw_small_prepalette": {
+   "mid30_45": {
+    "rows": "30-45",
+    "mean_luminance": 137.589,
+    "mean_darkness": 117.411,
+    "n": 1184
+   },
+   "bottom60_73": {
+    "rows": "60-73",
+    "mean_luminance": 139.715,
+    "mean_darkness": 115.285,
+    "n": 1036
+   }
+  },
+  "succ_plain_a": {
+   "mid30_45": {
+    "rows": "30-45",
+    "mean_luminance": 134.412,
+    "mean_darkness": 120.588,
+    "n": 1184
+   },
+   "bottom60_73": {
+    "rows": "60-73",
+    "mean_luminance": 100.674,
+    "mean_darkness": 154.326,
+    "n": 1036
+   }
+  },
+  "orig_plain_a": {
+   "mid30_45": {
+    "rows": "30-45",
+    "mean_luminance": 136.793,
+    "mean_darkness": 118.207,
+    "n": 1184
+   },
+   "bottom60_73": {
+    "rows": "60-73",
+    "mean_luminance": 100.555,
+    "mean_darkness": 154.445,
+    "n": 1036
+   }
+  },
+  "final_edges_luminance": {
+   "top0_6": 138.701,
+   "bottom67_73": 140.173,
+   "left0_6": 139.322,
+   "right67_73": 138.705,
+   "centre30_45x30_45": 138.62
+  },
+  "succ_edges_luminance": {
+   "top0_6": 122.77,
+   "bottom67_73": 81.065,
+   "left0_6": 110.031,
+   "right67_73": 136.191,
+   "centre30_45x30_45": 135.412
+  }
+ }
+}

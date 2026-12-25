@@ -1,0 +1,130 @@
+{
+ "cracks": {
+  "raw_path": "design/dungeon/successors/tiles3/raw-bfloor5-cracks.png",
+  "final_path": "design/dungeon/successors/tiles3/bfloor5-cracks.png",
+  "final_size": [
+   74,
+   74
+  ],
+  "colour_count_final": 61,
+  "palette_count": 64,
+  "attempt": "1",
+  "mean_luminance": 112.3,
+  "lum_min": 67.6,
+  "lum_p5": 84.4,
+  "lum_p95": 139.9,
+  "lum_max": 156.8,
+  "lum_range_p5_p95": 55.5,
+  "top_right_mean": 129.2,
+  "bottom_mean": 100.0,
+  "top_mean": 122.7,
+  "greenish_share": 0.0205,
+  "brownish_share": 0.0,
+  "pale_share": 0.0212
+ },
+ "mold": {
+  "raw_path": "design/dungeon/successors/tiles3/raw-bfloor5-mold.png",
+  "final_path": "design/dungeon/successors/tiles3/bfloor5-mold.png",
+  "final_size": [
+   74,
+   74
+  ],
+  "colour_count_final": 59,
+  "palette_count": 64,
+  "attempt": "1",
+  "mean_luminance": 112.06,
+  "lum_min": 67.6,
+  "lum_p5": 85.7,
+  "lum_p95": 144.0,
+  "lum_max": 156.8,
+  "lum_range_p5_p95": 58.3,
+  "top_right_mean": 129.5,
+  "bottom_mean": 101.0,
+  "top_mean": 122.1,
+  "greenish_share": 0.0215,
+  "brownish_share": 0.0,
+  "pale_share": 0.0152
+ },
+ "dots": {
+  "raw_path": "design/dungeon/successors/tiles3/raw-bfloor5-dots-retry1.png",
+  "final_path": "design/dungeon/successors/tiles3/bfloor5-dots.png",
+  "final_size": [
+   74,
+   74
+  ],
+  "colour_count_final": 53,
+  "palette_count": 64,
+  "attempt": "retry1",
+  "mean_luminance": 108.4,
+  "lum_min": 67.6,
+  "lum_p5": 73.7,
+  "lum_p95": 145.8,
+  "lum_max": 156.8,
+  "lum_range_p5_p95": 72.1,
+  "top_right_mean": 131.1,
+  "bottom_mean": 90.2,
+  "top_mean": 124.7,
+  "greenish_share": 0.0088,
+  "brownish_share": 0.0,
+  "pale_share": 0.0431
+ },
+ "chalk": {
+  "raw_path": "design/dungeon/successors/tiles3/raw-bfloor5-chalk.png",
+  "final_path": "design/dungeon/successors/tiles3/bfloor5-chalk.png",
+  "final_size": [
+   74,
+   74
+  ],
+  "colour_count_final": 60,
+  "palette_count": 64,
+  "attempt": "1",
+  "mean_luminance": 108.77,
+  "lum_min": 67.6,
+  "lum_p5": 81.2,
+  "lum_p95": 136.1,
+  "lum_max": 156.8,
+  "lum_range_p5_p95": 54.9,
+  "top_right_mean": 124.7,
+  "bottom_mean": 96.9,
+  "top_mean": 119.5,
+  "greenish_share": 0.0131,
+  "brownish_share": 0.0,
+  "pale_share": 0.0241
+ },
+ "_ref_plain_a_v3": {
+  "mean_luminance": 126.43,
+  "lum_min": 47.5,
+  "lum_p5": 71.8,
+  "lum_p95": 140.3,
+  "lum_max": 172.2,
+  "lum_range_p5_p95": 68.5,
+  "top_right_mean": 132.4,
+  "bottom_mean": 114.4,
+  "top_mean": 131.6,
+  "greenish_share": 0.0,
+  "brownish_share": 0.9516,
+  "pale_share": 0.0
+ },
+ "_ref_sample2": {
+  "mean_luminance": 109.95,
+  "lum_min": 64.2,
+  "lum_p5": 74.5,
+  "lum_p95": 120.8,
+  "lum_max": 127.0,
+  "lum_range_p5_p95": 46.3,
+  "top_right_mean": 109.9,
+  "bottom_mean": 110.0,
+  "top_mean": 109.7,
+  "greenish_share": 0.0086,
+  "brownish_share": 0.0,
+  "pale_share": 0.0
+ },
+ "_palette_count": 64,
+ "_palette_lum_range": [
+  67.6,
+  156.8
+ ],
+ "_choice": {
+  "dots": "retry1"
+ }
+}

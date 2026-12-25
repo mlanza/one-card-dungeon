@@ -1,0 +1,89 @@
+{
+ "health": {
+  "raw": "design/attributes/successors/raw-health.png",
+  "final": "design/attributes/successors/health.png",
+  "size": [
+   35,
+   34
+  ],
+  "alpha_extrema": [
+   0,
+   254
+  ],
+  "opaque_colours": 15,
+  "target": [
+   35,
+   34
+  ]
+ },
+ "range": {
+  "raw": "design/attributes/successors/raw-range-4.png",
+  "final": "design/attributes/successors/range.png",
+  "size": [
+   50,
+   36
+  ],
+  "alpha_extrema": [
+   0,
+   254
+  ],
+  "opaque_colours": 25,
+  "target": [
+   50,
+   36
+  ]
+ },
+ "defense": {
+  "raw": "design/attributes/successors/raw-defense.png",
+  "final": "design/attributes/successors/defense.png",
+  "size": [
+   42,
+   43
+  ],
+  "alpha_extrema": [
+   0,
+   254
+  ],
+  "opaque_colours": 43,
+  "target": [
+   42,
+   43
+  ]
+ },
+ "attack": {
+  "raw": "design/attributes/successors/raw-attack.png",
+  "final": "design/attributes/successors/attack.png",
+  "size": [
+   47,
+   39
+  ],
+  "alpha_extrema": [
+   0,
+   254
+  ],
+  "opaque_colours": 28,
+  "target": [
+   47,
+   39
+  ]
+ },
+ "speed": {
+  "raw": "design/attributes/successors/raw-speed.png",
+  "final": "design/attributes/successors/speed.png",
+  "size": [
+   53,
+   40
+  ],
+  "alpha_extrema": [
+   0,
+   254
+  ],
+  "opaque_colours": 32,
+  "target": [
+   53,
+   40
+  ]
+ },
+ "_union_colours": 61,
+ "_palette_colours": 64
+}

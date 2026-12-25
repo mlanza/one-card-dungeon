@@ -1,0 +1,56 @@
+{
+ "slug": "attack",
+ "attempt": "1",
+ "status": 200,
+ "model": "openai/gpt-image-2.6-sunburst",
+ "provider": null,
+ "generation_id": null,
+ "usage": {
+  "prompt_tokens": 132,
+  "completion_tokens": 1132,
+  "total_tokens": 1264,
+  "cost": 0.034695,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.034695,
+   "upstream_inference_prompt_cost": 0.000735,
+   "upstream_inference_completions_cost": 0.03396
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 1132
+  }
+ },
+ "cost": 0.034695,
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1024x832",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "transparent",
+  "n": 1
+ },
+ "prompt": "a broadsword diagonally across the frame, steel blade with fuller line, gold crossguard, brown grip. Different sword proportions and guard shape from the reference. 16-bit pixel art game icon, single item centered on a fully transparent background, limited palette, dark outlines, two-tone shading, matching the reference sprites' rendering style, no text, no numbers, no letters, no other objects.",
+ "refs": [
+  "design/attributes/originals/sword.png",
+  "design/monsters/successors/lizard-man-sprite.png"
+ ],
+ "target": [
+  47,
+  39
+ ],
+ "raw_size": [
+  1024,
+  832
+ ],
+ "raw_mode": "RGBA",
+ "raw_bytes": 696109,
+ "raw_path": "design/attributes/successors/raw-attack.png",
+ "raw_alpha_extrema": [
+  0,
+  254
+ ]
+}

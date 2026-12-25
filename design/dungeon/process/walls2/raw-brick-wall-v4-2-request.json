@@ -1,0 +1,14 @@
+{
+ "tile": "brick-wall-v4",
+ "prompt": "16-bit pixel art dungeon wall tile, top-down view, filling the entire square frame edge to edge, a close clone of the first reference tile with the same layout, proportions, palette and construction, freshly drawn cracks and wear only. CRITICAL LAYOUT \u2014 EXACTLY 4 ROWS ONLY, countable top to bottom: brick height is one quarter of the tile height (about 16-18 pixels tall at 74-pixel scale), NOT 3 large rows. Each brick is a regular rounded rectangle roughly twice as wide as tall (about 30-36 pixels wide by 16-18 pixels tall at 74-pixel scale), so each row shows about 2 to 3 bricks with edges cut off. RUNNING BOND with half-offset alternating rows, like the first reference: row 1 partial-full-partial, row 2 full-full-partial, row 3 partial-full-partial, row 4 full-full-partial, bricks cut off at the tile edges, full-bleed with no border. DARKER MID-GREY BRICK FACES exactly like the first reference: medium-dark grey faces around #7a7a7a to #8c8c8c, NOT pale, NOT off-white, NOT whitewashed. Only a thin 1-2 pixel pale highlight along the very top edge of each brick and a darker shadowed bottom edge; the face itself stays mid-grey. Tan-brown mortar joints showing clearly between every brick. VISIBLE GREEN MOSS: clearly visible vivid green moss specks and small clusters in the mortar joints ONLY, about 10-15 spots, each several pixels across, especially along the horizontal mortar joints between rows and at vertical joints and lower brick corners, like the green moss in the first reference. Moss must be obvious at a glance, not a few invisible pinpricks, and nowhere on brick faces. Bricks must be perfectly regular rectangles in running bond \u2014 absolutely NOT 3 large rows, NOT large slabs, NOT irregular cobblestones, NOT rounded blobs, NOT random-shaped stones, NOT rubble. Chunky pixel scale matching the reference tiles exactly. No numbers, no text, no symbols, no objects.",
+ "refs": [
+  "design/dungeon/originals/brick-wall.png",
+  "design/dungeon/originals/plain-a.png"
+ ],
+ "model": "openai/gpt-image-2.6-sunburst",
+ "size": "1024x1024",
+ "quality": "medium",
+ "output_format": "png",
+ "background": "opaque",
+ "n": 1
+}

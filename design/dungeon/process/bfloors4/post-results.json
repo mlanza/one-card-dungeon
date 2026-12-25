@@ -1,0 +1,85 @@
+{
+ "cracks": {
+  "raw_path": "design/dungeon/successors/tiles3/raw-bfloor4-cracks.png",
+  "final_path": "design/dungeon/successors/tiles3/bfloor4-cracks.png",
+  "final_size": [
+   74,
+   74
+  ],
+  "colour_count_final": 45,
+  "palette_count": 64,
+  "attempt": "1",
+  "mean_luminance": 112.64,
+  "greenish_share": 0.0009,
+  "brownish_share": 0.0,
+  "pale_chalk_share": 0.0
+ },
+ "mold": {
+  "raw_path": "design/dungeon/successors/tiles3/raw-bfloor4-mold-retry1.png",
+  "final_path": "design/dungeon/successors/tiles3/bfloor4-mold.png",
+  "final_size": [
+   74,
+   74
+  ],
+  "colour_count_final": 56,
+  "palette_count": 64,
+  "attempt": "retry1",
+  "mean_luminance": 112.98,
+  "greenish_share": 0.0206,
+  "brownish_share": 0.0,
+  "pale_chalk_share": 0.0
+ },
+ "dots": {
+  "raw_path": "design/dungeon/successors/tiles3/raw-bfloor4-dots-retry1.png",
+  "final_path": "design/dungeon/successors/tiles3/bfloor4-dots.png",
+  "final_size": [
+   74,
+   74
+  ],
+  "colour_count_final": 42,
+  "palette_count": 64,
+  "attempt": "retry1",
+  "mean_luminance": 108.85,
+  "greenish_share": 0.0005,
+  "brownish_share": 0.0,
+  "pale_chalk_share": 0.0
+ },
+ "chalk": {
+  "raw_path": "design/dungeon/successors/tiles3/raw-bfloor4-chalk.png",
+  "final_path": "design/dungeon/successors/tiles3/bfloor4-chalk.png",
+  "final_size": [
+   74,
+   74
+  ],
+  "colour_count_final": 45,
+  "palette_count": 64,
+  "attempt": "1",
+  "mean_luminance": 113.25,
+  "greenish_share": 0.0,
+  "brownish_share": 0.0,
+  "pale_chalk_share": 0.0
+ },
+ "_anchor_round2B": {
+  "mean_luminance": 109.95,
+  "greenish_share": 0.0086,
+  "brownish_share": 0.0,
+  "pale_chalk_share": 0.0
+ },
+ "_ref_round1S2": {
+  "mean_luminance": 100.64,
+  "greenish_share": 0.2065,
+  "brownish_share": 0.0,
+  "pale_chalk_share": 0.0
+ },
+ "_ref_round2B": {
+  "mean_luminance": 109.95,
+  "greenish_share": 0.0086,
+  "brownish_share": 0.0,
+  "pale_chalk_share": 0.0
+ },
+ "_palette_count": 64,
+ "_choice": {
+  "mold": "retry1",
+  "dots": "retry1"
+ }
+}

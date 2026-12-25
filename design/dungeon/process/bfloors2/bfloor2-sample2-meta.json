@@ -1,0 +1,50 @@
+{
+ "attempt": "1",
+ "sample": "2",
+ "label": "B-crack-edge-spots",
+ "status": 200,
+ "model": "openai/gpt-image-2.6-sunburst",
+ "usage": {
+  "prompt_tokens": 652,
+  "completion_tokens": 1449,
+  "total_tokens": 2101,
+  "cost": 0.04688,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.04688,
+   "upstream_inference_prompt_cost": 0.00341,
+   "upstream_inference_completions_cost": 0.04347
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 1449
+  }
+ },
+ "cost": 0.04688,
+ "provider": null,
+ "generation_id": null,
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "opaque",
+  "n": 1
+ },
+ "prompt": "16-bit pixel art dungeon floor tile, top-down view, filling the entire square frame edge to edge: plain cracked stone floor tile only, single flat surface, freshly drawn at the same rough pixel scale as the references. COLOUR FAMILY: follow reference 1 ONLY for its mid-grey weathered stone value and texture (cool medium grey, roughly #6a6e6d stone with lighter and darker grey facets). Do NOT darken toward charcoal or black. Absolutely NO brown, tan, beige or sandy colours anywhere (ignore reference 2's brown palette entirely; take only its crack prominence from it). CRACKS ARE PROMINENT AND HIGH-CONTRAST: thick-enough, clearly dark, branching crack lines that read instantly at very small tile size, like the bold cracks of the original plain tiles - never faint, never hairline-thin, never swallowed by texture. SMATTERING OF DOTS as pure surface texture: many tiny grey speckles, pits and dots scattered across the whole stone in slightly darker and slightly lighter GREY (not green, not mold) - a visible pitted/speckled stone surface, evenly distributed. MOLD RULE FOR ALL THREE SAMPLES: mold appears ONLY as small discrete SPOTS - tiny clustered dots and small specks growing out of cracks (and where specified, edges) - NOT as large blotchy patches, NOT as spreading blankets or colonies, NOT creeping sheets. Most of the tile is plain mid-grey stone; mold spots are a sparse texture accent. Mold colour dull mossy/sage green, mottled, never neon, never a uniform flat fill. EVEN FLAT LIGHTING across the whole tile, uniform and shadowless: no cast shadows, no vignette, no beveled shading, no highlight modelling. No inset raised block, no stairs steps, no numbers, no text, no symbols, no objects, no monsters, no walls, no border frame. VARIANT B (crack + edge spots): Invent a NEW crack layout, DIFFERENT from reference 1's crack pattern and from the other variants: a loose polygonal crack network - several cracks meeting near the centre forming rough angular joints, with short branches reaching toward the corners. MOLD AS SMALL SPOTS IN TWO PLACES: (1) small discrete green spot-clusters inside the crack lines, and (2) sparse small green spots along ONE OR TWO edges only (e.g. a few spots hugging the top edge and a few along the left edge), each spot just a few pixels wide. Total mold coverage about 2-3% of the surface: still only small spots, NEVER large patches, never a sheet along the edge. DOT TEXTURE MORE VISIBLE: a stronger, more obvious smattering of small grey pit/speckle dots across the whole stone than a lightly textured tile.",
+ "refs": [
+  "design/dungeon/successors/tiles3/bfloor-sample2.png",
+  "design/dungeon/originals/plain-b.png"
+ ],
+ "running_total_cost": 0.093665,
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "raw_bytes": 914052,
+ "raw_path": "design/dungeon/successors/tiles3/raw-bfloor2-sample2.png"
+}

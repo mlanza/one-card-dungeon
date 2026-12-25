@@ -1,0 +1,51 @@
+{
+ "attempt": "1",
+ "sample": "cracks",
+ "label": "cracks-layered",
+ "status": 200,
+ "model": "openai/gpt-image-2.6-sunburst",
+ "usage": {
+  "prompt_tokens": 854,
+  "completion_tokens": 1449,
+  "total_tokens": 2303,
+  "cost": 0.047965,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.047965,
+   "upstream_inference_prompt_cost": 0.004495,
+   "upstream_inference_completions_cost": 0.04347
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 1449
+  }
+ },
+ "cost": 0.047965,
+ "provider": null,
+ "generation_id": null,
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "opaque",
+  "n": 1
+ },
+ "prompt": "16-bit pixel art dungeon floor tile, top-down view, filling the entire square frame edge to edge: plain stone floor tile only, single flat surface, freshly drawn at the same rough pixel scale as the references. REFERENCES: use reference 1 (the tan tile) ONLY as a COMPOSITION AND LIGHTING TEMPLATE - its layers of depth, light in the upper right, shading near the bottom, patches of variation throughout, and its balanced MODERATE crack count. Do NOT copy reference 1's tan/brown palette and do NOT copy its exact crack pattern. Use reference 2 ONLY for its mid-grey stone family. Reference 3 is for its crack character only. COLOUR FAMILY: mid-grey weathered stone in the reference-2 family (cool medium grey, roughly #6a6e6d base) - NOT the original brown, NOT charcoal, NOT near-black. Absolutely NO brown, tan, beige or sandy colours anywhere. LAYERS OF DEPTH ARE REQUIRED - THIS TILE MUST NOT BE FLAT OR SINGLE-VALUE: broad patches of LIGHT grey and DARK grey across the tile, like reference 1's value structure translated into greys: lightest pale-grey area in the UPPER RIGHT, shading gradually DARKER toward the BOTTOM of the tile, with broad irregular light and dark value patches (light shades and darker shades in large soft-edged regions, a wide value range from pale grey highlights down to deep grey shade at the bottom) - clearly visible depth, not a uniform flat grey fill. CRACKS MODERATE: FEWER cracks than reference 2 - about reference 1's crack count: one or two main branching dark cracks with a few forks, cracks clearly readable but with large calm stone between them; never a dense crack network. SPECKLING/DOTS LOCALIZED ONLY: pit/speckle dots concentrated in 2-3 areas only, never uniform speckle spread over the whole tile. GREEN MOLD VISIBLE BUT SPOTTY ON EVERY TILE: dull moss green (clearly greener than the stone, roughly #5a7038 to #6d7f3f, never neon, never grey-green wash), in discrete irregular mottled spots several pixels wide sitting in cracks and along edges - visible patches, not pinhead specks and not a blanket: most of the tile remains grey stone, mold is spots only. NOT BUSY overall - comic shorthand, odd patching, clean calm stone between marks. No inset raised block, no stairs steps, no numbers, no text, no symbols, no objects, no monsters, no walls, no border frame. VARIANT 'CRACKS': cracks are the priority element but MODERATE in count - fewer than reference 2, like reference 1: two main dark branching cracks with forks (invent a NEW layout different from all references and the other tiles in this set: e.g. one crack entering from the top edge and bent toward the right, one shorter diagonal crack in the lower-left half, a few short forks). Cracks clearly dark and readable at small size, never hairline. LAYERING STRONGEST HERE together with the cracks: pronounced lightest area upper-right grading to deepest grey shading at the bottom, broad light and dark value patches throughout. MOLD SUBORDINATE BUT VISIBLE: small dull green spots (several pixels wide each) nestled in a few cracks at forks, spotty only. DOTS SUBORDINATE AND LOCALIZED: grey pit/speckle dots in only 1-2 localized clusters. TRACE CHALK: at most a faint pale smudge in one small spot.",
+ "refs": [
+  "design/dungeon/successors/tiles/plain-a-v3.png",
+  "design/dungeon/successors/tiles3/bfloor2-sample2.png",
+  "design/dungeon/successors/tiles3/bfloor4-mold.png"
+ ],
+ "running_total_cost": 0.047965,
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "raw_bytes": 888529,
+ "raw_path": "design/dungeon/successors/tiles3/raw-bfloor5-cracks.png"
+}

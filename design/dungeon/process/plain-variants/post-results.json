@@ -1,0 +1,31 @@
+{
+ "palette_count": 64,
+ "variants": {
+  "v2": {
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "raw_path": "design/dungeon/successors/tiles/raw-plain-a-v2.png",
+   "final_size": [
+    74,
+    74
+   ],
+   "colour_count": 36,
+   "final_path": "design/dungeon/successors/tiles/plain-a-v2.png"
+  },
+  "v3": {
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "raw_path": "design/dungeon/successors/tiles/raw-plain-a-v3.png",
+   "final_size": [
+    74,
+    74
+   ],
+   "colour_count": 33,
+   "final_path": "design/dungeon/successors/tiles/plain-a-v3.png"
+  }
+ }
+}

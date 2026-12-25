@@ -1,0 +1,13 @@
+{
+ "prompt": "16-bit pixel art dungeon floor tile, top-down view, filling the entire square frame edge to edge: plain cracked stone floor tile only, single flat surface. Take ONLY the crack layout family and rough pixel scale from the reference tiles, freshly drawn. Completely change the palette away from the references: absolutely NO brown, tan, beige or sandy colours anywhere. EVEN FLAT LIGHTING across the whole tile, uniform and shadowless: no cast shadows, no vignette, no beveled shading, no highlight modelling. No inset raised block, no stairs steps, no numbers, no text, no symbols, no objects, no monsters, no walls, no border frame. Colour and character: NEAR-BLACK SLATE stone (very dark cool charcoal-black, roughly #1f2224 stone with dark grey facets), crumbly heavy texture, strong pitting and rough weathered surface, thin darker crack lines. GREEN MOLD IS BOLD: the most mold of the three - irregular colonies of dull deep-green mold along the tile edges and spreading out of the cracks, plus blackened damp dark areas around the colonies. Mold is mottled and blotchy, deep moss green mixing into near-black damp patches, never neon, never uniform.",
+ "refs": [
+  "design/dungeon/originals/plain-b.png",
+  "design/dungeon/originals/plain-a.png"
+ ],
+ "model": "openai/gpt-image-2.6-sunburst",
+ "size": "1024x1024",
+ "quality": "medium",
+ "output_format": "png",
+ "background": "opaque",
+ "n": 1
+}

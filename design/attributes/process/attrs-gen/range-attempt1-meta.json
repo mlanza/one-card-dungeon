@@ -1,0 +1,14 @@
+{
+ "slug": "range",
+ "attempt": "1",
+ "status": 400,
+ "error": "{\"error\":{\"message\":\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID req_ab96b7f4212e47ca8ced498e639fe649. safety_violations=[viol\u2026\",\"code\":400,\"metadata\":{\"provider_name\":\"OpenAI\"}}}",
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1024x768",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "transparent",
+  "n": 1
+ }
+}

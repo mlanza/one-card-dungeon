@@ -1,0 +1,51 @@
+{
+ "model": "openai/gpt-image-2.6-sunburst",
+ "cost_ceiling_original": 0.35,
+ "followup_ceiling_this_attempt": 0.06,
+ "total_cost_all_walls2": 0.13669,
+ "attempts": [
+  {
+   "meta": "raw-brick-wall-v3-meta.json",
+   "tile": "brick-wall",
+   "attempt": "1",
+   "cost": 0.04525
+  },
+  {
+   "meta": "raw-brick-wall-v4-2-meta.json",
+   "tile": "brick-wall-v4",
+   "attempt": "2",
+   "cost": 0.04623
+  },
+  {
+   "meta": "raw-stone-block-v2-meta.json",
+   "tile": "stone-block",
+   "attempt": "1",
+   "cost": 0.04521
+  }
+ ],
+ "tiles": [
+  {
+   "tile": "stone-block",
+   "attempts_used": 1,
+   "raw": "design/dungeon/successors/tiles/raw-stone-block-v2.png",
+   "final": "design/dungeon/successors/tiles/stone-block-v2.png",
+   "cost": 0.04521
+  },
+  {
+   "tile": "brick-wall-v3",
+   "attempts_used": 1,
+   "raw": "design/dungeon/successors/tiles/raw-brick-wall-v3.png",
+   "final": "design/dungeon/successors/tiles/brick-wall-v3.png",
+   "cost": 0.04525
+  },
+  {
+   "tile": "brick-wall-v4",
+   "attempts_used": 1,
+   "attempt_label": "2 (follow-up)",
+   "raw": "design/dungeon/successors/tiles/raw-brick-wall-v4.png",
+   "final": "design/dungeon/successors/tiles/brick-wall-v4.png",
+   "cost": 0.04623,
+   "colour_count_final": 50
+  }
+ ]
+}

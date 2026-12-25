@@ -1,0 +1,14 @@
+{
+ "prompt": "16-bit pixel art game sprite of a small young beholder monster, slight three-quarter profile facing left: a round floating eyeball body with one huge central eye looking left (red iris, black pupil, white highlight), only three short eye-stalks rising from the top of its head each ending in a small eyeball with a tiny glowing ray spark at one stalk tip (its ranged eye-ray attack), a small mouth with several fangs under the big eye, two tiny wings fluttering at its sides, no legs. It must read as the WEAKEST tier monster: small, simple, not majestic or fearsome. Match the reference sprites' pixel-art style, limited palette, dark outlines and two-tone shading. Full body fully inside the frame with empty margin on all sides \u2014 do not crop stalks, wings or ray. Plain transparent background, PNG with alpha channel. No text, no numbers, no other characters, no scenery.",
+ "refs": [
+  "design/monsters/successors/lizard-man-sprite.png",
+  "design/monsters/successors/chimera-sprite.png",
+  "design/monsters/originals/spider.png"
+ ],
+ "model": "openai/gpt-image-2.6-sunburst",
+ "size": "1024x1024",
+ "quality": "medium",
+ "output_format": "png",
+ "background": "transparent",
+ "n": 1
+}

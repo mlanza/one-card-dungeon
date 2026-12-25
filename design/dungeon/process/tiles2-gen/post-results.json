@@ -1,0 +1,62 @@
+{
+ "palette_count": 64,
+ "variants": {
+  "cobblestone": {
+   "final_path": "design/dungeon/successors/tiles2/cobblestone.png",
+   "final_size": [
+    74,
+    74
+   ],
+   "alpha_extrema": [
+    0,
+    255
+   ],
+   "colour_count_opaque_rgb": 20,
+   "colour_count_rgba_distinct": 29,
+   "transparent_px": 84,
+   "semi_transparent_px": 0,
+   "orig": {
+    "file": "plain-a",
+    "colours_rgb": 1136
+   }
+  },
+  "spiral-stairs": {
+   "final_path": "design/dungeon/successors/tiles2/spiral-stairs.png",
+   "final_size": [
+    74,
+    74
+   ],
+   "alpha_extrema": [
+    0,
+    255
+   ],
+   "colour_count_opaque_rgb": 24,
+   "colour_count_rgba_distinct": 25,
+   "transparent_px": 1563,
+   "semi_transparent_px": 0,
+   "orig": {
+    "file": "stairs",
+    "colours_rgb": 883
+   }
+  },
+  "boulder-wall": {
+   "final_path": "design/dungeon/successors/tiles2/boulder-wall.png",
+   "final_size": [
+    74,
+    74
+   ],
+   "alpha_extrema": [
+    0,
+    255
+   ],
+   "colour_count_opaque_rgb": 30,
+   "colour_count_rgba_distinct": 32,
+   "transparent_px": 40,
+   "semi_transparent_px": 0,
+   "orig": {
+    "file": "brick-wall",
+    "colours_rgb": 3346
+   }
+  }
+ }
+}

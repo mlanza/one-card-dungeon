@@ -1,0 +1,42 @@
+{
+ "attempt": "1",
+ "status": 200,
+ "model": "openai/gpt-image-2.6-sunburst",
+ "provider": null,
+ "generation_id": null,
+ "usage": {
+  "prompt_tokens": 238,
+  "completion_tokens": 1248,
+  "total_tokens": 1486,
+  "cost": 0.038798,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.038798,
+   "upstream_inference_prompt_cost": 0.001358,
+   "upstream_inference_completions_cost": 0.03744
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 1248
+  }
+ },
+ "created": 1798219969,
+ "expires_at": null,
+ "keys": [
+  "created",
+  "data",
+  "usage"
+ ],
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1280x1024",
+  "aspect_ratio": "5:4",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "transparent",
+  "n": 1
+ }
+}

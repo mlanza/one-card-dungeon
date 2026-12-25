@@ -1,0 +1,50 @@
+{
+ "attempt": "1",
+ "sample": "2",
+ "label": "B-edge-mold",
+ "status": 200,
+ "model": "openai/gpt-image-2.6-sunburst",
+ "usage": {
+  "prompt_tokens": 885,
+  "completion_tokens": 1449,
+  "total_tokens": 2334,
+  "cost": 0.048045,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.048045,
+   "upstream_inference_prompt_cost": 0.004575,
+   "upstream_inference_completions_cost": 0.04347
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 1449
+  }
+ },
+ "cost": 0.048045,
+ "provider": null,
+ "generation_id": null,
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "opaque",
+  "n": 1
+ },
+ "prompt": "16-bit pixel art dungeon floor tile, top-down view, filling the entire square frame edge to edge: plain cracked stone floor tile only, single flat surface, freshly drawn at the same rough pixel scale as the references. COLOUR FAMILY: keep reference 1's mid-grey stone value exactly - cool medium grey, roughly #6a6e6d stone with a few lighter/darker grey facets. NOT charcoal, NOT black, NOT bluish-dark. Absolutely NO brown, tan, beige or sandy colours anywhere. OVERALL CHARACTER - SPARE AND CLEAN, comic-illustrator shorthand: suggest texture with marks only at points, like drawing some bricks on a house, not all the bricks. Most of the tile (at least two thirds) must be CLEAN, calm, plain mid-grey stone with NO marks at all. Every texture element is LOCALIZED in its own zone and the zones are separate from each other: pitted dot texture appears ONLY as one or two tight localized clusters/patches in a single area or two areas, never scattered over the whole tile; pale whitish chalky weathered patches appear only as one or two localized odd patches; green mold appears only as a few spotty patches/spots in cracks and/or along an edge, not everywhere. Large areas must stay completely clean and empty. Uneven, odd, hand-placed patching - do NOT distribute anything evenly or uniformly. CRACKS ARE PROMINENT: clearly dark branching crack lines that read instantly at very small tile size, never faint or hairline-thin, but cracks are the only element that may cross the tile; do not add filler texture elsewhere. MOLD MUST BE PRESENT AND CLEARLY GREEN at small size, but SPOTTY: a few discrete irregular mottled dull mossy-green patches/spots, each several pixels wide, with ragged borders, grown in the cracks and/or along edges as specified for this variant, roughly 2-4% of the surface in total. NOT a blanket, NOT colonies creeping everywhere, NOT pinhead specks, NOT faint tint, never neon, never a flat uniform green fill. Reference 2 shows an earlier mold idea: take only its habit of mold growing out of cracks and along edges, at much reduced spotty coverage. CHALKINESS MUST BE PRESENT: pale whitish-grey weathered chalky patches, visibly lighter than the stone, matte and dusty, localized as specified, not an all-over lightening, not white paint strokes. EVEN FLAT LIGHTING across the whole tile, uniform and shadowless: no cast shadows, no vignette, no beveled shading, no highlight modelling. No inset raised block, no stairs steps, no numbers, no text, no symbols, no objects, no monsters, no walls, no border frame. VARIANT B 'edge-mold': Invent a NEW crack layout, different from both references and the other variants: a loose angular polygonal crack network meeting near the centre with rough joints, short branches toward the corners, one crack reaching a crack junction near an edge. GREEN MOLD ALONG EDGES AND CRACK JUNCTIONS: a few irregular moss-green mold patches hugging ONE or TWO edges only (e.g. bottom edge and a corner of the right edge) plus small mold spots at one or two crack junctions near those edges. Ragged, blotchy, spotty - never a continuous sheet along the edge, never mold in the centre of the stone. TWO SEPARATE DOT-CLUSTER ZONES: small localized clusters of grey pits/dots in exactly two separate areas (e.g. one near the top, one near the left), and NO dots anywhere else - the middle and most edges stay completely clean. CHALKINESS FOLLOWING A CRACK: pale whitish chalky weathering hugging one stretch of a single crack, like dusty pale erosion along that crack only, in a zone separate from the mold edges. Keep most of the tile clean plain mid-grey stone.",
+ "refs": [
+  "design/dungeon/successors/tiles3/bfloor2-sample2.png",
+  "design/dungeon/successors/tiles3/bfloor-sample2.png"
+ ],
+ "running_total_cost": 0.095985,
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "raw_bytes": 887172,
+ "raw_path": "design/dungeon/successors/tiles3/raw-bfloor3-sample2.png"
+}

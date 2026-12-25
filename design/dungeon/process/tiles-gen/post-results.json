@@ -1,0 +1,70 @@
+{
+ "palette_count": 64,
+ "variants": {
+  "plain-a": {
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "final_size": [
+    74,
+    74
+   ],
+   "colour_count": 31,
+   "final_path": "design/dungeon/successors/tiles/plain-a.png",
+   "orig_colour_count": 1136
+  },
+  "stone-block": {
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "final_size": [
+    74,
+    74
+   ],
+   "colour_count": 30,
+   "final_path": "design/dungeon/successors/tiles/stone-block.png",
+   "orig_colour_count": 697
+  },
+  "stairs": {
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "final_size": [
+    74,
+    74
+   ],
+   "colour_count": 28,
+   "final_path": "design/dungeon/successors/tiles/stairs.png",
+   "orig_colour_count": 883
+  },
+  "plain-b": {
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "final_size": [
+    74,
+    74
+   ],
+   "colour_count": 9,
+   "final_path": "design/dungeon/successors/tiles/plain-b.png",
+   "orig_colour_count": 1443
+  },
+  "brick-wall": {
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "final_size": [
+    74,
+    74
+   ],
+   "colour_count": 29,
+   "final_path": "design/dungeon/successors/tiles/brick-wall.png",
+   "orig_colour_count": 3346
+  }
+ }
+}

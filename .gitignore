@@ -1,1 +1,5 @@
 .vscode
+
+# Design sources live in design/ and travel with Git.
+
+# No scratch folder: anything key is collected into design/ (see design/README.md).

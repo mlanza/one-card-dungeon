@@ -31,6 +31,7 @@ function config(){
   const level = _.maybe(params.get("level"), _.blot, parseInt) || 1;
   const seed = _.maybe(params.get("seed"), _.blot, parseInt);
   const scenario = params.get("scenario");
+  const skin = params.get("skin") === "orig" ? "orig" : "alt";  // card skin: alt (replacement PNGs) by default, orig (original webp art) via ?skin=orig
   const abilities = _.chain(o.skills, _.reduce(function(memo, key){
     const value = _.maybe(params.get(key), _.blot, parseInt);
     return _.isNil(value) ? memo : _.assoc(memo, key, value);
@@ -38,7 +39,7 @@ function config(){
   const hero = abilities ? o.hero(abilities) : o.hero();
   const dice = eff.roll(eff.die(6, seed));
   const init = scenario ? s.scenario(scenario) : o.level(level, hero, {dice});
-  return {init, monitored, options};
+  return {init, monitored, options, skin};
 }
 
 function place(el, coord){
@@ -74,7 +75,7 @@ function reconciledOccupants(els){
   }
 }
 
-const {options, monitored, level, init} = config();
+const {options, monitored, level, skin, init} = config();
 const els = elements();
 const $state = _.chain(init, _.journal, $.atom);
 
@@ -105,6 +106,7 @@ $.sub($state, _.map(_.deref), function(state){
     dom.attr(dom.sel1(`#abilities [data-skill='${skill}']`), "data-face", face);
   }, o.skills);
   dom.attr(els.dungeon, "data-level", level);
+  dom.attr(els.dungeon, "data-skin", skin);
   dom.html(els.level, a({href: permalink}, level));
   dom.text(els.phase, phase);
   dom.text(els.speed, speed);
