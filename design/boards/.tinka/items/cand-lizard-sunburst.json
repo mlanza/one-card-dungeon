@@ -1,0 +1,35 @@
+{
+  "id": "cand-lizard-sunburst",
+  "title": "Lizard Man Tier 2 Accepted Sunburst",
+  "description": "Accepted successor monster (Director: perfect). AI-generated via OpenRouter openai gpt-image-2.6-sunburst from Candidate E plus troll and dragon references; transparent PNG post-processed to 56x62 sprite spec. Raw and sprite in gen-trials. All other candidate options removed at Director direction.",
+  "content": {
+    "kind": "html",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/html/gpt-image-2.6-sunburst-sprite.html"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "AI trial take ready for inspection.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T17:23:18.593Z",
+  "updatedAt": "2026-12-25T17:29:28.742Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T17:29:28.743Z",
+    "what": [
+      "renamed",
+      "edited",
+      "added"
+    ],
+    "sum": "1:802e9ebc8c3c5543"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "orig-a-side",
+  "title": "Original A-side (431×600)",
+  "description": "Canonical reference. Stays untouched until a replacement is accepted.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "images",
+      "path": "a-side.webp"
+    }
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T16:40:25.814Z",
+  "updatedAt": "2026-12-25T16:40:25.814Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "build": {
+    "state": "ready",
+    "message": "",
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T16:40:25.814Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:d5dabe420ea222e0"
+  }
+}

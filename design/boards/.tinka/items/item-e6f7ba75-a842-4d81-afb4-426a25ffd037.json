@@ -1,0 +1,27 @@
+{
+  "title": "Image Replacement",
+  "description": "Manage the cohesive card-art replacement: phases, originals, inspections. Queue and Definition of Done live in image-replacement.md.",
+  "schemaVersion": 2,
+  "id": "item-e6f7ba75-a842-4d81-afb4-426a25ffd037",
+  "createdAt": "2026-12-25T16:40:18.655Z",
+  "updatedAt": "2026-12-25T16:40:18.656Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "build": {
+    "state": "ready",
+    "message": "",
+    "updatedAt": 0
+  },
+  "childBoardId": "image-replacement",
+  "changed": {
+    "at": "2026-12-25T16:40:18.656Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:99a9d95cecc32003"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "title": "Monsters",
+  "description": "The 4 monster figures in toughness order (spider, skeleton, troll, dragon), originals as muse, successor creatures to the right. 16-bit retro style; toughness climbs tier 1 to 4 with the stats. All art must stay cohesive with the other boards.",
+  "schemaVersion": 2,
+  "id": "item-dacb3215-a382-424b-a302-29865fdde804",
+  "createdAt": "2026-12-25T16:48:58.881Z",
+  "updatedAt": "2026-12-25T16:48:58.881Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "build": {
+    "state": "ready",
+    "message": "",
+    "updatedAt": 0
+  },
+  "childBoardId": "monsters",
+  "changed": {
+    "at": "2026-12-25T16:48:58.882Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:68f64304934c4311"
+  }
+}

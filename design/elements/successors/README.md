@@ -1,0 +1,53 @@
+# Successor elements (authored fresh, originals are the muse)
+
+## Monsters
+- `monsters/lizardman-profile-v01.png` was Candidate E, the hand-drawn
+  reference used to generate the winner; removed with the other options.
+- **Accepted: Lizard Man, Tier 2 (AI Sunburst).** Generated via OpenRouter
+  (`openai/gpt-image-2.6-sunburst`, $0.032) from Candidate E + troll/dragon
+  references, transparent PNG, post-processed to 56x62 sprite spec.
+  Raw and final sprite: `monsters/gen-trials/raw-gpt-image-2.6-sunburst.png`,
+  `monsters/gen-trials/gpt-image-2.6-sunburst-sprite.png`; board wrapper:
+  `monsters/html/gpt-image-2.6-sunburst-sprite.html` (transparent sprite on
+  black, as monsters appear on black).
+- All other candidate options (hand-drawn lizard variants, crab, wasp,
+  mushroom imp, Nano Banana take) were removed at the Director's direction
+  as subpar — board items deleted and files discarded. The Sunburst raw
+  is kept as provenance.
+
+## Rules for successors
+- Transparent PNG (RGBA) always; monsters designed and judged on black.
+- 16-bit retro pixel style, slight profile staging, no numbers on tiles.
+- Cohesion process: frozen style tokens, same canonical references every
+  generation, deterministic post-processing (alpha, exact size, palette),
+  Director acceptance. Future batches should cluster palette tighter
+  (~32-48 colours; trial sprite used 211 mapped from references).
+- Agent Python hand-drawing is prototyping only (Director ruling) — not
+  production quality. Production route is OpenRouter prepaid-credit
+  generation (no subscription), ceiling set by the Director.
+- `monsters/gen-trials/chimera-sunburst-sprite.png` — **Chimera, Tier 4**
+  (the big monster; Director-directed). Sunburst via OpenRouter ($0.039),
+  references: accepted lizard man + dragon + troll. Transparent PNG
+  requested and verified; post-processed to 72x60, <=64 colours. Placed
+  variant includes sprite-derived flame colours so the breath reads hot
+  (literal references-only palette version kept as
+  `chimera-sunburst-sprite-refpalette.png`; raw kept alongside).
+- `monsters/gen-trials/beholder-sunburst-sprite.png` — **Beholder, Tier 1**.
+  Sunburst via OpenRouter ($0.045), references: accepted lizard man +
+  chimera + spider (Tier 1 muse). Small young beholder, three-quarter
+  profile, gold eye-ray spark (ranged), transparent PNG verified,
+  56x62, 41 colours (glow colours reserved in palette). Raw kept in
+  gen-trials/. Board wrapper: `monsters/html/beholder-sunburst-sprite.html`.
+- `monsters/gen-trials/cavetroll-sunburst-sprite.png` — **Cave Troll,
+  Tier 3**. Sunburst via OpenRouter (visible subagent cave-troll-gen),
+  references: lizard + chimera + beholder anchors + troll muse.
+  Frame-filling hunched brute (Director brief: too big for the spot),
+  transparent PNG, 64x64 sprite spec. Raw kept in gen-trials/.
+
+- `monsters/gen-trials/tiles/*-sunburst.png` — five successor tiles
+  (plain-a, stone-block, stairs, plain-b, brick-wall), Sunburst via
+  OpenRouter ($0.22 total), each post-processed to exact 74x74 on a
+  shared <=64-colour palette, no numbers. Stone-block inset came out
+  smaller than the original's — flagged for iteration. Raws kept in
+  the same folder. Sunburst is the Director-noted preferred model
+  (pleased with outputs); see image-replacement.md management section.

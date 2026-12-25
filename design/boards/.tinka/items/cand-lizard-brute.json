@@ -1,0 +1,35 @@
+{
+  "id": "cand-lizard-brute",
+  "title": "Candidate G — Lizard brute · Tier 2",
+  "description": "Lizard-man variant: bulkier build, heavy brow, club carried forward, deep swamp palette, profile staging. Transparent PNG, no numbers. v02 (v01 kept in folder). Authored by make_lizard_variants.py.",
+  "content": {
+    "kind": "html",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/html/lizardman-brute-v02.html"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "Lizard-man candidate ready for inspection.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T17:00:05.828Z",
+  "updatedAt": "2026-12-25T17:29:21.357Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "deletedAt": "2026-12-25T17:29:21.357Z",
+  "changed": {
+    "at": "2026-12-25T17:04:03.762Z",
+    "what": [
+      "edited",
+      "added"
+    ],
+    "sum": "1:7579a7a310c49c79"
+  }
+}

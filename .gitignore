@@ -1,1 +1,10 @@
 .vscode
+
+# Tinka: replaceable app + machine-local state stay ignored
+# (see tinka/.gitignore); durable boards in design/boards/ travel with Git,
+# including design/boards/.state/notes.json
+tinka/app/
+tinka/local/
+
+# Verification / scratch artifacts (see Preserving Your Work)
+.work/

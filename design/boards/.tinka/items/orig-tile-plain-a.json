@@ -1,0 +1,33 @@
+{
+  "id": "orig-tile-plain-a",
+  "title": "Plain tile A (original)",
+  "description": "Plain cracked tan tile (A-side). Original plain tiles each have unique cracks, so several successor crack variants will be needed at assembly. Isolated as a muse reference; see design/elements/originals/README.md for grid coordinates.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "originals/tiles/plain-a.png"
+    }
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T16:46:15.033Z",
+  "updatedAt": "2026-12-25T16:46:15.033Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "build": {
+    "state": "ready",
+    "message": "",
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T16:46:15.034Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:247cbd0df7f1c57e"
+  }
+}

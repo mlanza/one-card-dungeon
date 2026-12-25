@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 2,
+  "id": "workspace-2323b9d1-fa2d-4822-a7b9-b8a29cc40be2",
+  "revision": 251,
+  "createdAt": "2026-12-25T16:40:18.655Z",
+  "updatedAt": "2026-12-25T17:48:55.661Z",
+  "resourceRoots": {
+    "images": {
+      "path": "../../../images"
+    },
+    "project": {
+      "path": "../../../"
+    },
+    "elements": {
+      "path": "../../elements"
+    }
+  },
+  "homeBoardIds": [
+    "image-replacement"
+  ],
+  "recentOperations": [
+    {
+      "operationId": "abe1c516-6158-48d1-8d39-3a62690da020",
+      "fingerprint": "31bd753377c08d19e3bbd5eda3df2ff7509100e0d8af0217bc260e944c966344",
+      "response": {
+        "revision": 157,
+        "result": {
+          "boardId": "monsters",
+          "decorationId": "d6b6a473-f249-4505-b8c2-e19ec6dbfdfa",
+          "initialTextId": "decoration-36bf7a71-7498-414a-81a1-8f5c5df292c9"
+        },
+        "history": {
+          "version": 1,
+          "workspaceId": "workspace-2323b9d1-fa2d-4822-a7b9-b8a29cc40be2",
+          "boards": [
+            {
+              "id": "monsters",
+              "decorationIds": [
+                "d6b6a473-f249-4505-b8c2-e19ec6dbfdfa",
+                "decoration-36bf7a71-7498-414a-81a1-8f5c5df292c9"
+              ],
+              "before": {
+                "decorations": []
+              },
+              "after": {
+                "decorations": [
+                  {
+                    "index": 3,
+                    "value": {
+                      "id": "d6b6a473-f249-4505-b8c2-e19ec6dbfdfa",
+                      "type": "region",
+                      "color": "#dbe5d3",
+                      "text": "",
+                      "x": 1051,
+                      "y": 1832,
+                      "width": 272,
+                      "height": 80,
+                      "container": {
+                        "layout": "vertical",
+                        "children": [
+                          "decoration-36bf7a71-7498-414a-81a1-8f5c5df292c9"
+                        ]
+                      },
+                      "z": 21
+                    }
+                  },
+                  {
+                    "index": 4,
+                    "value": {
+                      "id": "decoration-36bf7a71-7498-414a-81a1-8f5c5df292c9",
+                      "type": "text",
+                      "text": "",
+                      "textSizing": "auto",
+                      "color": "palette:neutral",
+                      "x": 1067,
+                      "y": 1848,
+                      "width": 240,
+                      "height": 48,
+                      "z": 22
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "signature": "d7eeef1541b1cc430f539ae6bbe963212133fa4129cb45899a3f67023f3270f6"
+        }
+      }
+    }
+  ],
+  "movementHistoryKey": "4c58af5140325b8e6c9cfc6246324bc83207574eb90dc0d4f3fa7a5ce09370f5"
+}

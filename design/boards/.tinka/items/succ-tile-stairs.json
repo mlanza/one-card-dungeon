@@ -1,0 +1,33 @@
+{
+  "id": "succ-tile-stairs",
+  "title": "Stairs successor (Sunburst)",
+  "description": "Successor stairs tile, exact 74x74, no numbers. Sunburst from stairs original.",
+  "build": {
+    "state": "review",
+    "message": "Successor tile ready for inspection."
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T16:46:15.512Z",
+  "updatedAt": "2026-12-25T17:48:55.455Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/gen-trials/tiles/stairs-sunburst.png"
+    }
+  },
+  "changed": {
+    "at": "2026-12-25T17:48:55.455Z",
+    "what": [
+      "renamed",
+      "edited"
+    ],
+    "sum": "1:7619901790d20f16"
+  }
+}

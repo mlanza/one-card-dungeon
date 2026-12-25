@@ -1,0 +1,35 @@
+{
+  "id": "cand-wasp-profile",
+  "title": "Candidate F — Wasp in profile · Tier 2",
+  "description": "Wasp warrior in profile: head/snout left, one compound eye, wings swept up-back, striped abdomen trailing to a rear stinger. Transparent PNG, no numbers. Authored by make_profile.py.",
+  "content": {
+    "kind": "html",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/html/wasp-profile-v01.html"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "Profile candidate ready for inspection.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T16:59:14.206Z",
+  "updatedAt": "2026-12-25T17:29:21.357Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "deletedAt": "2026-12-25T17:29:21.357Z",
+  "changed": {
+    "at": "2026-12-25T17:04:03.555Z",
+    "what": [
+      "edited",
+      "added"
+    ],
+    "sum": "1:27a5e939b46aead9"
+  }
+}

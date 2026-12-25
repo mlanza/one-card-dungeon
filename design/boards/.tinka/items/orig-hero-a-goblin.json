@@ -1,0 +1,35 @@
+{
+  "id": "orig-hero-a-goblin",
+  "title": "Troll (original) · Tier 3",
+  "description": "Tier 3 of 4. Stats HP5 · Speed3 · Attack7 · Defense7 · Range2 (ocd.js). A-side, bottom-left.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "originals/monsters/troll.png"
+    }
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T16:43:07.922Z",
+  "updatedAt": "2026-12-25T16:44:35.197Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "build": {
+    "state": "ready",
+    "message": "",
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T16:44:35.198Z",
+    "what": [
+      "renamed",
+      "edited",
+      "added"
+    ],
+    "sum": "1:aed4d1f800416769"
+  }
+}

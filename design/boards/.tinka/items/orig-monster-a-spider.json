@@ -1,0 +1,35 @@
+{
+  "id": "orig-monster-a-spider",
+  "title": "Spider (original) · Tier 1",
+  "description": "Tier 1 of 4 — weakest. Stats HP2 · Speed5 · Attack4 · Defense4 · Range3 (ocd.js). A-side, top-right.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "originals/monsters/spider.png"
+    }
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T16:43:16.105Z",
+  "updatedAt": "2026-12-25T16:44:34.998Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "build": {
+    "state": "ready",
+    "message": "",
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T16:44:34.998Z",
+    "what": [
+      "renamed",
+      "edited",
+      "added"
+    ],
+    "sum": "1:ae085d822e83132d"
+  }
+}

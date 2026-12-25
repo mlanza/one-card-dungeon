@@ -1,0 +1,27 @@
+{
+  "id": "succ-sword",
+  "title": "Successor — attack (sword)",
+  "description": "Reserved successor slot, to the right of the original. Authored options will be placed here, one item per option; versions stay on that item.",
+  "build": {
+    "state": "reserved",
+    "message": "Successor not yet authored.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T16:43:16.762Z",
+  "updatedAt": "2026-12-25T16:43:37.695Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T16:43:37.695Z",
+    "what": [
+      "renamed",
+      "added"
+    ],
+    "sum": "1:3e1edf493e09e901"
+  }
+}

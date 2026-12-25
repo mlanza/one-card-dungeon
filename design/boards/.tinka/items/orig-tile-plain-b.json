@@ -1,0 +1,33 @@
+{
+  "id": "orig-tile-plain-b",
+  "title": "Plain tile B (original)",
+  "description": "Plain cracked dark-brown tile (B-side). As with plain A, crack patterns vary per tile on the original. Isolated as a muse reference; see design/elements/originals/README.md for grid coordinates.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "originals/tiles/plain-b.png"
+    }
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T16:46:15.608Z",
+  "updatedAt": "2026-12-25T16:46:15.608Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "build": {
+    "state": "ready",
+    "message": "",
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T16:46:15.608Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:a298b580eb92a18f"
+  }
+}

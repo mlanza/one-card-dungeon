@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 2,
+  "id": "attributes",
+  "ownerItemId": "item-e3064938-2238-4d12-97ff-16e9bf3e16ab",
+  "title": "Attributes",
+  "description": "Health (heart), range (bow), defense (shield), attack (sword), speed (boots). Originals as muse, successors to the right, 16-bit retro style. All art must stay cohesive with the other boards.",
+  "createdAt": "2026-12-25T16:48:59.393Z",
+  "updatedAt": "2026-12-25T16:48:59.811Z",
+  "placements": [
+    {
+      "x": 40,
+      "y": 1840,
+      "width": 240,
+      "height": 214,
+      "z": 4,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 212,
+          "height": 160
+        }
+      },
+      "id": "placement-cb2a7fd7-e963-40cc-b4fa-b74c6e84f5aa",
+      "itemId": "orig-boots"
+    },
+    {
+      "x": 420,
+      "y": 1840,
+      "width": 240,
+      "height": 214,
+      "z": 5,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 212,
+          "height": 160
+        }
+      },
+      "id": "placement-3dcd9346-d80e-4bec-933c-394d5b3323b8",
+      "itemId": "succ-boots"
+    },
+    {
+      "x": 40,
+      "y": 1570,
+      "width": 216,
+      "height": 210,
+      "z": 6,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 188,
+          "height": 156
+        }
+      },
+      "id": "placement-68d7a9cc-7bfe-4e97-bd7e-4ca65589984d",
+      "itemId": "orig-sword"
+    },
+    {
+      "x": 420,
+      "y": 1570,
+      "width": 216,
+      "height": 210,
+      "z": 7,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 188,
+          "height": 156
+        }
+      },
+      "id": "placement-cc98bf7a-7291-43f6-9bb3-bdbe47ce2f26",
+      "itemId": "succ-sword"
+    },
+    {
+      "x": 40,
+      "y": 1300,
+      "width": 196,
+      "height": 226,
+      "z": 8,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 168,
+          "height": 172
+        }
+      },
+      "id": "placement-2d1f64f8-1fdc-4673-9c6d-fc08fb6b8711",
+      "itemId": "orig-shield"
+    },
+    {
+      "x": 420,
+      "y": 1300,
+      "width": 196,
+      "height": 226,
+      "z": 9,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 168,
+          "height": 172
+        }
+      },
+      "id": "placement-46e1e3fe-6c02-4f56-b0fd-0a773b2d0874",
+      "itemId": "succ-shield"
+    },
+    {
+      "x": 40,
+      "y": 1030,
+      "width": 228,
+      "height": 198,
+      "z": 10,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 200,
+          "height": 144
+        }
+      },
+      "id": "placement-9156f9f4-e900-4f39-bbf9-28abd8e10d6b",
+      "itemId": "orig-bow"
+    },
+    {
+      "x": 420,
+      "y": 1030,
+      "width": 228,
+      "height": 198,
+      "z": 11,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 200,
+          "height": 144
+        }
+      },
+      "id": "placement-890b7408-7558-4768-9d4b-43f0e550fdb8",
+      "itemId": "succ-bow"
+    },
+    {
+      "x": 40,
+      "y": 760,
+      "width": 190,
+      "height": 234,
+      "z": 12,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 162,
+          "height": 180
+        }
+      },
+      "id": "placement-7c1ed9a8-70f3-4134-ac80-2b7187c0d71d",
+      "itemId": "orig-health"
+    },
+    {
+      "x": 420,
+      "y": 760,
+      "width": 190,
+      "height": 234,
+      "z": 13,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 162,
+          "height": 180
+        }
+      },
+      "id": "placement-0e3575f1-4f20-40ad-ac9c-68565db468af",
+      "itemId": "succ-health"
+    },
+    {
+      "x": 40,
+      "y": 40,
+      "width": 459,
+      "height": 654,
+      "z": 1,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 431,
+          "height": 600
+        }
+      },
+      "id": "placement-b2ce4f24-736f-49dd-9568-8208a8ed66ef",
+      "itemId": "orig-a-side"
+    },
+    {
+      "x": 559,
+      "y": 40,
+      "width": 459,
+      "height": 654,
+      "z": 2,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 431,
+          "height": 600
+        }
+      },
+      "id": "placement-8d33f08c-d52c-4416-a942-2f2da9d7e4b3",
+      "itemId": "orig-b-side"
+    }
+  ],
+  "reviewOrder": [
+    "placement-cb2a7fd7-e963-40cc-b4fa-b74c6e84f5aa",
+    "placement-3dcd9346-d80e-4bec-933c-394d5b3323b8",
+    "placement-68d7a9cc-7bfe-4e97-bd7e-4ca65589984d",
+    "placement-cc98bf7a-7291-43f6-9bb3-bdbe47ce2f26",
+    "placement-2d1f64f8-1fdc-4673-9c6d-fc08fb6b8711",
+    "placement-46e1e3fe-6c02-4f56-b0fd-0a773b2d0874",
+    "placement-9156f9f4-e900-4f39-bbf9-28abd8e10d6b",
+    "placement-890b7408-7558-4768-9d4b-43f0e550fdb8",
+    "placement-7c1ed9a8-70f3-4134-ac80-2b7187c0d71d",
+    "placement-0e3575f1-4f20-40ad-ac9c-68565db468af",
+    "placement-b2ce4f24-736f-49dd-9568-8208a8ed66ef",
+    "placement-8d33f08c-d52c-4416-a942-2f2da9d7e4b3"
+  ],
+  "rounds": [],
+  "decorations": [
+    {
+      "type": "region",
+      "color": "palette:blue",
+      "id": "area-attributes",
+      "text": "Attributes — originals, successor to the right",
+      "x": -40,
+      "y": 720,
+      "width": 1180,
+      "height": 1400,
+      "z": 3
+    }
+  ],
+  "changed": {
+    "at": "2026-12-25T16:48:59.812Z",
+    "what": [
+      "drawings",
+      "added",
+      "created"
+    ],
+    "sum": "1:38c5a40fe84d0265"
+  }
+}

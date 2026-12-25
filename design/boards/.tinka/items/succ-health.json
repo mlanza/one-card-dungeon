@@ -1,0 +1,26 @@
+{
+  "id": "succ-health",
+  "title": "Successor — health (heart)",
+  "description": "Reserved successor slot, to the right of the original.",
+  "build": {
+    "state": "reserved",
+    "message": "Successor not yet authored.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T16:43:37.110Z",
+  "updatedAt": "2026-12-25T16:43:37.110Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T16:43:37.110Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:b809ef5998d0f330"
+  }
+}

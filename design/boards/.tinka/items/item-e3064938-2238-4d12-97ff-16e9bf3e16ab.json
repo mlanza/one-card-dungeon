@@ -1,0 +1,27 @@
+{
+  "title": "Attributes",
+  "description": "Health (heart), range (bow), defense (shield), attack (sword), speed (boots). Originals as muse, successors to the right, 16-bit retro style. All art must stay cohesive with the other boards.",
+  "schemaVersion": 2,
+  "id": "item-e3064938-2238-4d12-97ff-16e9bf3e16ab",
+  "createdAt": "2026-12-25T16:48:59.393Z",
+  "updatedAt": "2026-12-25T16:48:59.393Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "build": {
+    "state": "ready",
+    "message": "",
+    "updatedAt": 0
+  },
+  "childBoardId": "attributes",
+  "changed": {
+    "at": "2026-12-25T16:48:59.393Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:8a3333d64a05a229"
+  }
+}

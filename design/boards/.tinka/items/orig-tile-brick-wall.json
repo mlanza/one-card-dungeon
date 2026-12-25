@@ -1,0 +1,33 @@
+{
+  "id": "orig-tile-brick-wall",
+  "title": "Brick-wall tile (original)",
+  "description": "Grey brick wall tile (B-side). Isolated as a muse reference; see design/elements/originals/README.md for grid coordinates.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "originals/tiles/brick-wall.png"
+    }
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T16:46:15.799Z",
+  "updatedAt": "2026-12-25T16:46:15.799Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "build": {
+    "state": "ready",
+    "message": "",
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T16:46:15.800Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:5135a647ff453afe"
+  }
+}

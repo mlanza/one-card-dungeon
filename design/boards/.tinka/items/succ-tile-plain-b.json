@@ -1,0 +1,33 @@
+{
+  "id": "succ-tile-plain-b",
+  "title": "Plain B successor (Sunburst)",
+  "description": "Successor plain cracked dark-brown tile, exact 74x74, no numbers. Sunburst from plain-b original (flatter/darker take).",
+  "build": {
+    "state": "review",
+    "message": "Successor tile ready for inspection."
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T16:46:15.703Z",
+  "updatedAt": "2026-12-25T17:48:55.557Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/gen-trials/tiles/plain-b-sunburst.png"
+    }
+  },
+  "changed": {
+    "at": "2026-12-25T17:48:55.557Z",
+    "what": [
+      "renamed",
+      "edited"
+    ],
+    "sum": "1:77efabe3504a6ffc"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "succ-monster-a-spider",
+  "title": "Beholder Tier 1 Sunburst",
+  "description": "Tier 1 successor: small young beholder in three-quarter profile facing left, one huge central eye, three short eye-stalks (leftmost firing a gold eye-ray spark, its ranged attack), tiny wings, fanged mouth. AI-generated via OpenRouter openai gpt-image-2.6-sunburst ($0.045) from accepted lizard man plus chimera plus spider references; transparent PNG post-processed to 56x62 sprite spec (41 colours, glow reserved). Designed on black; file transparent for assembly.",
+  "build": {
+    "state": "review",
+    "message": "Beholder candidate ready for Director inspection."
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T16:43:16.197Z",
+  "updatedAt": "2026-12-25T17:40:44.198Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "content": {
+    "kind": "html",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/html/beholder-sunburst-sprite.html"
+    }
+  },
+  "changed": {
+    "at": "2026-12-25T17:40:44.198Z",
+    "what": [
+      "renamed",
+      "edited"
+    ],
+    "sum": "1:afaab5a8188632f5"
+  }
+}

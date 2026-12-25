@@ -1,0 +1,35 @@
+{
+  "id": "orig-monster-b-skeleton",
+  "title": "Skeleton (original) · Tier 2",
+  "description": "Tier 2 of 4. Stats HP3 · Speed4 · Attack5 · Defense4 · Range4 (ocd.js). B-side, top-right.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "originals/monsters/skeleton.png"
+    }
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T16:43:16.293Z",
+  "updatedAt": "2026-12-25T16:44:35.098Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "build": {
+    "state": "ready",
+    "message": "",
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T16:44:35.098Z",
+    "what": [
+      "renamed",
+      "edited",
+      "added"
+    ],
+    "sum": "1:f4fa525883cd3104"
+  }
+}

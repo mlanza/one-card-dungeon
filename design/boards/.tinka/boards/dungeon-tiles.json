@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 2,
+  "id": "dungeon-tiles",
+  "ownerItemId": "item-1b1ace8e-5f68-42e5-98cf-0e9501a6d225",
+  "title": "Dungeon tiles",
+  "description": "The 5x5 dungeon tile variants: plain A, stone-block, stairs, plain B, brick wall. Originals as muse, successors to the right, 16-bit retro style; plain successors need several crack variants. All art must stay cohesive with the other boards.",
+  "createdAt": "2026-12-25T16:48:59.974Z",
+  "updatedAt": "2026-12-25T17:48:55.155Z",
+  "placements": [
+    {
+      "x": 40,
+      "y": 800,
+      "width": 260,
+      "height": 290,
+      "z": 4,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 222,
+          "height": 225
+        }
+      },
+      "id": "placement-6bc585f8-dc21-44a2-bb27-a315ff6e37aa",
+      "itemId": "orig-tile-plain-a"
+    },
+    {
+      "x": 40,
+      "y": 1400,
+      "width": 260,
+      "height": 290,
+      "z": 12,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 296,
+          "height": 296
+        }
+      },
+      "id": "placement-1008af41-8c0a-4a6a-8800-25654b3fe8ec",
+      "itemId": "succ-tile-plain-a"
+    },
+    {
+      "x": 380,
+      "y": 800,
+      "width": 260,
+      "height": 290,
+      "z": 5,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 222,
+          "height": 225
+        }
+      },
+      "id": "placement-c6c9f302-d7a5-4d68-8533-c0ad2ba55fd9",
+      "itemId": "orig-tile-stone-block"
+    },
+    {
+      "x": 380,
+      "y": 1400,
+      "width": 260,
+      "height": 290,
+      "z": 13,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 296,
+          "height": 296
+        }
+      },
+      "id": "placement-1c2c4d1b-09d6-4ed4-935d-6f56a1f468f1",
+      "itemId": "succ-tile-stone-block"
+    },
+    {
+      "x": 720,
+      "y": 800,
+      "width": 260,
+      "height": 290,
+      "z": 6,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 222,
+          "height": 225
+        }
+      },
+      "id": "placement-ae5dd178-c5e2-47e0-b7d8-78b6928ca5b2",
+      "itemId": "orig-tile-stairs"
+    },
+    {
+      "x": 720,
+      "y": 1400,
+      "width": 260,
+      "height": 290,
+      "z": 14,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 296,
+          "height": 296
+        }
+      },
+      "id": "placement-a0db5de5-bb75-4dc8-9ee5-a5575246ce53",
+      "itemId": "succ-tile-stairs"
+    },
+    {
+      "x": 1060,
+      "y": 800,
+      "width": 260,
+      "height": 290,
+      "z": 7,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 222,
+          "height": 225
+        }
+      },
+      "id": "placement-bb06c1df-f484-4d61-aab1-69bf9717a8ab",
+      "itemId": "orig-tile-plain-b"
+    },
+    {
+      "x": 1060,
+      "y": 1400,
+      "width": 260,
+      "height": 290,
+      "z": 15,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 296,
+          "height": 296
+        }
+      },
+      "id": "placement-f36581a9-71f8-4720-b9eb-51fe479bdc1e",
+      "itemId": "succ-tile-plain-b"
+    },
+    {
+      "x": 1400,
+      "y": 800,
+      "width": 260,
+      "height": 290,
+      "z": 8,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 222,
+          "height": 225
+        }
+      },
+      "id": "placement-4813cd84-d7f4-41e5-a005-6b045ba6791f",
+      "itemId": "orig-tile-brick-wall"
+    },
+    {
+      "x": 1400,
+      "y": 1400,
+      "width": 260,
+      "height": 290,
+      "z": 16,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 296,
+          "height": 296
+        }
+      },
+      "id": "placement-19b0a08c-b5da-484c-a1e0-dfcb2b59aa50",
+      "itemId": "succ-tile-brick-wall"
+    },
+    {
+      "x": 40,
+      "y": 40,
+      "width": 459,
+      "height": 654,
+      "z": 1,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 431,
+          "height": 600
+        }
+      },
+      "id": "placement-8cf719e3-9b9a-446c-9d55-67b4bb6ec6a4",
+      "itemId": "orig-a-side"
+    },
+    {
+      "x": 559,
+      "y": 40,
+      "width": 459,
+      "height": 654,
+      "z": 2,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 431,
+          "height": 600
+        }
+      },
+      "id": "placement-c84eb4a7-c9fe-4128-9646-7e8b8169f077",
+      "itemId": "orig-b-side"
+    },
+    {
+      "x": 1060,
+      "y": 40,
+      "width": 418,
+      "height": 450,
+      "z": 9,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 390,
+          "height": 396
+        }
+      },
+      "id": "placement-318668d5-433c-41ac-b3e5-8b72b2e2dc56",
+      "itemId": "tile-module-diagram"
+    }
+  ],
+  "reviewOrder": [
+    "placement-6bc585f8-dc21-44a2-bb27-a315ff6e37aa",
+    "placement-1008af41-8c0a-4a6a-8800-25654b3fe8ec",
+    "placement-c6c9f302-d7a5-4d68-8533-c0ad2ba55fd9",
+    "placement-1c2c4d1b-09d6-4ed4-935d-6f56a1f468f1",
+    "placement-ae5dd178-c5e2-47e0-b7d8-78b6928ca5b2",
+    "placement-a0db5de5-bb75-4dc8-9ee5-a5575246ce53",
+    "placement-bb06c1df-f484-4d61-aab1-69bf9717a8ab",
+    "placement-f36581a9-71f8-4720-b9eb-51fe479bdc1e",
+    "placement-4813cd84-d7f4-41e5-a005-6b045ba6791f",
+    "placement-19b0a08c-b5da-484c-a1e0-dfcb2b59aa50",
+    "placement-8cf719e3-9b9a-446c-9d55-67b4bb6ec6a4",
+    "placement-c84eb4a7-c9fe-4128-9646-7e8b8169f077",
+    "placement-318668d5-433c-41ac-b3e5-8b72b2e2dc56"
+  ],
+  "rounds": [],
+  "decorations": [
+    {
+      "type": "region",
+      "color": "palette:green",
+      "id": "area-dungeon-tiles",
+      "text": "Originals — the muse (all tile variants)",
+      "x": -40,
+      "y": 720,
+      "width": 1750,
+      "height": 480,
+      "z": 3
+    },
+    {
+      "type": "region",
+      "shape": "rectangle",
+      "color": "palette:gold",
+      "id": "tile-module-spec",
+      "text": "Tile module: 74 × 74 px — uniform square (source). Grid 370 × 370 at origin (30,112). Author every part to fit this module. No numbers on designed tiles — numerals are the font layer.",
+      "x": 1060,
+      "y": 520,
+      "width": 420,
+      "height": 180,
+      "z": 10
+    },
+    {
+      "type": "region",
+      "color": "palette:gold",
+      "id": "area-tile-candidates",
+      "text": "Candidate tiles — Sunburst successors (exact 74x74, no numbers)",
+      "x": -40,
+      "y": 1300,
+      "width": 1750,
+      "height": 520,
+      "z": 11
+    }
+  ],
+  "changed": {
+    "at": "2026-12-25T17:48:55.156Z",
+    "what": [
+      "drawings"
+    ],
+    "sum": "1:7dd87f9d0faee44b"
+  }
+}
