@@ -86,11 +86,12 @@ def boxes(face,top=True):
     s=''
     # Original box rects measured by border-line projection: w68, pitch ~76; top y27 h69, bottom y502 h70.
     # (Was w64/pitch74 — box 4 drifted ~6px on a swap; Director pixel-perfect requirement.)
-    xs=[30,106,182,258] if top else [101,177,254,330]; y=27 if top else 502; h=69 if top else 70; nt=38 if top else 34  # numeral line: bottom glyphs ~538-564 clear of icons above and box border below (Director)
+    xs=[30,106,182,258] if top else [101,177,254,330]; y=27 if top else 502; h=69 if top else 70; nt=37 if top else 34  # numeral lines: top rotated glyph rel5 (orig), bottom glyphs clear of icons/border
     for i,key in enumerate(ORDER):
         x=xs[i]; iw,ih=ICON_SIZE[key]
-        # Icons overlap box top border as in originals (orig icon tops rel box: boots-12 sword-5 shield-9 bow-5; shield incl. Director's -2 bump = -11). Top row rotated: -2 (shield -4) lands rotated icons on original spots.
-        _imt=f"margin-top:{ {'defense':-4,'speed':-2,'attack':-2,'range':-2}[key] if top else {'defense':-11,'speed':-12,'attack':-5,'range':-5}[key] }px;"
+        # Icons overlap box top border as in originals. Bottom row rel tops: boots-12 sword-5 shield-11(incl bump) bow-5.
+        # Top row (rotated 180 by box): design margins boots-14 sword-15 shield-19 bow-12 land rotated icons at orig hero rel ~45 (skin-swap L1/L2 check).
+        _imt=f"margin-top:{ {'defense':-19,'speed':-14,'attack':-15,'range':-12}[key] if top else {'defense':-11,'speed':-12,'attack':-5,'range':-5}[key] }px;"
         s+=f'<div class="box" style="left:{x}px;top:{y}px;height:{h}px;{rot}"><img class="icon" style="width:{iw}px;height:{ih}px;{_imt}" src="{ICONS[key]}"><div class="num" style="top:{nt}px">{d["nums"][i]}</div></div>'
     return s
 def fit(d):
