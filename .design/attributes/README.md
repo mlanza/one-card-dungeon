@@ -26,7 +26,7 @@ overlap.
 Sunburst icons + kept raws; `html/` holds the black-ground wrappers
 (`attr-{boots,health,range,shield,speed,sword}.html`).
 
-- Range bow v2 (`successors/range-sunburst-v2.png`): corrected take —
+- Range bow v2 (`successors/range-v2.png`): corrected take —
   undrawn at rest with straight string, diagonal orientation matching the
   original bow (previous Sunburst bow was pulled/upright, rejected but
-  kept in folder as `range-sunburst.png`).
+  kept in folder as `range.png`).

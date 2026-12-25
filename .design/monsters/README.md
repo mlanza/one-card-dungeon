@@ -27,28 +27,28 @@ accord with the stats, tier 1 weakest to tier 4 toughest. Successors use
 - **Accepted: Lizard Man, Tier 2 (AI Sunburst).** Generated via OpenRouter
   (`openai/gpt-image-2.6-sunburst`, $0.032) from Candidate E + troll/dragon
   references, transparent PNG, post-processed to 56x62 sprite spec.
-  Raw and final sprite: `successors/raw-gpt-image-2.6-sunburst.png`,
-  `successors/gpt-image-2.6-sunburst-sprite.png`; board wrapper:
-  `successors/html/gpt-image-2.6-sunburst-sprite.html` (transparent sprite on
+  Raw and final sprite: `successors/raw-lizard-man.png`,
+  `successors/lizard-man-sprite.png`; board wrapper:
+  `successors/html/lizard-man-sprite.html` (transparent sprite on
   black, as monsters appear on black).
 - All other candidate options (hand-drawn lizard variants, crab, wasp,
   mushroom imp, Nano Banana take) were removed at the Director's direction
   as subpar — board items deleted and files discarded. The Sunburst raw
   is kept as provenance.
-- `successors/chimera-sunburst-sprite.png` — **Chimera, Tier 4**
+- `successors/chimera-sprite.png` — **Chimera, Tier 4**
   (the big monster; Director-directed). Sunburst via OpenRouter ($0.039),
   references: accepted lizard man + dragon + troll. Transparent PNG
   requested and verified; post-processed to 72x60, <=64 colours. Placed
   variant includes sprite-derived flame colours so the breath reads hot
   (literal references-only palette version kept as
-  `chimera-sunburst-sprite-refpalette.png`; raw kept alongside).
-- `successors/beholder-sunburst-sprite.png` — **Beholder, Tier 1**.
+  `chimera-sprite-refpalette.png`; raw kept alongside).
+- `successors/beholder-sprite.png` — **Beholder, Tier 1**.
   Sunburst via OpenRouter ($0.045), references: accepted lizard man +
   chimera + spider (Tier 1 muse). Small young beholder, three-quarter
   profile, gold eye-ray spark (ranged), transparent PNG verified,
   56x62, 41 colours (glow colours reserved in palette). Raw kept in
-  `successors/`. Wrapper: `successors/html/beholder-sunburst-sprite.html`.
-- `successors/cavetroll-sunburst-sprite.png` — **Cave Troll, Tier 3**.
+  `successors/`. Wrapper: `successors/html/beholder-sprite.html`.
+- `successors/cavetroll-sprite.png` — **Cave Troll, Tier 3**.
   Sunburst via OpenRouter (visible subagent cave-troll-gen),
   references: lizard + chimera + beholder anchors + troll muse.
   Frame-filling hunched brute (Director brief: too big for the spot),

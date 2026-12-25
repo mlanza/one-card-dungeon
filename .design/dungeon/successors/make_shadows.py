@@ -37,7 +37,7 @@ edge=make('edge'); corner=make('corner'); short=make('short')
 # demo composites: edge rotated onto plain-a successor; corner onto cobblestone; short onto plain-b
 base=os.path.join(os.path.dirname(os.path.abspath(__file__)),'tiles')+'/'
 demo=Image.new('RGBA',(74*3+16,74),(30,30,30,255))
-pa=Image.open(base+'plain-a-sunburst.png').convert('RGBA'); demo.alpha_composite(pa,(0,0)); demo.alpha_composite(edge,(74,0))
-cob=Image.open(base+'plain-b-sunburst.png').convert('RGBA'); demo.alpha_composite(cob,(148,0)); demo.alpha_composite(corner,(148,0))
+pa=Image.open(base+'plain-a.png').convert('RGBA'); demo.alpha_composite(pa,(0,0)); demo.alpha_composite(edge,(74,0))
+cob=Image.open(base+'plain-b.png').convert('RGBA'); demo.alpha_composite(cob,(148,0)); demo.alpha_composite(corner,(148,0))
 os.makedirs('.work',exist_ok=True); demo.convert('RGB').resize((demo.width*3,demo.height*3),Image.NEAREST).save('.work/shadow-demo.png')
 print('demo saved (plain-a, plain-a+edge, cobble+corner)')

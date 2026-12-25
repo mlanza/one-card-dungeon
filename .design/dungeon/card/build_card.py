@@ -31,25 +31,25 @@ GRIDS={
       ["plain-a","plain-a","plain-a","plain-a","plain-a"],
       ["plain-a","plain-a","plain-a","plain-a","stairs"]],
 }
-TILEIMG={'plain-a':TILES+'plain-a-sunburst.png','stone':TILES+'stone-block-v2-sunburst.png','stairs':TILES+'stairs-sunburst.png','plain-b':TILES+'plain-b-sunburst.png','brick':TILES+'brick-wall-v4-sunburst.png'}  # walls: closer clones of originals (Director), not identical
+TILEIMG={'plain-a':TILES+'plain-a.png','stone':TILES+'stone-block-v2.png','stairs':TILES+'stairs.png','plain-b':TILES+'plain-b.png','brick':TILES+'brick-wall-v4.png'}  # walls: closer clones of originals (Director), not identical
 RAISED={'stone','brick','stairs'}  # stairs cast the halftone edge-shadow layer onto adjacent floors too (Director)
-PLAIN_VARIANTS=[TILES+'plain-a-sunburst.png',TILES+'plain-a-v2-sunburst.png',TILES+'plain-a-v3-sunburst.png']  # (r+c)%3 rotation: orthogonal neighbours always differ
+PLAIN_VARIANTS=[TILES+'plain-a.png',TILES+'plain-a-v2.png',TILES+'plain-a-v3.png']  # (r+c)%3 rotation: orthogonal neighbours always differ
 # B SIDE (Director): grey dungeon floors (bfloor6 emphasis set, randomized) + grey stairs — not the tan A tiles
-PLAIN_VARIANTS_B=[TILES3+'bfloor7-cracks-sunburst.png',TILES3+'bfloor7-mold-sunburst.png',TILES3+'bfloor7-dots-sunburst.png',TILES3+'bfloor7-chalk-sunburst.png']  # bfloor6 set recolored to brick-wall palette (warm grey + red-brown in cracks), features preserved
-STAIRS_B=TILES3+'bstairs-grey7-sunburst.png'
+PLAIN_VARIANTS_B=[TILES3+'bfloor7-cracks.png',TILES3+'bfloor7-mold.png',TILES3+'bfloor7-dots.png',TILES3+'bfloor7-chalk.png']  # bfloor6 set recolored to brick-wall palette (warm grey + red-brown in cracks), features preserved
+STAIRS_B=TILES3+'bstairs-grey7.png'
 FACES={
  # Level markers next to each monster (Director): exactly 3 per monster — Tier n reads n, n+4, n+8.
  # Bottom (hero) colors Y/P/R per stat; top markers are opponent-read (W/G/B) and rendered rotated 180.
  'a':{ # top monster = Tier1 beholder (spider slot) stats spd5 atk4 def4 rng3 hp2; bottom = Tier3 cave troll, hero nums as printed
-   'top':{'sprite':MON+'beholder-sunburst-sprite.png','nat':(56,62),'box':(80,80),'dx':-10,'top':29,'hp':2,'nums':[5,4,4,3],'markers':[('1','#cfcfcf'),('5','#4caf50'),('9','#3fa7d6')]},  # display box centered on original spider figure bbox (349,44,55x50)
-   'bottom':{'sprite':MON+'cavetroll-sunburst-sprite.png','nat':(64,64),'box':(72,72),'dx':-5,'dy':3,'hp':5,'nums':[3,7,7,2],'markers':[('3','#e8c832'),('7','#e06ab0'),('11','#e03a2f')]},  # centered on original troll bbox (31,497,61x65)
+   'top':{'sprite':MON+'beholder-sprite.png','nat':(56,62),'box':(80,80),'dx':-10,'top':29,'hp':2,'nums':[5,4,4,3],'markers':[('1','#cfcfcf'),('5','#4caf50'),('9','#3fa7d6')]},  # display box centered on original spider figure bbox (349,44,55x50)
+   'bottom':{'sprite':MON+'cavetroll-sprite.png','nat':(64,64),'box':(72,72),'dx':-5,'dy':3,'hp':5,'nums':[3,7,7,2],'markers':[('3','#e8c832'),('7','#e06ab0'),('11','#e03a2f')]},  # centered on original troll bbox (31,497,61x65)
  },
  'b':{
-   'top':{'sprite':MON+'gpt-image-2.6-sunburst-sprite.png','nat':(56,62),'box':(70,84),'dx':-15,'top':30,'hp':3,'nums':[4,5,4,4],'markers':[('2','#cfcfcf'),('6','#4caf50'),('10','#3fa7d6')]},  # centered on original skeleton bbox (351,44,53x50)
-   'bottom':{'sprite':MON+'chimera-sunburst-sprite.png','nat':(72,60),'box':(90,75),'dx':-17,'dy':2,'hp':5,'nums':[5,5,5,5],'markers':[('4','#e8c832'),('8','#e06ab0'),('12','#e03a2f')]},  # centered on original dragon bbox (29,496,63x66)
+   'top':{'sprite':MON+'lizard-man-sprite.png','nat':(56,62),'box':(70,84),'dx':-15,'top':30,'hp':3,'nums':[4,5,4,4],'markers':[('2','#cfcfcf'),('6','#4caf50'),('10','#3fa7d6')]},  # centered on original skeleton bbox (351,44,53x50)
+   'bottom':{'sprite':MON+'chimera-sprite.png','nat':(72,60),'box':(90,75),'dx':-17,'dy':2,'hp':5,'nums':[5,5,5,5],'markers':[('4','#e8c832'),('8','#e06ab0'),('12','#e03a2f')]},  # centered on original dragon bbox (29,496,63x66)
  },
 }
-ICONS={'speed':ICO+'speed-sunburst.png','attack':ICO+'attack-sunburst.png','defense':ICO+'defense-sunburst.png','range':ICO+'range-sunburst-v2.png','health':ICO+'health-sunburst.png'}
+ICONS={'speed':ICO+'speed.png','attack':ICO+'attack.png','defense':ICO+'defense.png','range':ICO+'range-v2.png','health':ICO+'health.png'}
 ICON_SIZE={'speed':(50,38),'attack':(47,39),'defense':(39,40),'range':(50,36),'health':(35,34)}  # original icon crop sizes, except speed/defense scaled down slightly (Director: shield/boots too high when rotated) — pixel-aligned swap
 ORDER=['speed','attack','defense','range']  # upright reading order of ability boxes
 # tile-edge numerals: (row, col, x, y, value, color, rot180). Tile/value/color/rotation MEASURED from the originals

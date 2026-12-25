@@ -34,14 +34,14 @@ originals are excluded by choosing clean representative cells.
 
 ## Successors (`successors/`)
 
-- `successors/tiles/*-sunburst.png` — five successor tiles
+- `successors/tiles/*.png` — five successor tiles
   (plain-a, stone-block, stairs, plain-b, brick-wall), Sunburst via
   OpenRouter ($0.22 total), each post-processed to exact 74x74 on a
   shared <=64-colour palette, no numbers. Stone-block inset came out
   smaller than the original's — flagged for iteration. Raws kept in
   the same folder. Sunburst is the Director-noted preferred model
   (pleased with outputs); see image-replacement.md management section.
-- `successors/tiles2/*-sunburst.png` — **tile set 2** (Director:
+- `successors/tiles2/*.png` — **tile set 2** (Director:
   set 1 was too clone-like): spiral-stairs overlay (fully transparent, sits on a floor
   tile), boulder-wall (single squarish cracked boulder, rounded corners).
   (Cobblestone floor was rejected/removed at Director direction; floors
@@ -53,7 +53,7 @@ originals are excluded by choosing clean representative cells.
   edge (corner: bottom+right; short: bottom-left half tapering out);
   rotate/flip in-engine as needed. Generated procedurally by
   `successors/make_shadows.py` (measured dot geometry), demo composite included.
-- `successors/tiles/plain-a-flat-sunburst.png` — flat base
+- `successors/tiles/plain-a-flat.png` — flat base
   plain tile: Sunburst-generated with even lighting, NO baked shading
   (band check: bottom darkness 115 vs mid 117). Layer test HTML in
   `successors/html/` compares: flat alone / shadow asset alone /
@@ -86,10 +86,10 @@ originals are excluded by choosing clean representative cells.
   drop shadow. B r5c4 green is 6 (was mis-transcribed as 2).
 - Walls replaced with closer clones (Director: 'I don't like the walls
   on both sides. I want walls that are clones of the originals. Not
-  identical but closer.'): `successors/tiles/stone-block-v2-sunburst.png`
+  identical but closer.'): `successors/tiles/stone-block-v2.png`
   (full-bleed grey beveled frame, centered inset slate panel at original
   proportion; v1's tan border/small inset rejected) and
-  `successors/tiles/brick-wall-v4-sunburst.png` (4 rows running bond, original grey,
+  `successors/tiles/brick-wall-v4.png` (4 rows running bond, original grey,
   moss in joints; v2 cobble blobs and v3 3-row pale rejected).
   Visible subagent `walls-clone-gen`, Sunburst via OpenRouter
   ($0.0452 + $0.0452 + $0.0462), palette anchored on each original,
