@@ -10,7 +10,7 @@ OUT=os.path.dirname(os.path.abspath(__file__))
 # FLIP CONVENTION (Director): "flip"/"rotate" the card = rotate the WHOLE card 180 degrees
 # (opposing-player view), by toggling FLIP below and rerunning. Never simulate a flip by
 # tweaking individual elements. Flip back by setting FLIP=False and rerunning.
-FLIP=True
+FLIP=False  # Director 2026-12-25: rotate cards back upright to compare numerals like-for-like with the originals
 TILES='../monsters/gen-trials/tiles/'
 TILES2='../monsters/gen-trials/tiles2/'
 MON='../monsters/gen-trials/'
