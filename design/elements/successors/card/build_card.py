@@ -87,7 +87,8 @@ def boxes(face,top=True):
     for i,key in enumerate(ORDER):
         x=(30+i*74) if top else (104+i*74); y=26 if top else 497; h=72 if top else 80  # measured original box rects
         iw,ih=ICON_SIZE[key]
-        s+=f'<div class="box" style="left:{x}px;top:{y}px;height:{h}px;{rot}"><img class="icon" style="width:{iw}px;height:{ih}px" src="{ICONS[key]}"><div class="num">{d["nums"][i]}</div></div>'
+        _imt='margin-top:-8px;' if key=='defense' else ''  # shield bumped up 2px (Director)
+        s+=f'<div class="box" style="left:{x}px;top:{y}px;height:{h}px;{rot}"><img class="icon" style="width:{iw}px;height:{ih}px;{_imt}" src="{ICONS[key]}"><div class="num">{d["nums"][i]}</div></div>'
     return s
 def fit(d):
     w0,h0=d['nat']; bw,bh=d['box']; sc=min(bw/w0,bh/h0); return round(w0*sc),round(h0*sc)
