@@ -99,7 +99,7 @@ def portrait(face):
     s+=f'<div class="heartwrap" style="left:320px;top:74px;transform:rotate(180deg)"><img src="{ICONS["health"]}"><span class="heartnum">{t["hp"]}</span></div>'
     s+=f'<img class="mon" style="left:{30+b.get("dx",0)}px;top:{490+b.get("dy",0)}px;width:{bw}px;height:{bh}px" src="{b["sprite"]}">'
     # hero-side heart: upright, overlapping portrait's top-right shoulder
-    s+=f'<div class="heartwrap" style="left:82px;top:490px"><img src="{ICONS["health"]}"><span class="heartnum">{b["hp"]}</span></div>'  # hero heart at original spot (right of bottom figure's head)
+    s+=f'<div class="heartwrap" style="left:18px;top:492px"><img src="{ICONS["health"]}"><span class="heartnum">{b["hp"]}</span></div>'  # hero heart DELIBERATELY left (Director): Troll/Chimera sprites leave their space at left, not at original heart spot
     def _mk(d): return ''.join(f'<span style="color:{c};margin-left:{0 if i==0 else 8}px">{v}</span>' for i,(v,c) in enumerate(d['markers']))  # per-stat colors; tight spacing matched to originals (stat starts ~21px apart, was 26-28px)
     s+=f'<div class="tilenum corner-nums" style="left:28px;top:566px">{_mk(b)}</div>'
     s+=f'<div class="tilenum corner-nums" style="left:337px;top:15px;transform:rotate(180deg);transform-origin:center">{_mk(t)}</div>'  # top markers: opponent frame is rotated 180, so 'drop away from monster' = UP here (Director correction)
@@ -136,8 +136,8 @@ def build(face):
 .box .num{{color:#fff;font-size:30px;margin-top:4px;line-height:1}}
 .mon{{position:absolute}}
 .hp{{position:absolute;font-size:11px}}
-.heartwrap{{position:absolute;width:35px;height:34px}}
-.heartwrap img{{width:35px;height:34px;display:block}}
+.heartwrap{{position:absolute;width:28px;height:27px}}  /* deliberate size for the left-side Troll/Chimera heart placement (Director) */
+.heartwrap img{{width:28px;height:27px;display:block}}
 .heartnum{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000,1px 1px #000,-1px -1px #000,1px -1px #000,-1px 1px #000}}
 .corner-nums{{letter-spacing:0}}  /* markers share .tilenum wholesale (size/outline/shadows) — Director */
 .tilenum{{position:absolute;font-size:12px;line-height:1;padding:1px 3px;margin:-1px -3px;background:rgba(20,12,6,.20);border-radius:3px;box-shadow:1px 1px 5px rgba(0,0,0,.55);text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000,1px 1px #000,-1px -1px #000,1px -1px #000,-1px 1px #000,2px 2px 0 rgba(0,0,0,.45)}}
