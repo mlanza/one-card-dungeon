@@ -8,7 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 from pathlib import Path
 import json
 
-BASE = Path("design/monsters/gen-trials")
+BASE = Path("design/dungeon/successors")
 IN_DIR = BASE / "tiles3"
 BRICK = BASE / "tiles" / "brick-wall-v4.png"
 OUT_LOG = Path("design/dungeon/process/brecolor")
