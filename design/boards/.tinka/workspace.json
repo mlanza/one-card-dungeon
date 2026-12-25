@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "id": "workspace-2323b9d1-fa2d-4822-a7b9-b8a29cc40be2",
-  "revision": 355,
+  "revision": 367,
   "createdAt": "2026-12-25T16:40:18.655Z",
-  "updatedAt": "2026-12-25T19:38:51.567Z",
+  "updatedAt": "2026-12-25T19:48:39.222Z",
   "resourceRoots": {
     "images": {
       "path": "../../../images"
@@ -84,6 +84,76 @@
             }
           ],
           "signature": "d7eeef1541b1cc430f539ae6bbe963212133fa4129cb45899a3f67023f3270f6"
+        }
+      }
+    },
+    {
+      "operationId": "28fd1cf1-aa17-49c2-a1e1-fce10e19d139",
+      "fingerprint": "9f68cce1532de8488fdace4a36f31263f1455eb9babe3cab1aa7bbe48ce70787",
+      "response": {
+        "revision": 356,
+        "result": {
+          "itemId": "shadow-demo"
+        }
+      }
+    },
+    {
+      "operationId": "3e4fb9ee-7e1f-459a-bed5-d6bb69cc953e",
+      "fingerprint": "108d6c30f0d90bb60be281e4085f249271a69378d16ddf057fa5ad8cffe15f08",
+      "response": {
+        "revision": 357,
+        "result": {
+          "itemId": "shadow-demo"
+        }
+      }
+    },
+    {
+      "operationId": "bef53d8c-c4be-4460-84a3-f90ae10e8c97",
+      "fingerprint": "b7867a210c4ed21b96e49b086a2fb41a8482dd69b20a6555899d5c7c50d27ecd",
+      "response": {
+        "revision": 358,
+        "result": {
+          "itemId": "shadow-demo"
+        }
+      }
+    },
+    {
+      "operationId": "53fb09dd-2cd5-4f99-8a6e-0610d0b192fe",
+      "fingerprint": "ce7000692729f0781529b0d847328b78a5c662b0930e44b833bcda63d99bacc3",
+      "response": {
+        "revision": 364,
+        "result": {
+          "itemId": "bfloor4-cracks"
+        }
+      }
+    },
+    {
+      "operationId": "15870075-710c-4bf5-9b76-cdda0490e486",
+      "fingerprint": "a0d181c1dcc9152af3250374037d71617ed4383243e3d10fd6afc8cd90dfe117",
+      "response": {
+        "revision": 365,
+        "result": {
+          "itemId": "bfloor4-cracks"
+        }
+      }
+    },
+    {
+      "operationId": "c151111f-2fb0-407a-a22f-58052eb8d70a",
+      "fingerprint": "25715443c28902ca02e1fe726d204bc46cb4a8222bb776dd4bb935f155f0ad75",
+      "response": {
+        "revision": 366,
+        "result": {
+          "itemId": "bfloor4-cracks"
+        }
+      }
+    },
+    {
+      "operationId": "181f65f0-0d49-4ae0-b0d2-90ca64f81338",
+      "fingerprint": "be3cf6d4de6a3413d6de5cc8d54b0a33a2868c2566ae99528bf1acb9a0706c43",
+      "response": {
+        "revision": 367,
+        "result": {
+          "itemId": "bfloor2-sample2"
         }
       }
     }

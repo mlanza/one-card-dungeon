@@ -5,7 +5,7 @@
   "title": "Dungeon tiles",
   "description": "The 5x5 dungeon tile variants: plain A, stone-block, stairs, plain B, brick wall. Originals as muse, successors to the right, 16-bit retro style; plain successors need several crack variants. All art must stay cohesive with the other boards.",
   "createdAt": "2026-12-25T16:48:59.974Z",
-  "updatedAt": "2026-12-25T19:38:51.567Z",
+  "updatedAt": "2026-12-25T19:47:58.185Z",
   "placements": [
     {
       "x": 40,
@@ -623,6 +623,54 @@
       },
       "id": "placement-c715d874-ac27-461e-9666-7596a7386d01",
       "itemId": "bfloor2-sample3"
+    },
+    {
+      "x": 40,
+      "y": 6940,
+      "width": 260,
+      "height": 290,
+      "z": 43,
+      "presentation": {
+        "mode": "panel"
+      },
+      "id": "placement-b6a29746-cc34-4503-ae01-cb20cce2d4f4",
+      "itemId": "bfloor4-cracks"
+    },
+    {
+      "x": 380,
+      "y": 6940,
+      "width": 260,
+      "height": 290,
+      "z": 44,
+      "presentation": {
+        "mode": "panel"
+      },
+      "id": "placement-1befac20-d629-43ae-8e6e-4d6283e71ea8",
+      "itemId": "bfloor4-mold"
+    },
+    {
+      "x": 720,
+      "y": 6940,
+      "width": 260,
+      "height": 290,
+      "z": 45,
+      "presentation": {
+        "mode": "panel"
+      },
+      "id": "placement-0371d2fd-464e-468b-aef4-7d460f17f144",
+      "itemId": "bfloor4-dots"
+    },
+    {
+      "x": 1060,
+      "y": 6940,
+      "width": 260,
+      "height": 290,
+      "z": 46,
+      "presentation": {
+        "mode": "panel"
+      },
+      "id": "placement-2a9086f6-ecc6-44ce-87ff-a428ba7b439b",
+      "itemId": "bfloor4-chalk"
     }
   ],
   "reviewOrder": [
@@ -657,7 +705,11 @@
     "placement-b0f84c67-531e-4147-af83-5425a1deb457",
     "placement-4cbecfb9-80f9-4e8d-8e65-b5c7d598437e",
     "placement-437579c3-a841-4988-a3fe-f59aa06e8a43",
-    "placement-c715d874-ac27-461e-9666-7596a7386d01"
+    "placement-c715d874-ac27-461e-9666-7596a7386d01",
+    "placement-b6a29746-cc34-4503-ae01-cb20cce2d4f4",
+    "placement-1befac20-d629-43ae-8e6e-4d6283e71ea8",
+    "placement-0371d2fd-464e-468b-aef4-7d460f17f144",
+    "placement-2a9086f6-ecc6-44ce-87ff-a428ba7b439b"
   ],
   "rounds": [],
   "decorations": [
@@ -732,20 +784,20 @@
       "type": "region",
       "color": "palette:slate",
       "id": "area-b-floor-samples",
-      "text": "B-side floors — NEW grey/black mold direction. Top row: round 1 (Director chose Sample 2 family). Bottom row: round 2 variations — mold as spots, prominent cracks, dot smatterings, not busy.",
+      "text": "B-side floors — NEW grey/black mold direction. Row 1: round 1 samples. Row 2: round 2 (Sample 2 variations, spots). Row 3: round 4 emphasis set — cracks / mold / dots / chalk prioritized per tile (Director direction: a set of 3-4 tiles varying emphasis). Round 3 amalgam was rejected (too sparse) and is not on the board.",
       "x": -40,
       "y": 5960,
       "width": 1400,
-      "height": 1020,
+      "height": 1420,
       "z": 36
     }
   ],
   "changed": {
-    "at": "2026-12-25T19:38:51.567Z",
+    "at": "2026-12-25T19:47:58.186Z",
     "what": [
       "added",
       "drawings"
     ],
-    "sum": "1:66238abc83d7d3ee"
+    "sum": "1:29d43a0dbce5d637"
   }
 }

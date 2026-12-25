@@ -1,0 +1,33 @@
+{
+  "id": "bfloor4-chalk",
+  "title": "B floor set — CHALK first",
+  "description": "Emphasis set tile 4 of 4. White chalky weathered patches prominent but odd/localized (top-left along crack, bottom-right); moderate cracks; small mold spots in cracks; sparse dots.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/gen-trials/tiles3/bfloor4-chalk-sunburst.png"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "Emphasis-set tile ready for Director inspection.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T19:47:58.185Z",
+  "updatedAt": "2026-12-25T19:47:58.185Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T19:47:58.186Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:7cf6d6656bb99f1f"
+  }
+}
