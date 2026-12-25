@@ -5,7 +5,7 @@
   "title": "Card",
   "description": "Original card faces (muse) and the CSS/HTML replacement assembly. Replacement is built from successor parts + Press Start 2P fonts at 431x600; adjust via successors/card/build_card.py before any PNG is rendered.",
   "createdAt": "2026-12-25T18:17:24.484Z",
-  "updatedAt": "2026-12-25T19:12:13.254Z",
+  "updatedAt": "2026-12-25T22:19:56.874Z",
   "placements": [
     {
       "x": 40,
@@ -94,6 +94,40 @@
       },
       "id": "placement-16945a60-5025-4c3e-bdc6-ff2f43155142",
       "itemId": "compare-numerals-b"
+    },
+    {
+      "x": 40,
+      "y": 2100,
+      "width": 459,
+      "height": 654,
+      "z": 9,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 431,
+          "height": 600
+        },
+        "paper": "#000000"
+      },
+      "id": "placement-50652951-a8d9-410c-a0dc-e39247e25b74",
+      "itemId": "card-png-a"
+    },
+    {
+      "x": 559,
+      "y": 2100,
+      "width": 459,
+      "height": 654,
+      "z": 10,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 431,
+          "height": 600
+        },
+        "paper": "#000000"
+      },
+      "id": "placement-53b883d0-5d5c-45e7-9ec7-b95060d151ba",
+      "itemId": "card-png-b"
     }
   ],
   "reviewOrder": [
@@ -102,7 +136,9 @@
     "placement-9a68df59-8ff5-4168-9cf5-881f116c9908",
     "placement-c8d0fe1f-64cf-41a6-b749-6e7fc21cd682",
     "placement-c7e1b6db-368c-42c3-9b7c-d572e6fa662d",
-    "placement-16945a60-5025-4c3e-bdc6-ff2f43155142"
+    "placement-16945a60-5025-4c3e-bdc6-ff2f43155142",
+    "placement-50652951-a8d9-410c-a0dc-e39247e25b74",
+    "placement-53b883d0-5d5c-45e7-9ec7-b95060d151ba"
   ],
   "rounds": [],
   "decorations": [
@@ -130,10 +166,10 @@
     }
   ],
   "changed": {
-    "at": "2026-12-25T19:12:13.254Z",
+    "at": "2026-12-25T22:19:56.874Z",
     "what": [
       "added"
     ],
-    "sum": "1:0af91dc671a80b07"
+    "sum": "1:11c4bad06b183e16"
   }
 }

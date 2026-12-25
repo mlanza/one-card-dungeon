@@ -41,15 +41,16 @@ FACES={
  # Level markers next to each monster (Director): exactly 3 per monster — Tier n reads n, n+4, n+8.
  # Bottom (hero) colors Y/P/R per stat; top markers are opponent-read (W/G/B) and rendered rotated 180.
  'a':{ # top monster = Tier1 beholder (spider slot) stats spd5 atk4 def4 rng3 hp2; bottom = Tier3 cave troll, hero nums as printed
-   'top':{'sprite':MON+'beholder-sunburst-sprite.png','nat':(56,62),'box':(80,80),'dx':-15,'hp':2,'nums':[5,4,4,3],'markers':[('1','#cfcfcf'),('5','#4caf50'),('9','#3fa7d6')]},
-   'bottom':{'sprite':MON+'cavetroll-sunburst-sprite.png','nat':(64,64),'box':(72,72),'xoff':16,'heartx':18,'hp':5,'nums':[3,7,7,2],'markers':[('3','#e8c832'),('7','#e06ab0'),('11','#e03a2f')]},
+   'top':{'sprite':MON+'beholder-sunburst-sprite.png','nat':(56,62),'box':(80,80),'dx':-5,'top':29,'hp':2,'nums':[5,4,4,3],'markers':[('1','#cfcfcf'),('5','#4caf50'),('9','#3fa7d6')]},  # display box centered on original spider figure bbox (349,44,55x50)
+   'bottom':{'sprite':MON+'cavetroll-sunburst-sprite.png','nat':(64,64),'box':(72,72),'dx':-5,'dy':3,'hp':5,'nums':[3,7,7,2],'markers':[('3','#e8c832'),('7','#e06ab0'),('11','#e03a2f')]},  # centered on original troll bbox (31,497,61x65)
  },
  'b':{
-   'top':{'sprite':MON+'gpt-image-2.6-sunburst-sprite.png','nat':(56,62),'box':(70,84),'dx':-20,'hp':3,'nums':[4,5,4,4],'markers':[('2','#cfcfcf'),('6','#4caf50'),('10','#3fa7d6')]},
-   'bottom':{'sprite':MON+'chimera-sunburst-sprite.png','nat':(72,60),'box':(90,75),'margin':20,'xoff':8,'dx':-17,'dy':5,'hp':5,'nums':[5,5,5,5],'markers':[('4','#e8c832'),('8','#e06ab0'),('12','#e03a2f')]},
+   'top':{'sprite':MON+'gpt-image-2.6-sunburst-sprite.png','nat':(56,62),'box':(70,84),'dx':-5,'top':30,'hp':3,'nums':[4,5,4,4],'markers':[('2','#cfcfcf'),('6','#4caf50'),('10','#3fa7d6')]},  # centered on original skeleton bbox (351,44,53x50)
+   'bottom':{'sprite':MON+'chimera-sunburst-sprite.png','nat':(72,60),'box':(90,75),'dx':-15,'dy':2,'hp':5,'nums':[5,5,5,5],'markers':[('4','#e8c832'),('8','#e06ab0'),('12','#e03a2f')]},  # centered on original dragon bbox (29,496,63x66)
  },
 }
 ICONS={'speed':ICO+'speed-sunburst.png','attack':ICO+'attack-sunburst.png','defense':ICO+'defense-sunburst.png','range':ICO+'range-sunburst-v2.png','health':ICO+'health-sunburst.png'}
+ICON_SIZE={'speed':(53,40),'attack':(47,39),'defense':(42,43),'range':(50,36),'health':(35,34)}  # original icon crop sizes (originals/README) — pixel-aligned swap
 ORDER=['speed','attack','defense','range']  # upright reading order of ability boxes
 # tile-edge numerals: (row, col, x, y, value, color, rot180). Tile/value/color/rotation MEASURED from the originals
 # (colour-cluster bboxes, .work/numerals/); positions then SNAPPED to one consistent inset relative to the tile
@@ -84,22 +85,23 @@ def boxes(face,top=True):
     d=FACES[face]['top' if top else 'bottom']; rot='transform:rotate(180deg);' if top else ''
     s=''
     for i,key in enumerate(ORDER):
-        x=(38+i*74) if top else (105+i*74); y=20 if top else 496
-        s+=f'<div class="box" style="left:{x}px;top:{y}px;{rot}"><img class="icon" src="{ICONS[key]}"><div class="num">{d["nums"][i]}</div></div>'
+        x=(30+i*74) if top else (104+i*74); y=26 if top else 497; h=72 if top else 80  # measured original box rects
+        iw,ih=ICON_SIZE[key]
+        s+=f'<div class="box" style="left:{x}px;top:{y}px;height:{h}px;{rot}"><img class="icon" style="width:{iw}px;height:{ih}px" src="{ICONS[key]}"><div class="num">{d["nums"][i]}</div></div>'
     return s
 def fit(d):
     w0,h0=d['nat']; bw,bh=d['box']; sc=min(bw/w0,bh/h0); return round(w0*sc),round(h0*sc)
 def portrait(face):
     t=FACES[face]['top']; b=FACES[face]['bottom']
     tw,th=fit(t); bw,bh=fit(b)
-    s=f'<img class="mon" style="left:{431-14-tw+t.get("dx",0)}px;top:22px;width:{tw}px;height:{th}px;transform:rotate(180deg)" src="{t["sprite"]}">'
-    # monster-side heart: rotated 180 (opposing player), tucked below-left of portrait
-    s+=f'<div class="heartwrap" style="left:{431-14-tw-20+0}px;top:{22+th-24}px;transform:rotate(180deg)"><img src="{ICONS["health"]}"><span class="heartnum">{t["hp"]}</span></div>'
+    s=f'<img class="mon" style="left:{431-14-tw+t.get("dx",0)}px;top:{t.get("top",22)}px;width:{tw}px;height:{th}px;transform:rotate(180deg)" src="{t["sprite"]}">'
+    # monster-side heart: rotated 180 (opposing player), at original heart spot left/below top figure
+    s+=f'<div class="heartwrap" style="left:320px;top:74px;transform:rotate(180deg)"><img src="{ICONS["health"]}"><span class="heartnum">{t["hp"]}</span></div>'
     s+=f'<img class="mon" style="left:{30+b.get("dx",0)}px;top:{490+b.get("dy",0)}px;width:{bw}px;height:{bh}px" src="{b["sprite"]}">'
     # hero-side heart: upright, overlapping portrait's top-right shoulder
-    s+=f'<div class="heartwrap" style="left:18px;top:492px"><img src="{ICONS["health"]}"><span class="heartnum">{b["hp"]}</span></div>'
+    s+=f'<div class="heartwrap" style="left:82px;top:490px"><img src="{ICONS["health"]}"><span class="heartnum">{b["hp"]}</span></div>'  # hero heart at original spot (right of bottom figure's head)
     def _mk(d): return ''.join(f'<span style="color:{c};margin-left:{0 if i==0 else 8}px">{v}</span>' for i,(v,c) in enumerate(d['markers']))  # per-stat colors; tight spacing matched to originals (stat starts ~21px apart, was 26-28px)
-    s+=f'<div class="tilenum corner-nums" style="left:21px;top:566px">{_mk(b)}</div>'
+    s+=f'<div class="tilenum corner-nums" style="left:28px;top:566px">{_mk(b)}</div>'
     s+=f'<div class="tilenum corner-nums" style="left:337px;top:15px;transform:rotate(180deg);transform-origin:center">{_mk(t)}</div>'  # top markers: opponent frame is rotated 180, so 'drop away from monster' = UP here (Director correction)
     return s
 def numerals(face):
@@ -130,12 +132,12 @@ def build(face):
 .tile{{position:absolute;width:74px;height:74px}}
 .shadow{{position:absolute;width:74px;height:74px}}
 .box{{position:absolute;width:64px;height:72px;background:#050505;border:2px solid rgba(170,170,185,0.22);border-radius:8px;text-align:center}}
-.box .icon{{width:58px;height:44px;object-fit:contain;margin-top:-10px}}
-.box .num{{color:#fff;font-size:30px;margin-top:2px;line-height:1}}
+.box .icon{{object-fit:contain;margin-top:-6px}}
+.box .num{{color:#fff;font-size:30px;margin-top:4px;line-height:1}}
 .mon{{position:absolute}}
 .hp{{position:absolute;font-size:11px}}
-.heartwrap{{position:absolute;width:28px;height:27px}}
-.heartwrap img{{width:28px;height:27px;display:block}}
+.heartwrap{{position:absolute;width:35px;height:34px}}
+.heartwrap img{{width:35px;height:34px;display:block}}
 .heartnum{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000,1px 1px #000,-1px -1px #000,1px -1px #000,-1px 1px #000}}
 .corner-nums{{letter-spacing:0}}  /* markers share .tilenum wholesale (size/outline/shadows) — Director */
 .tilenum{{position:absolute;font-size:12px;line-height:1;padding:1px 3px;margin:-1px -3px;background:rgba(20,12,6,.20);border-radius:3px;box-shadow:1px 1px 5px rgba(0,0,0,.55);text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000,1px 1px #000,-1px -1px #000,1px -1px #000,-1px 1px #000,2px 2px 0 rgba(0,0,0,.45)}}
