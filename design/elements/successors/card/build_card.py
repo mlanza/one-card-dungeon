@@ -45,16 +45,19 @@ FACES={
 }
 ICONS={'speed':ICO+'speed-sunburst.png','attack':ICO+'attack-sunburst.png','defense':ICO+'defense-sunburst.png','range':ICO+'range-sunburst-v2.png','health':ICO+'health-sunburst.png'}
 ORDER=['speed','attack','defense','range']  # upright reading order of ability boxes
-# tile-edge numerals: (row, col, x, y, value, color, rot180) — MEASURED from the originals (colour-cluster bboxes, .work/numerals/).
-# Rule (Director): a number always sits at its owner's UPPER LEFT corner, with a little margin (insets ~6-13px).
-# TL entries = hero's upper-left, upright. BR entries = opponent's upper-left seen from hero side: rotated 180,
-# value as the opponent reads it (hero-view \'6\' = opponent-read 9, hero-view \'9\' = 6, hero-view T/OT/Ƨ = 1/10/2).
+# tile-edge numerals: (row, col, x, y, value, color, rot180). Tile/value/color/rotation MEASURED from the originals
+# (colour-cluster bboxes, .work/numerals/); positions then SNAPPED to one consistent inset relative to the tile
+# itself (Director): every TL numeral at (8,8); every BR numeral inset 8 from right/bottom (x=54 single / 42 double
+# at 12px font, y=55). Rule: a number always sits at its owner's UPPER LEFT corner, with a little margin.
+# TL = hero's upper-left, upright. BR = opponent's upper-left seen from hero side: rotated 180, value as the
+# opponent reads it (hero-view \'6\' = opponent-read 9, hero-view \'9\' = 6, hero-view T/OT/Ƨ = 1/10/2).
 RED,PINK,YEL,BLU,GRN,WHT='#e03a2f','#e06ab0','#e8c832','#3fa7d6','#4caf50','#cfcfcf'
+TL8=(8,8); BR1=(54,55); BR2=(42,55)
 NUMERALS={
- 'a':[(1,2,8,8,'11',RED,0),(1,4,8,8,'11',RED,0),(2,3,6,8,'7',PINK,0),(2,5,6,8,'3',YEL,0),(3,5,7,7,'11',RED,0),(4,5,6,9,'7',PINK,0),
-      (1,1,56,56,'5',GRN,1),(1,3,54,56,'9',BLU,1),(2,1,56,56,'9',BLU,1),(3,1,55,54,'1',WHT,1),(3,3,54,55,'9',BLU,1),(4,1,55,57,'5',GRN,1),(5,2,54,58,'1',WHT,1),(5,4,54,60,'5',GRN,1),(5,5,52,60,'9',BLU,1)],
- 'b':[(1,2,11,12,'4',YEL,0),(1,4,13,12,'8',PINK,0),(2,1,10,10,'12',RED,0),(2,3,8,9,'12',RED,0),(4,1,10,9,'12',RED,0),(5,2,11,14,'8',PINK,0),
-      (1,5,54,54,'6',GRN,1),(2,5,46,56,'10',BLU,1),(4,3,43,57,'10',BLU,1),(4,4,51,58,'6',GRN,1),(4,5,54,55,'2',WHT,1),(5,1,47,59,'10',BLU,1),(5,3,53,59,'2',WHT,1),(5,4,51,57,'6',GRN,1)],
+ 'a':[(1,2,*TL8,'11',RED,0),(1,4,*TL8,'11',RED,0),(2,3,*TL8,'7',PINK,0),(2,5,*TL8,'3',YEL,0),(3,5,*TL8,'11',RED,0),(4,5,*TL8,'7',PINK,0),
+      (1,1,*BR1,'5',GRN,1),(1,3,*BR1,'9',BLU,1),(2,1,*BR1,'9',BLU,1),(3,1,*BR1,'1',WHT,1),(3,3,*BR1,'9',BLU,1),(4,1,*BR1,'5',GRN,1),(5,2,*BR1,'1',WHT,1),(5,4,*BR1,'5',GRN,1),(5,5,*BR1,'9',BLU,1)],
+ 'b':[(1,2,*TL8,'4',YEL,0),(1,4,*TL8,'8',PINK,0),(2,1,*TL8,'12',RED,0),(2,3,*TL8,'12',RED,0),(4,1,*TL8,'12',RED,0),(5,2,*TL8,'8',PINK,0),
+      (1,5,*BR1,'6',GRN,1),(2,5,*BR2,'10',BLU,1),(4,3,*BR2,'10',BLU,1),(4,4,*BR1,'6',GRN,1),(4,5,*BR1,'2',WHT,1),(5,1,*BR2,'10',BLU,1),(5,3,*BR1,'2',WHT,1),(5,4,*BR1,'6',GRN,1)],
 }
 # --- BUILD -------------------------------------------------------------------
 def shadow_imgs(grid):
@@ -126,7 +129,7 @@ def build(face):
 .heartwrap img{{width:28px;height:27px;display:block}}
 .heartnum{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000,1px 1px #000,-1px -1px #000,1px -1px #000,-1px 1px #000}}
 .corner-nums{{position:absolute;font-size:10px;letter-spacing:2px}}
-.tilenum{{position:absolute;font-size:12px;padding:1px 3px;margin:-1px -3px;background:rgba(20,12,6,.20);border-radius:3px;box-shadow:1px 1px 5px rgba(0,0,0,.55);text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000,1px 1px #000,-1px -1px #000,1px -1px #000,-1px 1px #000,2px 2px 0 rgba(0,0,0,.45)}}
+.tilenum{{position:absolute;font-size:12px;line-height:1;padding:1px 3px;margin:-1px -3px;background:rgba(20,12,6,.20);border-radius:3px;box-shadow:1px 1px 5px rgba(0,0,0,.55);text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000,1px 1px #000,-1px -1px #000,1px -1px #000,-1px 1px #000,2px 2px 0 rgba(0,0,0,.45)}}
 </style><div class="card">
 {tiles}{shadow_imgs(grid)}{boxes(face,True)}{boxes(face,False)}{portrait(face)}{numerals(face)}
 </div>'''
