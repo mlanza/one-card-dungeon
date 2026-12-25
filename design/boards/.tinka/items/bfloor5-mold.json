@@ -1,0 +1,33 @@
+{
+  "id": "bfloor5-mold",
+  "title": "B floor retry — MOLD spots, layered",
+  "description": "Retry set tile 2. Mold spots prioritized and VISIBLE in cracks/edges (round-4 mold 'lacks layers... no mold or moss'); layered light-to-dark composition from the Plain A v3 good example; moderate cracks; localized dots.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/gen-trials/tiles3/bfloor5-mold-sunburst.png"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "Retry tile from good example ready for Director inspection.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T19:56:06.119Z",
+  "updatedAt": "2026-12-25T19:56:06.119Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T19:56:06.119Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:c4e47ce22d4971fa"
+  }
+}
