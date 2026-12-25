@@ -82,7 +82,7 @@ unless the Director explicitly agrees to change them:
 
 - TODO [#B] Identify the card’s elements and isolate reference images of
   them from the originals — monsters, attributes and dungeon tiles done
-  (see `design/elements/originals/`); dice faces and sceptre remain. The
+  (see `.design/{monsters,attributes,dungeon}/originals/`); dice faces and sceptre remain. The
   originals are a muse, an inspiration: there is no reason to separate
   out the original’s layers or trace/redraw from it. Proportions of the
   original layout are still measured as the target the final assembly
@@ -94,8 +94,7 @@ unless the Director explicitly agrees to change them:
   431×600 source coordinates (grid 370×370 at origin (30,112); column
   seams exactly 74 apart, first row seams exactly 74, game cells 74×74;
   drawn lower rows drift ≤4px — evidence in
-  `design/elements/originals/README.md` and `tiles/grid-overlay.png` on
-  the Dungeon tiles board). Everything must fit within the single tile,
+  `.design/dungeon/README.md` and `.design/dungeon/originals/grid-overlay.png`). Everything must fit within the single tile,
   and designed tiles carry **no numbers** — numerals are the font layer
   Consistency is maintained by authoring every part fresh under these
   tokens (16-bit retro pixel style), not by dissecting the original
@@ -152,7 +151,7 @@ their instructions. Expect each role to be amended from what this work teaches.
 - **[[Hat/Visual Designer]]** `@visualdesigner` — owns this effort’s core:
   flat composition for the web, the card’s layout and proportions, and the
   cohesion of the element set. Skills: [[Composing Flat Graphics with HTML, CSS, and SVG]],
-  [[Inspecting Visual Work with Playwright Screenshots]], [[Presenting Work on Tinka Boards]],
+  [[Inspecting Visual Work with Playwright Screenshots]],
   plus [[Producing Cohesive Images]] — the skill this project exists to define
 - **[[Hat/Motion Designer]]** `@motiondesigner` — not central to static
   image replacement, but this is a board game for online play, so its
@@ -213,52 +212,50 @@ the Director at each boundary.
   nearest step, finish it against its Definition of Done, then advance.
   Context resets hand off through the queue and these docs — a reset renews
   capacity, never authority
-- Reviewing graphics work happens on boards: present elements and assembled
-  cards through [[Presenting Work on Tinka Boards]] so the Director judges
-  rendered work with links and pictures, and comments land where the work is
+- Reviewing graphics work happens in `.design/`: elements and assembled
+  cards are presented as in-repo PNG/HTML files (black-ground wrappers for
+  sprites) so the Director judges the actual files that ship
 
-## How this work is managed (Tinka + hats)
+## How this work is managed (.design/ + hats)
 
 Set up before Phase 0 begins; this section is the process record the
 [[Hat/Factory Designer]] refines from real work here.
 
-- **Tinka board manages the visible work; this file remains the authoritative
-  queue.** Board `image-replacement` (“Image Replacement”, in
-  `design/boards/`) is the hub: it holds the phase plan, the original A/B
-  sides as canonical references, this document, and the still-open /
-  decided lists. Each element kind lives on its own child board nested
-  under the hub — Monsters, Attributes, Dungeon tiles (dice/sceptre
-  later) — and every child board shows both original card sides at its
-  top as muse reference (the same items referenced, never duplicated). If the board
-  and this file ever disagree, this file wins and the board is corrected to
-  match — never keep two queues. Start or return to boards with
-  `node tinka/app/cli.mjs start --config tinka/local/config.json` every time;
-  the printed URL/port is this instance’s current address, not a durable
-  identity to hard-code elsewhere
-- **Gitignore contract:** `tinka/app/` (replaceable, recreatable by
-  `node tinka/setup.mjs`) and `tinka/local/` (machine-local config/logs) stay
-  ignored — in both the root `.gitignore` and `tinka/.gitignore`. Durable
-  board material in `design/boards/` travels with Git, including
-  `.state/notes.json`. Verify with `git check-ignore` / `git status` after
-  any ignore change, rather than assuming a dot-folder is ignored
+- **`.design/` holds the visible work; this file remains the authoritative
+  queue.** All design material lives in `.design/`, organized by area —
+  `monsters/`, `attributes/`, `dungeon/` — each with `originals/` (crops
+  from the original cards, the muse), `successors/` (fresh authored work,
+  raws kept as provenance), and a `README.md` with provenance (source
+  coordinates, generation notes, costs). The card assembly
+  (`build_card.py`, generated faces) lives in `.design/dungeon/card/`;
+  its exported PNGs sync to the live game images in `images/`. If this
+  file and an area README ever disagree, this file wins and the README
+  is corrected to match — never keep two queues. (Tinka boards were used
+  to manage this work and were retired 2026-12-25 at the Director's
+  direction — "we are not keeping the tinka boards"; the board files
+  were removed, recoverable from git history.)
+- **Gitignore contract:** `.design/` travels with Git in full (including
+  raws). Only verification/scratch artifacts (`.work/`) stay ignored.
+  Verify with `git check-ignore` / `git status` after any ignore change,
+  rather than assuming a dot-folder is ignored
 - **Hats:** [[Hat/Factory Designer]] owns refining this process — capture
   lessons here first, propose promotions to Notes only through
   [[Knowledge Gardener]] with the Director’s direction. [[Hat/Producer]] owns
   the queue, batch boundaries, and returning work for inspection. Specialist
   hats ([[Hat/Visual Designer]] etc.) make the work
-- **Element areas on the board (Phase 0 in progress):** individual images are
-  isolated from the originals into `design/elements/originals/` as muse
+- **Element areas in `.design/` (Phase 0 in progress):** individual images are
+  isolated from the originals into `.design/<area>/originals/` as muse
   references — not layers separated out for tracing (provenance
-  and source coordinates in its README; originals untouched) and placed on
-  their child boards — **Monsters** (the 4 figures in toughness
+  and source coordinates in each area's README; originals untouched) —
+  **Monsters** (the 4 figures in toughness
   order: spider HP2, skeleton HP3, troll HP5, dragon HP5 — full stats in
-  `design/elements/originals/README.md`) and **Attributes** (health =
+  `.design/monsters/README.md`) and **Attributes** (health =
   heart, range = bow, defense = shield, attack = sword, speed = boots)
   and **Dungeon tiles** (plain A cracked tan, stone-block, stairs, plain B
   cracked dark, brick wall — plain successors will need several crack
   variants, as crack patterns differ per tile on the originals).
-  To the right of each original sits a reserved successor slot aligned by
-  difficulty tier; authored successor options will be added there. Monster
+  Each original has its successor slot aligned by difficulty tier in the
+  matching `successors/` folder. Monster
   successors need **not** be identical things — each tier may be a different
   creature altogether; what they must carry is the tier's place in the
   ladder, steadily tougher in accord with the stats. All successors use
@@ -274,14 +271,13 @@ Set up before Phase 0 begins; this section is the process record the
   (alpha/size/palette) and Director acceptance. Sunburst/GPT Image
   outperformed Nano Banana on a first lizard-man trial (framing,
   transparency); process: frozen style tokens, same references every
-  call, anchor chaining from accepted sprites, drift audit on the hub
+  call, anchor chaining from accepted sprites, drift audit across `.design/`
 - **Subagents (Producer’s call, not a default):** warranted only when an
   isolated context, parallelism, or a specialist focus earns its overhead —
   e.g. auditing one element kind against the originals while another is
   authored, or independent screenshot verification. Sequential setup and
-  shared-context decisions stay with the lead. Any worker who puts work on a
-  board hands back its Tinka link; links are passed on, never replaced with
-  file paths
+  shared-context decisions stay with the lead. Any worker hands back
+  the files it made or changed, in `.design/`
 
 ## Open questions to settle as Phase 0 proceeds
 
@@ -297,11 +293,11 @@ Set up before Phase 0 begins; this section is the process record the
 ## Card flip convention (Director)
 
 - **Flip / rotate = rotate the whole card 180°** (opposing-player view).
-  It is a single toggle (`FLIP`) in `successors/card/build_card.py`:
+  It is a single toggle (`FLIP`) in `.design/dungeon/card/build_card.py`:
   set it, rerun the generator, done — and flip back the same way. Never
   simulate a flip by tweaking individual elements. The CSS replacement
   currently sits flipped (FLIP on) so the opposing-player side can be
-  inspected; the originals on the Card board stay upright as reference.
+  inspected; the originals stay upright as reference.
 
 ## Consistency process (learned here — proposed for [[Producing Cohesive Images]])
 
@@ -329,8 +325,8 @@ How cohesion is actually maintained in this project, in layers:
    and flames so they cannot wash to bone-white), report colour count
 6. **Judge on black, in sections:** originals row above, candidates row
    below aligned by tier column, stats under every image; transparent
-   PNGs shown through black HTML wrappers (Tinka panel viewport has a
-   fixed pale ground — paper colour does not reach it)
+   PNGs shown through black HTML wrappers (a pale viewer ground would
+   wash them out — paper colour does not reach it)
 7. **Acceptance and pruning:** the Director accepts one candidate per
    slot; losers are deleted (board items and files), the winner's raw is
    kept as provenance and the winner joins the anchor set. Hand-coding
@@ -338,11 +334,11 @@ How cohesion is actually maintained in this project, in layers:
    pipeline and QA, not final art
 8. **Provenance per take:** model/endpoint, prompt, references in order,
    seed where supported, usage/cost from the response, raw + final
-   paths, alpha/size/palette-count checks — in `successors/README.md`
+   paths, alpha/size/palette-count checks — in `.design/<area>/README.md`
 
 Proposed encoding into [[Producing Cohesive Images]]: items 4-8 above
 (visible-subagent contract, post-process spec with accent reservation,
-on-black HTML-wrapper presentation for Tinka panels, accept-and-prune
+on-black HTML-wrapper presentation, accept-and-prune
 protocol, mandatory margin/no-crop prompt clause, palette cap). The
 skill already covers mise en place, reference-based generation, and
 QA validation; it does not yet cover these enforcement details.
