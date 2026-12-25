@@ -73,3 +73,8 @@
   (band check: bottom darkness 115 vs mid 117). Layer test on Dungeon
   board compares: flat alone / shadow asset alone / flat+asset composite /
   flat+CSS gradient shadow / flat+CSS halftone dots.
+- Session resume 2026-12-25: prior pile saved as checkpoint `9a6a69d`
+  (pushed). Owed [[Hat/Visual Designer]] note posted (Python hand-drawing
+  = prototyping only; Sunburst preferred). `nt post` is broken in this
+  install — `post.ps1` pipes through a missing `nt blocks` command;
+  workaround: `... | nt parse | deno run --allow-all nt.d/note.js update <page>`.
