@@ -126,7 +126,7 @@ def build(face):
 .heartwrap img{{width:28px;height:27px;display:block}}
 .heartnum{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000,1px 1px #000,-1px -1px #000,1px -1px #000,-1px 1px #000}}
 .corner-nums{{position:absolute;font-size:10px;letter-spacing:2px}}
-.tilenum{{position:absolute;font-size:10px;padding:1px 3px;margin:-1px -3px;background:rgba(20,12,6,.38);border-radius:3px;box-shadow:1px 1px 0 rgba(0,0,0,.45);text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000,1px 1px #000,-1px -1px #000,1px -1px #000,-1px 1px #000,2px 2px 0 rgba(0,0,0,.45)}}
+.tilenum{{position:absolute;font-size:10px;padding:1px 3px;margin:-1px -3px;background:rgba(20,12,6,.20);border-radius:3px;box-shadow:1px 1px 5px rgba(0,0,0,.55);text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000,1px 1px #000,-1px -1px #000,1px -1px #000,-1px 1px #000,2px 2px 0 rgba(0,0,0,.45)}}
 </style><div class="card">
 {tiles}{shadow_imgs(grid)}{boxes(face,True)}{boxes(face,False)}{portrait(face)}{numerals(face)}
 </div>'''
