@@ -6,7 +6,7 @@ Short edge = bottom-left half, tapering out (rotate for other corners;
 flip horizontally for the other half of an edge)."""
 import os
 from PIL import Image
-OUT=os.path.join(os.path.dirname(__file__),'tiles','shadows'); os.makedirs(OUT,exist_ok=True)
+OUT=os.path.join(os.path.dirname(__file__),'shadows'); os.makedirs(OUT,exist_ok=True)
 BAYER=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]]
 def intensity(d):
     if d<=2: return 1.0
@@ -35,9 +35,9 @@ def make(kind):
     return im
 edge=make('edge'); corner=make('corner'); short=make('short')
 # demo composites: edge rotated onto plain-a successor; corner onto cobblestone; short onto plain-b
-base='design/elements/successors/monsters/gen-trials/tiles/'
+base=os.path.join(os.path.dirname(os.path.abspath(__file__)),'tiles')+'/'
 demo=Image.new('RGBA',(74*3+16,74),(30,30,30,255))
 pa=Image.open(base+'plain-a-sunburst.png').convert('RGBA'); demo.alpha_composite(pa,(0,0)); demo.alpha_composite(edge,(74,0))
-cob=Image.open('design/elements/successors/monsters/gen-trials/tiles2/cobblestone-sunburst.png').convert('RGBA'); demo.alpha_composite(cob,(148,0)); demo.alpha_composite(corner,(148,0))
-demo.convert('RGB').resize((demo.width*3,demo.height*3),Image.NEAREST).save('.work/shadow-demo.png')
+cob=Image.open(base+'plain-b-sunburst.png').convert('RGBA'); demo.alpha_composite(cob,(148,0)); demo.alpha_composite(corner,(148,0))
+os.makedirs('.work',exist_ok=True); demo.convert('RGB').resize((demo.width*3,demo.height*3),Image.NEAREST).save('.work/shadow-demo.png')
 print('demo saved (plain-a, plain-a+edge, cobble+corner)')

@@ -11,12 +11,12 @@ OUT=os.path.dirname(os.path.abspath(__file__))
 # (opposing-player view), by toggling FLIP below and rerunning. Never simulate a flip by
 # tweaking individual elements. Flip back by setting FLIP=False and rerunning.
 FLIP=False  # Director 2026-12-25: rotate cards back upright to compare numerals like-for-like with the originals
-TILES='../monsters/gen-trials/tiles/'
-TILES2='../monsters/gen-trials/tiles2/'
-TILES3='../monsters/gen-trials/tiles3/'
-MON='../monsters/gen-trials/'
-ICO='../monsters/gen-trials/attrs/'
-SHADOW='../tiles/shadows/edge-shadow-v2.png'
+TILES='../successors/tiles/'
+TILES2='../successors/tiles2/'
+TILES3='../successors/tiles3/'
+MON='../../monsters/successors/'
+ICO='../../attributes/successors/'
+SHADOW='../successors/shadows/edge-shadow-v2.png'
 # --- LAYOUT DATA -------------------------------------------------------------
 # grid[variant]: plain-a, stone, stairs, plain-b, brick
 GRIDS={
