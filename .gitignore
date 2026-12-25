@@ -3,5 +3,4 @@
 # Design sources live in design/ and travel with Git.
 # (Tinka boards were retired 2026-12-25 at the Director's direction.)
 
-# Verification / scratch artifacts (see Preserving Your Work)
-.work/
+# No scratch folder: anything key is collected into design/ (see design/README.md).

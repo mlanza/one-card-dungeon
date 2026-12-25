@@ -235,7 +235,8 @@ Set up before Phase 0 begins; this section is the process record the
   direction — "we are not keeping the tinka boards"; the board files
   were removed, recoverable from git history.)
 - **Gitignore contract:** `design/` travels with Git in full (including
-  raws). Only verification/scratch artifacts (`.work/`) stay ignored.
+  raws and the `process/` generation records). There is no scratch folder:
+  anything key is collected into `design/` (see `design/README.md`).
   Verify with `git check-ignore` / `git status` after any ignore change,
   rather than assuming a dot-folder is ignored
 - **Hats:** [[Hat/Factory Designer]] owns refining this process — capture

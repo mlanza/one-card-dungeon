@@ -1,0 +1,13 @@
+{
+ "prompt": "16-bit pixel art dungeon floor tile, top-down view, filling the entire square frame edge to edge: plain cracked stone floor tile only, single flat surface, freshly drawn at the same rough pixel scale as the references. COLOUR FAMILY: follow reference 1 ONLY for its mid-grey weathered stone value and texture (cool medium grey, roughly #6a6e6d stone with lighter and darker grey facets). Do NOT darken toward charcoal or black, do NOT use the original brown palette. Absolutely NO brown, tan, beige or sandy colours anywhere. OVERALL CHARACTER - NOT BUSY, comic-shorthand: marks at points only, clean stone between them, like drawing some bricks on a house, not all the bricks. Most of the tile stays calm, clean plain mid-grey stone. Every texture element is LOCALIZED, never spread evenly or uniformly over the whole tile. MOLD GENERAL RULE: dull mossy/sage green, irregular and mottled, never neon, never a uniform flat fill. Total mold this set stays between reference 1 (too faint) and reference 2 (far too dense) - closer to reference 1, with clearly visible spots. EVEN FLAT LIGHTING across the whole tile, uniform and shadowless: no cast shadows, no vignette, no beveled shading, no highlight modelling. No inset raised block, no stairs steps, no numbers, no text, no symbols, no objects, no monsters, no walls, no border frame. VARIANT 'dots first' - DOT/PITTING TEXTURE IS THE PRIORITY ELEMENT on this tile: invent a NEW moderate crack layout, DIFFERENT from both references and the other tiles: two medium branching cracks in separate halves joined by one short connecting crack. Cracks clearly dark and readable but subordinate to the dots. DOT TEXTURE CONCENTRATED AND LOCALIZED, NOT UNIFORM: dense clusters of tiny grey pits/speckles (slightly darker and slightly lighter grey only, not green) concentrated in 2-3 distinct areas only (e.g. a patch near the top-left, a patch near the bottom-right, a smaller patch mid-right), with completely CLEAN plain stone everywhere else - absolutely no uniform speckle spread over the whole tile (reference 1's dots were too uniform; do the opposite). MOLD SUBORDINATE AND TINY: only tiny green specks inside a few cracks (well under 1% of the surface), no mold patches, no edge mold. NO chalk, or at most a trace of pale weathering in one tiny spot - prefer none.",
+ "refs": [
+  "design/dungeon/successors/tiles3/bfloor2-sample2.png",
+  "design/dungeon/successors/tiles3/bfloor-sample2.png"
+ ],
+ "model": "openai/gpt-image-2.6-sunburst",
+ "size": "1024x1024",
+ "quality": "medium",
+ "output_format": "png",
+ "background": "opaque",
+ "n": 1
+}

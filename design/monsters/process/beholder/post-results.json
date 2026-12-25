@@ -1,0 +1,176 @@
+{
+ "raw": "design/monsters/successors/raw-beholder.png",
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGBA",
+ "raw_alpha_extrema": [
+  0,
+  254
+ ],
+ "trim_bbox": [
+  84,
+  164,
+  878,
+  806
+ ],
+ "trim_size": [
+  794,
+  642
+ ],
+ "fit_size": [
+  56,
+  45
+ ],
+ "canvas_size": [
+  56,
+  62
+ ],
+ "canvas_alpha_extrema": [
+  0,
+  254
+ ],
+ "refs": [
+  "design/monsters/successors/lizard-man-sprite.png",
+  "design/monsters/successors/chimera-sprite.png",
+  "design/monsters/originals/spider.png"
+ ],
+ "ref_kept_pixels": {
+  "design/monsters/successors/lizard-man-sprite.png": 1344,
+  "design/monsters/successors/chimera-sprite.png": 1665,
+  "design/monsters/originals/spider.png": 1526
+ },
+ "generated_resized_pixels": 1126,
+ "palette_total": 64,
+ "explicit_glow_added": [
+  [
+   246,
+   163,
+   20
+  ],
+  [
+   253,
+   188,
+   41
+  ]
+ ],
+ "glow_candidates_top": [
+  [
+   [
+    227,
+    131,
+    3
+   ],
+   1
+  ],
+  [
+   [
+    215,
+    129,
+    9
+   ],
+   1
+  ],
+  [
+   [
+    224,
+    129,
+    2
+   ],
+   1
+  ],
+  [
+   [
+    226,
+    131,
+    4
+   ],
+   1
+  ],
+  [
+   [
+    226,
+    135,
+    12
+   ],
+   1
+  ],
+  [
+   [
+    227,
+    140,
+    10
+   ],
+   1
+  ],
+  [
+   [
+    233,
+    134,
+    4
+   ],
+   1
+  ],
+  [
+   [
+    233,
+    140,
+    8
+   ],
+   1
+  ],
+  [
+   [
+    233,
+    143,
+    16
+   ],
+   1
+  ],
+  [
+   [
+    234,
+    140,
+    8
+   ],
+   1
+  ]
+ ],
+ "final": "design/monsters/successors/beholder-sprite.png",
+ "final_size": [
+  56,
+  62
+ ],
+ "final_alpha_extrema": [
+  0,
+  254
+ ],
+ "final_colours_used": 41,
+ "final_glow_colours": [
+  [
+   198,
+   127,
+   58
+  ],
+  [
+   230,
+   137,
+   9
+  ],
+  [
+   246,
+   163,
+   20
+  ],
+  [
+   253,
+   188,
+   41
+  ]
+ ],
+ "alpha_floor": 10,
+ "composite_4x": "design/monsters/process/beholder/final-on-black-4x.png",
+ "raw_composite_full": "design/monsters/process/beholder/raw1-on-black-full.png",
+ "raw_composite_thumb": "design/monsters/process/beholder/raw1-on-black-thumb.png"
+}

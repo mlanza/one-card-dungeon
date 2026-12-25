@@ -1,0 +1,15 @@
+{
+ "prompt": "16-bit pixel art game sprite of a chimera monster in slight profile facing left: tawny lion body horizontal with muscular legs and clawed paws, lion head forward with open mouth breathing a cone of fire to the left (its ranged attack), a goat head with curved horns rearing up from the middle of its back, and a serpent head rearing at the tail end with forked tongue. Match the reference sprites' pixel-art style, limited palette, dark outlines and two-tone shading. Full body fully inside the frame with empty margin on all sides \u2014 do not crop the head, tail, fire or feet. Plain transparent background, PNG with alpha channel. No text, no numbers, no other characters, no scenery.",
+ "refs": [
+  "design/monsters/successors/lizard-man-sprite.png",
+  "design/monsters/originals/dragon.png",
+  "design/monsters/originals/troll.png"
+ ],
+ "model": "openai/gpt-image-2.6-sunburst",
+ "size": "1280x1024",
+ "aspect_ratio": "5:4",
+ "quality": "medium",
+ "output_format": "png",
+ "background": "transparent",
+ "n": 1
+}

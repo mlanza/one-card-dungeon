@@ -1,0 +1,19 @@
+{
+ "tile": "stone-block",
+ "raw_path": "design/dungeon/successors/tiles/raw-stone-block-v2.png",
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "final_path": "design/dungeon/successors/tiles/stone-block-v2.png",
+ "final_size": [
+  74,
+  74
+ ],
+ "final_mode": "RGB",
+ "colour_count_final": 36,
+ "palette_count": 64,
+ "palette_source": "stone-block.png",
+ "sheet": "design/dungeon/process/walls2/stone-block-orig-vs-final-4x.png"
+}

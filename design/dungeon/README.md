@@ -74,7 +74,7 @@ originals are excluded by choosing clean representative cells.
 - Card numerals corrected (Director: floating numbers mispositioned,
   need shadow/outlining; numbers always hold the upper-left position
   with a little margin): all 29 numerals re-measured from the
-  originals by colour-cluster bbox (.work/numerals/). TL numerals
+  originals by colour-cluster bbox (`process/numerals/`). TL numerals
   upright at measured insets (~6-13px); BR numerals are the opposing
   player's upper-left — rendered rotated 180 with opponent-read
   values (hero-view 6 = 9, 9 = 6). `.tilenum` gained black outline +

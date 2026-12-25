@@ -1,0 +1,42 @@
+{
+ "variant": "stone-block",
+ "status": 200,
+ "model": "openai/gpt-image-2.6-sunburst",
+ "usage": {
+  "prompt_tokens": 144,
+  "completion_tokens": 1449,
+  "total_tokens": 1593,
+  "cost": 0.044265,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.044265,
+   "upstream_inference_prompt_cost": 0.000795,
+   "upstream_inference_completions_cost": 0.04347
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 1449
+  }
+ },
+ "cost": 0.044265,
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "opaque",
+  "n": 1
+ },
+ "prompt": "16-bit pixel art dungeon tile, top-down view, filling the entire square frame edge to edge with no border and no background visible around it: tan cracked stone tile with one large grey stone block inset in the centre, beveled edges. Match the reference tile's palette, pixel scale, outline and crack/shading style exactly \u2014 it must look like it belongs in the same tileset, freshly drawn. Absolutely no numbers, no letters, no symbols, no characters, no monsters, no objects on the tile.",
+ "ref": "design/dungeon/originals/stone-block.png",
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "raw_bytes": 868200,
+ "raw_path": "design/dungeon/successors/tiles/raw-stone-block.png"
+}

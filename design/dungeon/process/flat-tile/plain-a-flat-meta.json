@@ -1,0 +1,48 @@
+{
+ "attempt": "1",
+ "status": 200,
+ "model": "openai/gpt-image-2.6-sunburst",
+ "usage": {
+  "prompt_tokens": 231,
+  "completion_tokens": 1449,
+  "total_tokens": 1680,
+  "cost": 0.044775,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.044775,
+   "upstream_inference_prompt_cost": 0.001305,
+   "upstream_inference_completions_cost": 0.04347
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 1449
+  }
+ },
+ "cost": 0.044775,
+ "provider": null,
+ "generation_id": null,
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "opaque",
+  "n": 1
+ },
+ "prompt": "16-bit pixel art dungeon floor tile, top-down view, filling the entire square frame edge to edge: plain cracked tan stone, light sandy brown with dark crack lines only. EVEN FLAT LIGHTING across the whole tile, uniform and shadowless: absolutely no cast shadows, no dotted shadow bands, no darkened edges, no vignette, no gradient shading at any edge, no beveled shading, no highlight/shadow modelling. The first reference has a dotted shading band along its bottom edge - do NOT reproduce that band or any shading; take only its palette, crack style and pixel scale. Match the reference tiles' palette, crack style and pixel scale exactly, freshly drawn. No numbers, no text, no symbols, no objects, no monsters, no stairs.",
+ "refs": [
+  "design/dungeon/successors/tiles/plain-a.png",
+  "design/dungeon/originals/plain-a.png"
+ ],
+ "running_total_cost": 0.044775,
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "raw_bytes": 887729,
+ "raw_path": "design/dungeon/successors/tiles/raw-plain-a-flat.png"
+}

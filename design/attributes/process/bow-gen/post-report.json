@@ -1,0 +1,28 @@
+{
+ "raw": "design/attributes/successors/raw-range-v2.png",
+ "prev_bow": "design/attributes/successors/range.png",
+ "final": "design/attributes/successors/range-v2.png",
+ "raw_size": [
+  1024,
+  768
+ ],
+ "final_size": [
+  50,
+  36
+ ],
+ "mode": "RGBA",
+ "alpha_extrema": [
+  0,
+  254
+ ],
+ "opaque_colours": 36,
+ "colours_reopened": 36,
+ "palette_colours": 64,
+ "palette_source_pixels": {
+  "originals_attributes": 3614,
+  "prev_bow_x3": 657,
+  "raw_trimfit_x3": 831
+ },
+ "transparent_pixels_alpha0": 1523,
+ "semi_pixels_1_254": 277
+}

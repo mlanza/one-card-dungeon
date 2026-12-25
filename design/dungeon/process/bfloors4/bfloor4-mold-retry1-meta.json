@@ -1,0 +1,50 @@
+{
+ "attempt": "retry1",
+ "sample": "mold",
+ "label": "mold-spots-first",
+ "status": 200,
+ "model": "openai/gpt-image-2.6-sunburst",
+ "usage": {
+  "prompt_tokens": 748,
+  "completion_tokens": 1449,
+  "total_tokens": 2197,
+  "cost": 0.04736,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.04736,
+   "upstream_inference_prompt_cost": 0.00389,
+   "upstream_inference_completions_cost": 0.04347
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 1449
+  }
+ },
+ "cost": 0.04736,
+ "provider": null,
+ "generation_id": null,
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "opaque",
+  "n": 1
+ },
+ "prompt": "16-bit pixel art dungeon floor tile, top-down view, filling the entire square frame edge to edge: plain cracked stone floor tile only, single flat surface, freshly drawn at the same rough pixel scale as the references. COLOUR FAMILY: follow reference 1 ONLY for its mid-grey weathered stone value and texture (cool medium grey, roughly #6a6e6d stone with lighter and darker grey facets). Do NOT darken toward charcoal or black, do NOT use the original brown palette. Absolutely NO brown, tan, beige or sandy colours anywhere. OVERALL CHARACTER - NOT BUSY, comic-shorthand: marks at points only, clean stone between them, like drawing some bricks on a house, not all the bricks. Most of the tile stays calm, clean plain mid-grey stone. Every texture element is LOCALIZED, never spread evenly or uniformly over the whole tile. MOLD GENERAL RULE: dull mossy/sage green, irregular and mottled, never neon, never a uniform flat fill. Total mold this set stays between reference 1 (too faint) and reference 2 (far too dense) - closer to reference 1, with clearly visible spots. EVEN FLAT LIGHTING across the whole tile, uniform and shadowless: no cast shadows, no vignette, no beveled shading, no highlight modelling. No inset raised block, no stairs steps, no numbers, no text, no symbols, no objects, no monsters, no walls, no border frame. VARIANT 'mold spots first' - MOLD SPOTS ARE THE PRIORITY ELEMENT on this tile: invent a NEW moderate crack layout, DIFFERENT from both references and the other tiles: medium dark branching cracks, one sweeping diagonally across one half with two short offshoots, plus one short separate crack near a corner. Cracks clearly visible but not the boldest in the set. GREEN MOLD SPOTS CLEARLY VISIBLE BUT SPOTTY: irregular mottled dull moss-green spots, each several pixels wide with ragged borders, growing in the cracks at forks and along their length AND as small spots along one or two edges (e.g. bottom edge and one corner), roughly 2-4% of the surface total - clearly readable as green spots even when shrunk very small, but well under reference 2's dense coverage (reference 2 has mold smothering much of the tile; here most of the tile is clean grey stone, spots only, never merged into blankets or colonies). DOTS SUBORDINATE AND SPARSE: a few tiny grey pit/speckle dots in one or two small localized clusters only, not spread over the tile. NO chalk, no pale whitish patches anywhere on this tile. RETRY NOTE: the previous attempt's mold washed out to dull grey-green smudges that did not read as green at small size. Make the mold spots UNMISTAKABLY GREEN: saturated dull moss/olive green (clearly green, like #5a7038 to #6d7f3f, noticeably greener than the grey stone), each spot solid and readable at very small size, roughly 2-4% of the tile in discrete spots in the cracks and along one or two edges - still spots only, never blankets, never covering the tile.",
+ "refs": [
+  "design/dungeon/successors/tiles3/bfloor2-sample2.png",
+  "design/dungeon/successors/tiles3/bfloor-sample2.png"
+ ],
+ "running_total_cost": 0.23422500000000002,
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "raw_bytes": 882075,
+ "raw_path": "design/dungeon/successors/tiles3/raw-bfloor4-mold-retry1.png"
+}

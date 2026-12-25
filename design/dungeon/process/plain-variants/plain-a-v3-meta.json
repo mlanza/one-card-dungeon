@@ -1,0 +1,50 @@
+{
+ "variant": "v3",
+ "retry": false,
+ "status": 200,
+ "model": "openai/gpt-image-2.6-sunburst",
+ "usage": {
+  "prompt_tokens": 209,
+  "completion_tokens": 1449,
+  "total_tokens": 1658,
+  "cost": 0.04474,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.04474,
+   "upstream_inference_prompt_cost": 0.00127,
+   "upstream_inference_completions_cost": 0.04347
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 1449
+  }
+ },
+ "cost": 0.04474,
+ "provider": null,
+ "generation_id": null,
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "opaque",
+  "n": 1
+ },
+ "prompt": "16-bit pixel art dungeon floor tile, top-down view, filling the entire square frame edge to edge, plain cracked tan stone, light sandy brown with dark crack lines and subtle edge wear, matching the reference tiles' palette, pixel scale, outline treatment and shading exactly \u2014 same tileset, freshly drawn. Absolutely no numbers, no text, no symbols, no objects, no monsters, no stairs. Crack pattern: cracks concentrated along the right edge with one chip in the bottom-left corner.",
+ "refs": [
+  "design/dungeon/originals/plain-a.png",
+  "design/dungeon/successors/tiles/plain-a.png",
+  "design/dungeon/originals/stone-block.png"
+ ],
+ "running_total_cost": 0.08948,
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "raw_bytes": 1010606,
+ "raw_path": "design/dungeon/successors/tiles/raw-plain-a-v3.png"
+}

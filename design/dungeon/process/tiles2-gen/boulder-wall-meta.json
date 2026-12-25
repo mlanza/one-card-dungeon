@@ -1,0 +1,45 @@
+{
+ "slug": "boulder-wall",
+ "status": 200,
+ "model": "openai/gpt-image-2.6-sunburst",
+ "usage": {
+  "prompt_tokens": 168,
+  "completion_tokens": 1449,
+  "total_tokens": 1617,
+  "cost": 0.04446,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.04446,
+   "upstream_inference_prompt_cost": 0.00099,
+   "upstream_inference_completions_cost": 0.04347
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 1449
+  }
+ },
+ "cost": 0.04446,
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "opaque",
+  "n": 1
+ },
+ "prompt": "a wall made of one squarish boulder block, grey stone with a few dark cracks running across it, slightly rounded edges/corners, filling the square frame edge to edge. 16-bit pixel art, top-down game tile, limited palette, dark outlines, two-tone shading, matching the reference tile's rendering style, no numbers, no text, no symbols, no characters. One boulder block only, NOT brick courses or staggered bricks.",
+ "refs": [
+  "design/dungeon/originals/brick-wall.png",
+  "design/dungeon/successors/tiles/plain-a.png"
+ ],
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "raw_bytes": 870701,
+ "raw_path": "design/dungeon/successors/tiles2/raw-boulder-wall.png"
+}

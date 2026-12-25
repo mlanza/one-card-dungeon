@@ -1,0 +1,50 @@
+{
+ "attempt": "1",
+ "sample": "chalk",
+ "label": "chalk-first",
+ "status": 200,
+ "model": "openai/gpt-image-2.6-sunburst",
+ "usage": {
+  "prompt_tokens": 629,
+  "completion_tokens": 1449,
+  "total_tokens": 2078,
+  "cost": 0.046765,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.046765,
+   "upstream_inference_prompt_cost": 0.003295,
+   "upstream_inference_completions_cost": 0.04347
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 1449
+  }
+ },
+ "cost": 0.046765,
+ "provider": null,
+ "generation_id": null,
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "opaque",
+  "n": 1
+ },
+ "prompt": "16-bit pixel art dungeon floor tile, top-down view, filling the entire square frame edge to edge: plain cracked stone floor tile only, single flat surface, freshly drawn at the same rough pixel scale as the references. COLOUR FAMILY: follow reference 1 ONLY for its mid-grey weathered stone value and texture (cool medium grey, roughly #6a6e6d stone with lighter and darker grey facets). Do NOT darken toward charcoal or black, do NOT use the original brown palette. Absolutely NO brown, tan, beige or sandy colours anywhere. OVERALL CHARACTER - NOT BUSY, comic-shorthand: marks at points only, clean stone between them, like drawing some bricks on a house, not all the bricks. Most of the tile stays calm, clean plain mid-grey stone. Every texture element is LOCALIZED, never spread evenly or uniformly over the whole tile. MOLD GENERAL RULE: dull mossy/sage green, irregular and mottled, never neon, never a uniform flat fill. Total mold this set stays between reference 1 (too faint) and reference 2 (far too dense) - closer to reference 1, with clearly visible spots. EVEN FLAT LIGHTING across the whole tile, uniform and shadowless: no cast shadows, no vignette, no beveled shading, no highlight modelling. No inset raised block, no stairs steps, no numbers, no text, no symbols, no objects, no monsters, no walls, no border frame. VARIANT 'chalk first' - WHITE CHALKINESS IS THE PRIORITY ELEMENT on this tile: invent a NEW moderate crack layout, DIFFERENT from both references and the other tiles: medium dark branching cracks, one dominant bent zigzag crack plus two short side branches. Cracks clearly readable but subordinate to the chalk. CHALKY PATCHES PROMINENT BUT ODD AND LOCALIZED, NEVER BUSY: pale whitish-grey weathered chalky patches, visibly lighter and dusty/matte against the mid-grey stone, in one or two odd localized areas only (e.g. a chalky patch hugging one stretch of crack in one corner and a smaller chalky smudge near the opposite edge), roughly a few percent of the surface, ragged and irregular, never an all-over lightening, never white paint strokes, never busy or repeated everywhere; large areas of clean plain mid-grey stone remain. MOLD SUBORDINATE: small dull green spots nestled in the cracks (a few spots total, ~1-2% of surface), clearly green but small, no edge mold blankets. DOTS SUBORDINATE AND SPARSE: a few tiny grey pits/speckle dots in one small localized cluster only, clean stone elsewhere.",
+ "refs": [
+  "design/dungeon/successors/tiles3/bfloor2-sample2.png",
+  "design/dungeon/successors/tiles3/bfloor-sample2.png"
+ ],
+ "running_total_cost": 0.186865,
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "raw_bytes": 931270,
+ "raw_path": "design/dungeon/successors/tiles3/raw-bfloor4-chalk.png"
+}

@@ -1,0 +1,46 @@
+{
+ "1": {
+  "raw_path": "design/dungeon/successors/tiles3/raw-bfloor-sample1.png",
+  "final_path": "design/dungeon/successors/tiles3/bfloor-sample1.png",
+  "final_size": [
+   74,
+   74
+  ],
+  "colour_count_final": 41,
+  "palette_count": 64,
+  "mean_luminance": 59.38,
+  "greenish_share": 0.0263,
+  "brownish_share": 0.0,
+  "attempt": "retry1 (promoted to canonical raw-bfloor-sample1.png; attempt1 in design/dungeon/process/bfloors/raw-bfloor-sample1-attempt1.png)"
+ },
+ "2": {
+  "raw_path": "design/dungeon/successors/tiles3/raw-bfloor-sample2.png",
+  "final_path": "design/dungeon/successors/tiles3/bfloor-sample2.png",
+  "final_size": [
+   74,
+   74
+  ],
+  "colour_count_final": 28,
+  "palette_count": 64,
+  "mean_luminance": 100.64,
+  "greenish_share": 0.2065,
+  "brownish_share": 0.0,
+  "attempt": "1"
+ },
+ "3": {
+  "raw_path": "design/dungeon/successors/tiles3/raw-bfloor-sample3.png",
+  "final_path": "design/dungeon/successors/tiles3/bfloor-sample3.png",
+  "final_size": [
+   74,
+   74
+  ],
+  "colour_count_final": 28,
+  "palette_count": 64,
+  "mean_luminance": 31.48,
+  "greenish_share": 0.181,
+  "brownish_share": 0.0,
+  "attempt": "1"
+ },
+ "_palette_count": 64,
+ "_choice": {}
+}

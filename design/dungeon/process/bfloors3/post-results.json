@@ -1,0 +1,55 @@
+{
+ "1": {
+  "raw_path": "design/dungeon/successors/tiles3/raw-bfloor3-sample1.png",
+  "final_path": "design/dungeon/successors/tiles3/bfloor3-sample1.png",
+  "final_size": [
+   74,
+   74
+  ],
+  "colour_count_final": 55,
+  "palette_count": 64,
+  "attempt": "1",
+  "mean_luminance": 107.68,
+  "greenish_share": 0.0157,
+  "brownish_share": 0.0,
+  "pale_chalk_share": 0.0
+ },
+ "2": {
+  "raw_path": "design/dungeon/successors/tiles3/raw-bfloor3-sample2.png",
+  "final_path": "design/dungeon/successors/tiles3/bfloor3-sample2.png",
+  "final_size": [
+   74,
+   74
+  ],
+  "colour_count_final": 54,
+  "palette_count": 64,
+  "attempt": "1",
+  "mean_luminance": 108.39,
+  "greenish_share": 0.0192,
+  "brownish_share": 0.0,
+  "pale_chalk_share": 0.0
+ },
+ "3": {
+  "raw_path": "design/dungeon/successors/tiles3/raw-bfloor3-sample3.png",
+  "final_path": "design/dungeon/successors/tiles3/bfloor3-sample3.png",
+  "final_size": [
+   74,
+   74
+  ],
+  "colour_count_final": 48,
+  "palette_count": 64,
+  "attempt": "1",
+  "mean_luminance": 106.13,
+  "greenish_share": 0.0137,
+  "brownish_share": 0.0,
+  "pale_chalk_share": 0.0
+ },
+ "_anchor_round2_sample2": {
+  "mean_luminance": 109.95,
+  "greenish_share": 0.0086,
+  "brownish_share": 0.0,
+  "pale_chalk_share": 0.0
+ },
+ "_palette_count": 64,
+ "_choice": {}
+}

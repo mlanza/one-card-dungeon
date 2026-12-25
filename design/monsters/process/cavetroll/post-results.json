@@ -1,0 +1,83 @@
+{
+ "raw": "design/monsters/successors/raw-cavetroll.png",
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_alpha_extrema": [
+  0,
+  254
+ ],
+ "trim_bbox": [
+  0,
+  0,
+  1024,
+  1024
+ ],
+ "trim_size": [
+  1024,
+  1024
+ ],
+ "fit_size": [
+  64,
+  64
+ ],
+ "final": "design/monsters/successors/cavetroll-sprite.png",
+ "final_size": [
+  64,
+  64
+ ],
+ "final_alpha_extrema": [
+  0,
+  253
+ ],
+ "palette_size": 64,
+ "final_colours_used": 42,
+ "alpha_floor": 10,
+ "amber_explicit": [
+  [
+   251,
+   183,
+   1
+  ],
+  [
+   186,
+   107,
+   18
+  ]
+ ],
+ "amber_in_final": [
+  [
+   186,
+   107,
+   18
+  ],
+  [
+   190,
+   150,
+   114
+  ],
+  [
+   193,
+   104,
+   61
+  ],
+  [
+   198,
+   127,
+   58
+  ],
+  [
+   200,
+   135,
+   90
+  ],
+  [
+   251,
+   183,
+   1
+  ]
+ ],
+ "composite_4x": "design/monsters/process/cavetroll/final-on-black-4x.png",
+ "raw_thumb": "design/monsters/process/cavetroll/raw1-on-black-thumb.png"
+}

@@ -1,0 +1,19 @@
+{
+ "tile": "brick-wall-v4",
+ "raw_path": "design/dungeon/successors/tiles/raw-brick-wall-v4.png",
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "final_path": "design/dungeon/successors/tiles/brick-wall-v4.png",
+ "final_size": [
+  74,
+  74
+ ],
+ "final_mode": "RGB",
+ "colour_count_final": 50,
+ "palette_count": 64,
+ "palette_source": "brick-wall.png",
+ "sheet": "design/dungeon/process/walls2/brick-wall-v4-orig-vs-final-4x.png"
+}

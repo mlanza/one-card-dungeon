@@ -1,0 +1,14 @@
+{
+ "prompt": "16-bit pixel art game icon of a single wooden bow at rest, NOT drawn: tilted diagonally about 45 degrees with the top tip at the upper-left and the bottom tip at the lower-right, limbs curving away toward the upper-right, string a straight slack line connecting the two tips (no V pull, no arrow, no hand, no archer), warm brown wood with a wrapped grip and pale horn tips, single item centered on a fully transparent background, limited palette, dark outlines, two-tone shading, matching the reference sprites' style, no text, no numbers, no other objects. IMPORTANT pose correction: the second reference image shows a rejected bow that is vertical and pulled/drawn in a V shape \u2014 do NOT copy its pose or orientation; use it only for colour palette cohesion. The FIRST reference shows the correct orientation and undrawn rest pose to match in angle (diagonal, upper tip top-left, lower tip bottom-right, limb bulging toward top-right, straight diagonal string), but draw a FRESH bow design, not a trace or clone of it.",
+ "refs": [
+  "design/attributes/originals/bow.png",
+  "design/attributes/successors/range.png",
+  "design/monsters/successors/lizard-man-sprite.png"
+ ],
+ "model": "openai/gpt-image-2.6-sunburst",
+ "size": "1024x768",
+ "quality": "medium",
+ "output_format": "png",
+ "background": "transparent",
+ "n": 1
+}

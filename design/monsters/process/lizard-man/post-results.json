@@ -1,0 +1,44 @@
+{
+ "gemini-nano-banana-3": {
+  "raw_size": [
+   895,
+   1120
+  ],
+  "raw_alpha": [
+   0,
+   255
+  ],
+  "sprite_size": [
+   56,
+   62
+  ],
+  "alpha_after": [
+   0,
+   255
+  ],
+  "palette_colors_used": 102,
+  "out": "design/monsters/successors/gemini-nano-banana-3-sprite.png",
+  "composite": "design/monsters/process/lizard-man/gen-gemini-nano-banana-3-on-black.png"
+ },
+ "lizard-man": {
+  "raw_size": [
+   768,
+   960
+  ],
+  "raw_alpha": [
+   0,
+   254
+  ],
+  "sprite_size": [
+   56,
+   62
+  ],
+  "alpha_after": [
+   0,
+   254
+  ],
+  "palette_colors_used": 211,
+  "out": "design/monsters/successors/lizard-man-sprite.png",
+  "composite": "design/monsters/process/lizard-man/gen-gpt-image-2.6-on-black.png"
+ }
+}

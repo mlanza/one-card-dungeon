@@ -1,0 +1,50 @@
+{
+ "attempt": "1",
+ "sample": "chalk",
+ "label": "chalk-mold-edge",
+ "status": 200,
+ "model": "openai/gpt-image-2.6-sunburst",
+ "usage": {
+  "prompt_tokens": 903,
+  "completion_tokens": 1449,
+  "total_tokens": 2352,
+  "cost": 0.048135,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.048135,
+   "upstream_inference_prompt_cost": 0.004665,
+   "upstream_inference_completions_cost": 0.04347
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 1449
+  }
+ },
+ "cost": 0.048135,
+ "provider": null,
+ "generation_id": null,
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "opaque",
+  "n": 1
+ },
+ "prompt": "16-bit pixel art dungeon floor tile, top-down view: plain stone floor tile only, single flat surface, freshly drawn at the same rough pixel scale as reference 1. REFERENCES: reference 1 (bfloor5-mold) is the COMPOSITION AND COLOUR FAMILY template - its layered grey composition: light upper-right, dark toward the bottom, broad irregular light/dark value patches, moderate cracks, calm stone, not busy. Keep that layered composition clearly. COLOUR FAMILY: mid-grey weathered stone like reference 1 (cool medium grey base, wide value range from pale grey upper-right down to deep grey at the bottom). Absolutely NO brown, tan, beige or sandy colours anywhere. TILE EDGE TREATMENT - CRITICAL, apply exactly as in reference 2 (plain-b), to the outer perimeter of this tile: the tile is a STANDALONE SQUARE SLAB with LIGHTLY ROUNDED CORNERS (corner radius about 5-7% of tile width) and its own DEFINED EDGES visible all around: a PALE HIGHLIGHT RIM/BEVEL (one or two pixels wide, clearly lighter than the stone) running along the RIGHT inner edge and the BOTTOM inner edge, and DARKER SHADING along the TOP inner edge and the LEFT inner edge. The extreme corners outside the rounded corners are very dark. The slab fills almost the whole frame but must read as one square tile-object with these edges against both dark and light neighbours - this edge rim must survive at very small tile size, do NOT fade it into the stone, do NOT let cracks or mold break the rim at the right/bottom edges. Take ONLY this edge treatment from reference 2: do NOT copy its brown/tan palette and do NOT copy its crack pattern. CRACKS MODERATE: one or two main branching dark cracks with a few forks, clearly readable, large calm stone between them, never a dense network. SPECKLING/DOTS LOCALIZED ONLY: pit/speckle dots concentrated in 2-3 areas only, never uniform speckle over the whole tile. MOLD INCREASED - CLEARLY VISIBLE, SPOTTY NOT BLANKET: much more mold than reference 1 (reference 1 has too little): numerous discrete irregular mottled dull moss-green patches (clearly green, roughly #5a7038 to #6d7f3f, never neon, never a grey-green wash, never a uniform fill), each patch several pixels wide with ragged borders, sitting in the cracks at forks and along their length AND as separate spots along the tile edges/corners (inside the edge rim, not covering it). Patches must remain SEPARATE spots with clean grey stone between them - spotty, never merged into a blanket, colony or all-over green wash. Most of the tile remains layered grey stone. NOT BUSY overall - comic shorthand, odd patching, clean calm stone between marks. No inset raised block, no stairs steps, no numbers, no text, no symbols, no objects, no monsters, no walls, no border frame other than the tile edge treatment described. VARIANT 'CHALK': white chalky patches are the priority element: pale whitish-grey dusty chalky patches, visibly lighter and matte against the stone, in one or two odd localized areas only (e.g. a chalky patch hugging one stretch of crack in one corner and a smaller chalky smudge near the opposite edge), ragged and irregular, a few percent of the surface, never an all-over lightening, never white paint strokes. Invent a NEW moderate crack layout different from all references and the other tiles: one dominant bent zigzag crack plus two short side branches. MOLD VISIBLE AND INCREASED: discrete dull green spots several pixels wide nestled in cracks and a few along edges - roughly 4-6% of the surface, spotty only. DOTS SUBORDINATE AND SPARSE: a few tiny grey pits in one small localized cluster only, clean stone elsewhere.",
+ "refs": [
+  "design/dungeon/successors/tiles3/bfloor5-mold.png",
+  "design/dungeon/originals/plain-b.png"
+ ],
+ "running_total_cost": 0.24017,
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "raw_bytes": 869058,
+ "raw_path": "design/dungeon/successors/tiles3/raw-bfloor6-chalk.png"
+}

@@ -1,0 +1,39 @@
+{
+ "raw": "design/monsters/successors/raw-chimera.png",
+ "raw_size": [
+  1280,
+  1024
+ ],
+ "raw_alpha_extrema": [
+  0,
+  254
+ ],
+ "trim_bbox": [
+  21,
+  91,
+  1220,
+  898
+ ],
+ "trim_size": [
+  1199,
+  807
+ ],
+ "fit_size": [
+  72,
+  48
+ ],
+ "final": "design/monsters/successors/chimera-sprite.png",
+ "final_size": [
+  72,
+  60
+ ],
+ "final_alpha_extrema": [
+  0,
+  254
+ ],
+ "palette64_size": 64,
+ "final_colours_used": 37,
+ "alpha_floor": 10,
+ "composite_4x": "design/monsters/process/chimera/final-on-black-4x.png",
+ "raw_thumb": "design/monsters/process/chimera/raw1-on-black-thumb.png"
+}

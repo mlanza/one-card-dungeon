@@ -1,0 +1,16 @@
+{
+ "prompt": "16-bit pixel art game sprite of a MASSIVE cave troll monster filling the whole frame edge to edge, squeezed into the picture: hunched three-quarter profile facing left, huge sloping shoulders, low forward-thrust head with heavy brow, glowing amber eyes glaring at the viewer, snarling mouth with fangs, cracked grey-brown stone-hide skin with moss in the cracks, enormous long arms \u2014 one knuckle fist hanging low and threatening, the other raised overhead clutching a big boulder, wide planted legs with clawed feet, ragged loincloth. It must feel too big for its frame and genuinely threatening. Match the reference sprites' pixel-art style, limited palette, dark outlines and two-tone shading. Plain transparent background, PNG with alpha channel. No text, no numbers, no other characters, no scenery.",
+ "refs": [
+  "design/monsters/successors/lizard-man-sprite.png",
+  "design/monsters/successors/chimera-sprite.png",
+  "design/monsters/successors/beholder-sprite.png",
+  "design/monsters/originals/troll.png"
+ ],
+ "model": "openai/gpt-image-2.6-sunburst",
+ "size": "1024x1024",
+ "aspect_ratio": "1:1",
+ "quality": "medium",
+ "output_format": "png",
+ "background": "transparent",
+ "n": 1
+}
