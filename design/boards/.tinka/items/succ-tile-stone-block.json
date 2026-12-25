@@ -1,14 +1,14 @@
 {
   "id": "succ-tile-stone-block",
-  "title": "Stone-block successor (Sunburst)",
-  "description": "Successor stone-block tile, exact 74x74, no numbers. Note: generated inset block is smaller with thicker tan border than the original — flagged for Director iteration.",
+  "title": "Stone-block successor v2 — closer clone (Sunburst)",
+  "description": "Closer clone of the original stone-block (Director: walls were too far drifted). Full-bleed grey-blue beveled frame, centered inset slate panel at original proportion, fresh cracks. Sunburst via visible subagent walls-clone-gen, palette anchored on original, exact 74x74.",
   "build": {
     "state": "review",
     "message": "Successor tile ready for inspection."
   },
   "schemaVersion": 2,
   "createdAt": "2026-12-25T16:46:15.321Z",
-  "updatedAt": "2026-12-25T17:48:55.350Z",
+  "updatedAt": "2026-12-25T19:02:52.031Z",
   "revisions": [],
   "review": {
     "note": "",
@@ -19,15 +19,15 @@
     "kind": "image",
     "resource": {
       "rootId": "elements",
-      "path": "successors/monsters/gen-trials/tiles/stone-block-sunburst.png"
+      "path": "successors/monsters/gen-trials/tiles/stone-block-v2-sunburst.png"
     }
   },
   "changed": {
-    "at": "2026-12-25T17:48:55.350Z",
+    "at": "2026-12-25T19:02:52.031Z",
     "what": [
       "renamed",
       "edited"
     ],
-    "sum": "1:4e70266836a0ab07"
+    "sum": "1:00f64a0b9acde6ac"
   }
 }

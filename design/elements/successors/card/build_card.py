@@ -30,7 +30,7 @@ GRIDS={
       ["plain-a","plain-a","plain-a","plain-a","plain-a"],
       ["plain-a","plain-a","plain-a","plain-a","plain-a"]],
 }
-TILEIMG={'plain-a':TILES+'plain-a-sunburst.png','stone':TILES+'stone-block-sunburst.png','stairs':TILES+'stairs-sunburst.png','plain-b':TILES+'plain-b-sunburst.png','brick':TILES+'brick-wall-v2-sunburst.png'}
+TILEIMG={'plain-a':TILES+'plain-a-sunburst.png','stone':TILES+'stone-block-v2-sunburst.png','stairs':TILES+'stairs-sunburst.png','plain-b':TILES+'plain-b-sunburst.png','brick':TILES+'brick-wall-v4-sunburst.png'}  # walls: closer clones of originals (Director), not identical
 RAISED={'stone','brick'}
 PLAIN_VARIANTS=[TILES+'plain-a-sunburst.png',TILES+'plain-a-v2-sunburst.png',TILES+'plain-a-v3-sunburst.png']  # (r+c)%3 rotation: orthogonal neighbours always differ
 FACES={

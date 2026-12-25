@@ -99,3 +99,13 @@
   player's upper-left — rendered rotated 180 with opponent-read
   values (hero-view 6 = 9, 9 = 6). `.tilenum` gained black outline +
   drop shadow. B r5c4 green is 6 (was mis-transcribed as 2).
+- Walls replaced with closer clones (Director: 'I don't like the walls
+  on both sides. I want walls that are clones of the originals. Not
+  identical but closer.'): `stone-block-v2-sunburst.png` (full-bleed
+  grey beveled frame, centered inset slate panel at original
+  proportion; v1's tan border/small inset rejected) and
+  `brick-wall-v4-sunburst.png` (4 rows running bond, original grey,
+  moss in joints; v2 cobble blobs and v3 3-row pale rejected).
+  Visible subagent `walls-clone-gen`, Sunburst via OpenRouter
+  ($0.0452 + $0.0452 + $0.0462), palette anchored on each original,
+  exact 74x74. Wired into build_card TILEIMG both faces.
