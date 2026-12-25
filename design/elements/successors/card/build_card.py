@@ -84,11 +84,13 @@ def shadow_imgs(grid):
 def boxes(face,top=True):
     d=FACES[face]['top' if top else 'bottom']; rot='transform:rotate(180deg);' if top else ''
     s=''
+    # Original box rects measured by border-line projection: w68, pitch ~76; top y27 h69, bottom y502 h70.
+    # (Was w64/pitch74 — box 4 drifted ~6px on a swap; Director pixel-perfect requirement.)
+    xs=[30,106,182,258] if top else [101,177,254,330]; y=27 if top else 502; h=69 if top else 70; nt=38 if top else 31
     for i,key in enumerate(ORDER):
-        x=(30+i*74) if top else (104+i*74); y=26 if top else 497; h=72 if top else 80  # measured original box rects
-        iw,ih=ICON_SIZE[key]
+        x=xs[i]; iw,ih=ICON_SIZE[key]
         _imt='margin-top:-8px;' if key=='defense' else ''  # shield bumped up 2px (Director)
-        s+=f'<div class="box" style="left:{x}px;top:{y}px;height:{h}px;{rot}"><img class="icon" style="width:{iw}px;height:{ih}px;{_imt}" src="{ICONS[key]}"><div class="num">{d["nums"][i]}</div></div>'
+        s+=f'<div class="box" style="left:{x}px;top:{y}px;height:{h}px;{rot}"><img class="icon" style="width:{iw}px;height:{ih}px;{_imt}" src="{ICONS[key]}"><div class="num" style="top:{nt}px">{d["nums"][i]}</div></div>'
     return s
 def fit(d):
     w0,h0=d['nat']; bw,bh=d['box']; sc=min(bw/w0,bh/h0); return round(w0*sc),round(h0*sc)
@@ -132,9 +134,9 @@ def build(face):
 .card{{position:relative;width:431px;height:600px;background:#000;overflow:hidden;{'transform:rotate(180deg);' if FLIP else ''}font-family:'Press Start 2P',monospace}}
 .tile{{position:absolute;width:74px;height:74px}}
 .shadow{{position:absolute;width:74px;height:74px}}
-.box{{position:absolute;width:64px;height:72px;background:#050505;border:2px solid rgba(170,170,185,0.22);border-radius:8px;text-align:center}}
+.box{{position:absolute;width:68px;height:70px;background:#050505;border:2px solid rgba(170,170,185,0.22);border-radius:8px;text-align:center}}
 .box .icon{{object-fit:contain;margin-top:-6px}}
-.box .num{{position:absolute;left:0;right:0;top:36px;color:#fff;font-size:30px;line-height:1}}  /* fixed numeral line for every box (shield icon is tallest; flow pushed its numeral down) */
+.box .num{{position:absolute;left:0;right:0;color:#fff;font-size:30px;line-height:1}}  /* fixed numeral line per box (inline top: original glyph line rel 33 bottom / rel 4 rotated-top) */
 .mon{{position:absolute}}
 .hp{{position:absolute;font-size:11px}}
 .heartwrap{{position:absolute;width:28px;height:27px}}  /* deliberate size for the left-side Troll/Chimera heart placement (Director) */

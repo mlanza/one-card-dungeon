@@ -1,6 +1,6 @@
 {
   "id": "orig-a-side",
-  "title": "Original A-side (431×600)",
+  "title": "Original A-side-orig (431×600)",
   "description": "Canonical reference. Stays untouched until a replacement is accepted.",
   "content": {
     "kind": "image",
@@ -11,7 +11,7 @@
   },
   "schemaVersion": 2,
   "createdAt": "2026-12-25T16:40:25.814Z",
-  "updatedAt": "2026-12-25T16:40:25.814Z",
+  "updatedAt": "2026-12-25T22:33:05.947Z",
   "revisions": [],
   "review": {
     "note": "",
@@ -24,10 +24,10 @@
     "updatedAt": 0
   },
   "changed": {
-    "at": "2026-12-25T16:40:25.814Z",
+    "at": "2026-12-25T22:33:05.947Z",
     "what": [
-      "added"
+      "renamed"
     ],
-    "sum": "1:d5dabe420ea222e0"
+    "sum": "1:5badcc9fb1789beb"
   }
 }
