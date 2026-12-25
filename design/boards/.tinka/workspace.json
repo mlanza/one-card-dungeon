@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "id": "workspace-2323b9d1-fa2d-4822-a7b9-b8a29cc40be2",
-  "revision": 347,
+  "revision": 351,
   "createdAt": "2026-12-25T16:40:18.655Z",
-  "updatedAt": "2026-12-25T19:12:13.254Z",
+  "updatedAt": "2026-12-25T19:26:59.335Z",
   "resourceRoots": {
     "images": {
       "path": "../../../images"

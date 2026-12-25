@@ -5,7 +5,7 @@
   "title": "Dungeon tiles",
   "description": "The 5x5 dungeon tile variants: plain A, stone-block, stairs, plain B, brick wall. Originals as muse, successors to the right, 16-bit retro style; plain successors need several crack variants. All art must stay cohesive with the other boards.",
   "createdAt": "2026-12-25T16:48:59.974Z",
-  "updatedAt": "2026-12-25T18:48:30.872Z",
+  "updatedAt": "2026-12-25T19:26:59.335Z",
   "placements": [
     {
       "x": 40,
@@ -551,6 +551,42 @@
       "id": "placement-14a97b52-e1d0-4839-abfb-da26cd68bd22",
       "itemId": "dots-coarse-sparse",
       "deletedAt": "2026-12-25T18:48:28.630Z"
+    },
+    {
+      "x": 40,
+      "y": 6100,
+      "width": 260,
+      "height": 290,
+      "z": 37,
+      "presentation": {
+        "mode": "panel"
+      },
+      "id": "placement-730deb92-e4f1-499e-b4d8-dda78870050c",
+      "itemId": "bfloor-sample1"
+    },
+    {
+      "x": 380,
+      "y": 6100,
+      "width": 260,
+      "height": 290,
+      "z": 38,
+      "presentation": {
+        "mode": "panel"
+      },
+      "id": "placement-135dcfc7-5103-4e7d-823c-2f96c7e1e24f",
+      "itemId": "bfloor-sample2"
+    },
+    {
+      "x": 720,
+      "y": 6100,
+      "width": 260,
+      "height": 290,
+      "z": 39,
+      "presentation": {
+        "mode": "panel"
+      },
+      "id": "placement-b0f84c67-531e-4147-af83-5425a1deb457",
+      "itemId": "bfloor-sample3"
     }
   ],
   "reviewOrder": [
@@ -579,7 +615,10 @@
     "placement-6146ec8e-68a2-47ee-ab44-93b3e0a50178",
     "placement-d22f1bc3-cda7-43f0-8b06-e74ba2f69247",
     "placement-7a9567b9-bf19-4eaf-9204-576158ff2031",
-    "placement-1b8e32e6-e961-4059-bb6e-93202038bad8"
+    "placement-1b8e32e6-e961-4059-bb6e-93202038bad8",
+    "placement-730deb92-e4f1-499e-b4d8-dda78870050c",
+    "placement-135dcfc7-5103-4e7d-823c-2f96c7e1e24f",
+    "placement-b0f84c67-531e-4147-af83-5425a1deb457"
   ],
   "rounds": [],
   "decorations": [
@@ -649,15 +688,25 @@
       "width": 1400,
       "height": 900,
       "z": 33
+    },
+    {
+      "type": "region",
+      "color": "palette:slate",
+      "id": "area-b-floor-samples",
+      "text": "B-side floors — NEW grey/black mold direction: 3 samples for Director to choose a basis (not the original palette)",
+      "x": -40,
+      "y": 5960,
+      "width": 1400,
+      "height": 520,
+      "z": 36
     }
   ],
   "changed": {
-    "at": "2026-12-25T18:48:30.873Z",
+    "at": "2026-12-25T19:26:59.335Z",
     "what": [
-      "drawings",
-      "removed",
-      "added"
+      "added",
+      "drawings"
     ],
-    "sum": "1:c0253552f7f2af4d"
+    "sum": "1:26dc9c29872c2703"
   }
 }

@@ -1,0 +1,33 @@
+{
+  "id": "bfloor-sample1",
+  "title": "B floor sample 1 — charcoal, mold in cracks",
+  "description": "Sample 1 (subtle): dark charcoal-grey cracked stone, green mold confined to crack lines, faint edge darkening. Director brief: B floors more grey/blackish, texture, green mold in cracks + along edges — NOT the original palette. Sunburst via visible subagent b-floor-samples.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/gen-trials/tiles3/bfloor-sample1-sunburst.png"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "Sample ready for Director choice of basis.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T19:26:59.112Z",
+  "updatedAt": "2026-12-25T19:26:59.112Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T19:26:59.113Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:fc4aae23cc10d4b8"
+  }
+}
