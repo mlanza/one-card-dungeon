@@ -23,8 +23,7 @@ overlap.
 
 ## Successors (`successors/`)
 
-Sunburst icons + kept raws; `html/` holds the black-ground wrappers
-(`attr-{boots,health,range,shield,speed,sword}.html`).
+Sunburst icons + kept raws.
 
 - Range bow v2 (`successors/range-v2.png`): corrected take —
   undrawn at rest with straight string, diagonal orientation matching the

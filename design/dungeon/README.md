@@ -47,17 +47,12 @@ originals are excluded by choosing clean representative cells.
   (Cobblestone floor was rejected/removed at Director direction; floors
   use the set-1 tiles similar to the originals.)
   Greyish palette, exact 74x74, no numbers.
-- `successors/shadows/{edge,corner,short}-shadow.png` — transparent 74x74
-  cast-shadow overlays matching the originals' halftone wall shadows,
-  laid directly on floor tiles. Canonical orientation is the bottom
-  edge (corner: bottom+right; short: bottom-left half tapering out);
-  rotate/flip in-engine as needed. Generated procedurally by
-  `successors/make_shadows.py` (measured dot geometry), demo composite included.
+- Cast-shadow overlays and the layer-test HTML (procedural Python work)
+  were removed at the Director's direction 2026-12-25 — the good work
+  came from the model, not Python drawing. Recoverable from git history.
 - `successors/tiles/plain-a-flat.png` — flat base
   plain tile: Sunburst-generated with even lighting, NO baked shading
-  (band check: bottom darkness 115 vs mid 117). Layer test HTML in
-  `successors/html/` compares: flat alone / shadow asset alone /
-  flat+asset composite / flat+CSS gradient shadow / flat+CSS halftone dots.
+  (band check: bottom darkness 115 vs mid 117).
 - Session resume 2026-12-25: prior pile saved as checkpoint `9a6a69d`
   (pushed). Owed [[Hat/Visual Designer]] note posted (Python hand-drawing
   = prototyping only; Sunburst preferred). `nt post` is broken in this
@@ -65,7 +60,7 @@ originals are excluded by choosing clean representative cells.
   workaround: `... | nt parse | deno run --allow-all nt.d/note.js update <page>`.
 - Layer-test ruling (Director, 2026-12-25): CSS gradient shading does not
   work; CSS halftone dots do. Six dot variants were made
-  (`successors/html/layer-dots-{fine,med,coarse}-{dense,sparse}.html`): pitch
+  (layer-test HTML, since removed): pitch
   14/26/40px in the 1000px test wrap (~1/2/3px at 74px tile scale), dot
   radius 30% (dense) vs 17% (sparse) of pitch, alpha .62, same 42% fade
   mask.
@@ -93,11 +88,13 @@ originals are excluded by choosing clean representative cells.
   moss in joints; v2 cobble blobs and v3 3-row pale rejected).
   Visible subagent `walls-clone-gen`, Sunburst via OpenRouter
   ($0.0452 + $0.0452 + $0.0462), palette anchored on each original,
-  exact 74x74. Wired into build_card TILEIMG both faces.
+  exact 74x74. Wired into both assembled card faces.
 
 ## Card assembly (`card/`)
 
-`card/build_card.py` builds the A/B faces (431x600 HTML) from the successor
-parts above; `card-{a,b}-v01.png` are the exported PNGs synced to
-`images/{a,b}-side.png`; `compare-numerals-{a,b}.png` are numeral-placement
-comparisons against the originals.
+`card/card-{a,b}-v01.png` are the assembled A/B faces (431x600 PNGs)
+from the successor parts above, synced to `images/{a,b}-side.png` for
+the game; `card/compare-numerals-{a,b}.png` are numeral-placement
+comparisons against the originals. (The Python/HTML generator that
+built them was removed at the Director's direction 2026-12-25; the
+PNGs are the kept artifacts, generator recoverable from git history.)

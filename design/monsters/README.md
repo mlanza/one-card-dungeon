@@ -28,9 +28,8 @@ accord with the stats, tier 1 weakest to tier 4 toughest. Successors use
   (`openai/gpt-image-2.6-sunburst`, $0.032) from Candidate E + troll/dragon
   references, transparent PNG, post-processed to 56x62 sprite spec.
   Raw and final sprite: `successors/raw-lizard-man.png`,
-  `successors/lizard-man-sprite.png`; board wrapper:
-  `successors/html/lizard-man-sprite.html` (transparent sprite on
-  black, as monsters appear on black).
+  `successors/lizard-man-sprite.png` (transparent sprite, judged on
+  black as monsters appear on black).
 - All other candidate options (hand-drawn lizard variants, crab, wasp,
   mushroom imp, Nano Banana take) were removed at the Director's direction
   as subpar — board items deleted and files discarded. The Sunburst raw
@@ -47,7 +46,7 @@ accord with the stats, tier 1 weakest to tier 4 toughest. Successors use
   chimera + spider (Tier 1 muse). Small young beholder, three-quarter
   profile, gold eye-ray spark (ranged), transparent PNG verified,
   56x62, 41 colours (glow colours reserved in palette). Raw kept in
-  `successors/`. Wrapper: `successors/html/beholder-sprite.html`.
+  `successors/`.
 - `successors/cavetroll-sprite.png` — **Cave Troll, Tier 3**.
   Sunburst via OpenRouter (visible subagent cave-troll-gen),
   references: lizard + chimera + beholder anchors + troll muse.
