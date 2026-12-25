@@ -95,7 +95,7 @@ def portrait(face):
     # hero-side heart: upright, overlapping portrait's top-right shoulder
     s+=f'<div class="heartwrap" style="left:18px;top:492px"><img src="{ICONS["health"]}"><span class="heartnum">{b["hp"]}</span></div>'
     def _mk(d): return ' '.join(f'<span style="color:{c}">{v}</span>' for v,c in d['markers'])  # per-stat colors (whole stat incl. both digits)
-    s+=f'<div class="tilenum corner-nums" style="left:16px;top:566px">{_mk(b)}</div>'
+    s+=f'<div class="tilenum corner-nums" style="left:21px;top:566px">{_mk(b)}</div>'
     s+=f'<div class="tilenum corner-nums" style="left:337px;top:15px;transform:rotate(180deg);transform-origin:center">{_mk(t)}</div>'  # top markers: opponent frame is rotated 180, so 'drop away from monster' = UP here (Director correction)
     return s
 def numerals(face):
