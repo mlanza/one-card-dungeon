@@ -84,15 +84,16 @@ def shadow_imgs(grid):
 def boxes(face,top=True):
     d=FACES[face]['top' if top else 'bottom']; rot='transform:rotate(180deg);' if top else ''
     s=''
-    # Original box rects measured by border-line projection: w68, pitch ~76; top y27 h69, bottom y502 h70.
-    # (Was w64/pitch74 — box 4 drifted ~6px on a swap; Director pixel-perfect requirement.)
-    xs=[30,106,182,258] if top else [101,177,254,330]; y=27 if top else 502; h=69 if top else 70; nt=37 if top else 34  # numeral lines: top rotated glyph rel5 (orig), bottom glyphs clear of icons/border
+    # Bottom box rects measured from originals: w68, pitch ~76, y502 h70. TOP ROW = exact 180 reciprocal of bottom
+    # (Director: level 3 attributes are at the right position — use that; cards are reciprocals):
+    # xs mirrored 431-(x+68), y=600-(502+70)=28, same h/icon margins/numeral line as bottom row.
+    _bot=[101,177,254,330]; xs=[431-(x+68) for x in reversed(_bot)] if top else _bot; y=28 if top else 502; h=70; nt=34
     for i in range(4):
         j=(3-i) if top else i; key=ORDER[j]  # top row is bottom row rotated 180: positions+stats reversed (reciprocal card)
         x=xs[i]; iw,ih=ICON_SIZE[key]
-        # Icons overlap box top border as in originals. Bottom row rel tops: boots-12 sword-5 shield-11(incl bump) bow-5.
-        # Top row (rotated 180 by box): design margins boots-14 sword-15 shield-19 bow-12 land rotated icons at orig hero rel ~45 (skin-swap L1/L2 check).
-        _imt=f"margin-top:{ {'defense':-13,'speed':-8,'attack':-15,'range':-12}[key] if top else {'defense':-8,'speed':-9,'attack':-5,'range':-5}[key] }px;"  # shield/boots lowered 3px in rotated view too (mt maps directly through both rotations)
+        # Icons overlap box top border as in originals; SAME margins both rows (reciprocal): through box+container
+        # rotations the top-row icon lands exactly where the bottom-row icon sits in upright levels.
+        _imt=f"margin-top:{ {'defense':-8,'speed':-9,'attack':-5,'range':-5}[key] }px;"
         s+=f'<div class="box" style="left:{x}px;top:{y}px;height:{h}px;{rot}"><img class="icon" style="width:{iw}px;height:{ih}px;{_imt}" src="{ICONS[key]}"><div class="num" style="top:{nt}px">{d["nums"][j]}</div></div>'
     return s
 def fit(d):
@@ -108,7 +109,7 @@ def portrait(face):
     s+=f'<div class="heartwrap" style="left:18px;top:492px"><img src="{ICONS["health"]}"><span class="heartnum">{b["hp"]}</span></div>'  # hero heart DELIBERATELY left (Director): Troll/Chimera sprites leave their space at left, not at original heart spot
     def _mk(d): return ''.join(f'<span style="color:{c};margin-left:{0 if i==0 else 8}px">{v}</span>' for i,(v,c) in enumerate(d['markers']))  # per-stat colors; tight spacing matched to originals (stat starts ~21px apart, was 26-28px)
     s+=f'<div class="tilenum corner-nums" style="left:28px;top:560px">{_mk(b)}</div>'  # glyphs ~562-574: inside game crop (~579), clear of clipped bottoms
-    s+=f'<div class="tilenum corner-nums" style="left:337px;top:15px;transform:rotate(180deg);transform-origin:center">{_mk(t)}</div>'  # top markers: opponent frame is rotated 180, so 'drop away from monster' = UP here (Director correction)
+    s+=f'<div class="tilenum corner-nums" style="left:337px;top:17px;transform:rotate(180deg);transform-origin:center">{_mk(t)}</div>'  # top markers: opponent frame is rotated 180, so 'drop away from monster' = UP here (Director correction); +2 design = 2px up in rotated levels 1-2 (Director)
     return s
 def numerals(face):
     s=''
