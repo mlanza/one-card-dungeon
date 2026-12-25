@@ -87,5 +87,15 @@
 - Dot ruling (Director, 2026-12-25): medium/dense is the best CSS
   technique — keep only that one. Gradient rejected; fine/coarse and
   sparse variants pruned (board items deleted, HTML files removed).
-  The asset composite (flat + shadow asset) is also good, so both go
-  on trial on the map: one card face dots, the other composite.
+  A both-on-the-map trial (flat floors + dots vs composite) was then
+  made and REJECTED by the Director ('CSS is definitely out') and
+  fully undone: cards restored to the previous composite assembly
+  (shaded successor tiles + asset cast shadows), flat v2/v3 deleted.
+- Card numerals corrected (Director: floating numbers mispositioned,
+  need shadow/outlining; numbers always hold the upper-left position
+  with a little margin): all 29 numerals re-measured from the
+  originals by colour-cluster bbox (.work/numerals/). TL numerals
+  upright at measured insets (~6-13px); BR numerals are the opposing
+  player's upper-left — rendered rotated 180 with opponent-read
+  values (hero-view 6 = 9, 9 = 6). `.tilenum` gained black outline +
+  drop shadow. B r5c4 green is 6 (was mis-transcribed as 2).

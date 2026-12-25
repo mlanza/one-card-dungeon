@@ -45,12 +45,17 @@ FACES={
 }
 ICONS={'speed':ICO+'speed-sunburst.png','attack':ICO+'attack-sunburst.png','defense':ICO+'defense-sunburst.png','range':ICO+'range-sunburst-v2.png','health':ICO+'health-sunburst.png'}
 ORDER=['speed','attack','defense','range']  # upright reading order of ability boxes
-# tile-edge numerals: (row, col, css-position-key, value, color)  positions: tl tc tr ml mr bl bc br (tile-local)
+# tile-edge numerals: (row, col, x, y, value, color, rot180) — MEASURED from the originals (colour-cluster bboxes, .work/numerals/).
+# Rule (Director): a number always sits at its owner's UPPER LEFT corner, with a little margin (insets ~6-13px).
+# TL entries = hero's upper-left, upright. BR entries = opponent's upper-left seen from hero side: rotated 180,
+# value as the opponent reads it (hero-view \'6\' = opponent-read 9, hero-view \'9\' = 6, hero-view T/OT/Ƨ = 1/10/2).
+RED,PINK,YEL,BLU,GRN,WHT='#e03a2f','#e06ab0','#e8c832','#3fa7d6','#4caf50','#cfcfcf'
 NUMERALS={
- 'a':[(1,2,'tc','11','#e03a2f'),(1,4,'tc','11','#e03a2f'),(2,1,'ml','5','#4caf50'),(2,3,'ml','7','#e06ab0'),(2,5,'mr','3','#e8c832'),(3,1,'bl','6','#3fa7d6'),(3,3,'br','6','#3fa7d6'),(3,5,'tr','11','#e03a2f'),(4,1,'ml','1','#cfcfcf'),(4,5,'tr','7','#e06ab0'),(5,3,'bc','1','#cfcfcf'),(5,4,'bc','5','#4caf50'),(5,5,'br','6','#3fa7d6')],
- 'b':[(1,2,'tc','4','#e8c832'),(1,4,'tc','8','#e06ab0'),(1,5,'mr','9','#4caf50'),(2,1,'ml','12','#e03a2f'),(2,3,'tl','12','#e03a2f'),(3,1,'ml','12','#e03a2f'),(3,5,'mr','10','#3fa7d6'),(4,3,'bc','10','#3fa7d6'),(4,4,'bc','9','#4caf50'),(4,5,'mr','2','#cfcfcf'),(5,1,'bl','10','#3fa7d6'),(5,2,'tc','8','#e06ab0'),(5,3,'bc','2','#cfcfcf'),(5,4,'bc','9','#4caf50')],
+ 'a':[(1,2,8,8,'11',RED,0),(1,4,8,8,'11',RED,0),(2,3,6,8,'7',PINK,0),(2,5,6,8,'3',YEL,0),(3,5,7,7,'11',RED,0),(4,5,6,9,'7',PINK,0),
+      (1,1,56,56,'5',GRN,1),(1,3,54,56,'9',BLU,1),(2,1,56,56,'9',BLU,1),(3,1,55,54,'1',WHT,1),(3,3,54,55,'9',BLU,1),(4,1,55,57,'5',GRN,1),(5,2,54,58,'1',WHT,1),(5,4,54,60,'5',GRN,1),(5,5,52,60,'9',BLU,1)],
+ 'b':[(1,2,11,12,'4',YEL,0),(1,4,13,12,'8',PINK,0),(2,1,10,10,'12',RED,0),(2,3,8,9,'12',RED,0),(4,1,10,9,'12',RED,0),(5,2,11,14,'8',PINK,0),
+      (1,5,54,54,'6',GRN,1),(2,5,46,56,'10',BLU,1),(4,3,43,57,'10',BLU,1),(4,4,51,58,'6',GRN,1),(4,5,54,55,'2',WHT,1),(5,1,47,59,'10',BLU,1),(5,3,53,59,'2',WHT,1),(5,4,51,57,'6',GRN,1)],
 }
-POS={'tl':(3,3),'tc':(26,3),'tr':(52,3),'ml':(3,31),'mr':(52,31),'bl':(3,58),'bc':(26,58),'br':(52,58)}
 # --- BUILD -------------------------------------------------------------------
 def shadow_imgs(grid):
     out=[]
@@ -90,9 +95,10 @@ def portrait(face):
     return s
 def numerals(face):
     s=''
-    for r,c,pos,val,col in NUMERALS[face]:
-        x,y=30+(c-1)*74+POS[pos][0],112+(r-1)*74+POS[pos][1]
-        s+=f'<div class="tilenum" style="left:{x}px;top:{y}px;color:{col}">{val}</div>'
+    for r,c,nx,ny,val,col,rot in NUMERALS[face]:
+        x,y=30+(c-1)*74+nx,112+(r-1)*74+ny
+        tr='transform:rotate(180deg);transform-origin:center;' if rot else ''
+        s+=f'<div class="tilenum" style="left:{x}px;top:{y}px;color:{col};{tr}">{val}</div>'
     return s
 def build(face):
     grid=GRIDS[face]; tiles=''; rng=random.Random(SEED+(0 if face=='a' else 1000)); chosen={}
@@ -120,7 +126,7 @@ def build(face):
 .heartwrap img{{width:28px;height:27px;display:block}}
 .heartnum{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000,1px 1px #000,-1px -1px #000,1px -1px #000,-1px 1px #000}}
 .corner-nums{{position:absolute;font-size:10px;letter-spacing:2px}}
-.tilenum{{position:absolute;font-size:10px}}
+.tilenum{{position:absolute;font-size:10px;text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000,1px 1px #000,-1px -1px #000,1px -1px #000,-1px 1px #000,2px 2px 0 rgba(0,0,0,.45)}}
 </style><div class="card">
 {tiles}{shadow_imgs(grid)}{boxes(face,True)}{boxes(face,False)}{portrait(face)}{numerals(face)}
 </div>'''
