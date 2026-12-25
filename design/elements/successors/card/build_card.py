@@ -34,13 +34,15 @@ TILEIMG={'plain-a':TILES+'plain-a-sunburst.png','stone':TILES+'stone-block-sunbu
 RAISED={'stone','brick'}
 PLAIN_VARIANTS=[TILES+'plain-a-sunburst.png',TILES+'plain-a-v2-sunburst.png',TILES+'plain-a-v3-sunburst.png']  # (r+c)%3 rotation: orthogonal neighbours always differ
 FACES={
+ # Level markers next to each monster (Director): exactly 3 per monster — Tier n reads n, n+4, n+8.
+ # Bottom (hero) colors Y/P/R per stat; top markers are opponent-read (W/G/B) and rendered rotated 180.
  'a':{ # top monster = Tier1 beholder (spider slot) stats spd5 atk4 def4 rng3 hp2; bottom = Tier3 cave troll, hero nums as printed
-   'top':{'sprite':MON+'beholder-sunburst-sprite.png','nat':(56,62),'box':(80,80),'dx':-15,'hp':2,'nums':[5,4,4,3]},
-   'bottom':{'sprite':MON+'cavetroll-sunburst-sprite.png','nat':(64,64),'box':(72,72),'xoff':16,'heartx':18,'hp':5,'nums':[3,7,7,2],'corner':'3 7 11'},
+   'top':{'sprite':MON+'beholder-sunburst-sprite.png','nat':(56,62),'box':(80,80),'dx':-15,'hp':2,'nums':[5,4,4,3],'markers':[('1','#cfcfcf'),('5','#4caf50'),('9','#3fa7d6')]},
+   'bottom':{'sprite':MON+'cavetroll-sunburst-sprite.png','nat':(64,64),'box':(72,72),'xoff':16,'heartx':18,'hp':5,'nums':[3,7,7,2],'markers':[('3','#e8c832'),('7','#e06ab0'),('11','#e03a2f')]},
  },
  'b':{
-   'top':{'sprite':MON+'gpt-image-2.6-sunburst-sprite.png','nat':(56,62),'box':(70,84),'dx':-20,'hp':3,'nums':[4,5,4,4]},
-   'bottom':{'sprite':MON+'chimera-sunburst-sprite.png','nat':(72,60),'box':(90,75),'margin':20,'xoff':8,'dx':-10,'dy':10,'hp':5,'nums':[5,5,5,5],'corner':'4 8 12'},
+   'top':{'sprite':MON+'gpt-image-2.6-sunburst-sprite.png','nat':(56,62),'box':(70,84),'dx':-20,'hp':3,'nums':[4,5,4,4],'markers':[('2','#cfcfcf'),('6','#4caf50'),('10','#3fa7d6')]},
+   'bottom':{'sprite':MON+'chimera-sunburst-sprite.png','nat':(72,60),'box':(90,75),'margin':20,'xoff':8,'dx':-10,'dy':10,'hp':5,'nums':[5,5,5,5],'markers':[('4','#e8c832'),('8','#e06ab0'),('12','#e03a2f')]},
  },
 }
 ICONS={'speed':ICO+'speed-sunburst.png','attack':ICO+'attack-sunburst.png','defense':ICO+'defense-sunburst.png','range':ICO+'range-sunburst-v2.png','health':ICO+'health-sunburst.png'}
@@ -92,9 +94,9 @@ def portrait(face):
     s+=f'<img class="mon" style="left:{30+b.get("dx",0)}px;top:{490+b.get("dy",0)}px;width:{bw}px;height:{bh}px" src="{b["sprite"]}">'
     # hero-side heart: upright, overlapping portrait's top-right shoulder
     s+=f'<div class="heartwrap" style="left:18px;top:492px"><img src="{ICONS["health"]}"><span class="heartnum">{b["hp"]}</span></div>'
-    cols=['#e8c832','#e06ab0','#e03a2f']
-    cn=''.join(f'<span style="color:{cols[i%3]}">{ch}</span>' for i,ch in enumerate(b.get('corner','').replace(' ','')))
-    s+=f'<div class="corner-nums" style="left:12px;top:{600-26}px">{cn}</div>'
+    def _mk(d): return ' '.join(f'<span style="color:{c}">{v}</span>' for v,c in d['markers'])  # per-stat colors (whole stat incl. both digits)
+    s+=f'<div class="corner-nums" style="left:31px;top:561px">{_mk(b)}</div>'
+    s+=f'<div class="corner-nums" style="left:337px;top:25px;transform:rotate(180deg);transform-origin:center">{_mk(t)}</div>'
     return s
 def numerals(face):
     s=''
@@ -128,7 +130,7 @@ def build(face):
 .heartwrap{{position:absolute;width:28px;height:27px}}
 .heartwrap img{{width:28px;height:27px;display:block}}
 .heartnum{{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000,1px 1px #000,-1px -1px #000,1px -1px #000,-1px 1px #000}}
-.corner-nums{{position:absolute;font-size:10px;letter-spacing:2px}}
+.corner-nums{{position:absolute;font-size:11px;line-height:1;letter-spacing:1px}}
 .tilenum{{position:absolute;font-size:12px;line-height:1;padding:1px 3px;margin:-1px -3px;background:rgba(20,12,6,.20);border-radius:3px;box-shadow:1px 1px 5px rgba(0,0,0,.55);text-shadow:1px 0 #000,-1px 0 #000,0 1px #000,0 -1px #000,1px 1px #000,-1px -1px #000,1px -1px #000,-1px 1px #000,2px 2px 0 rgba(0,0,0,.45)}}
 </style><div class="card">
 {tiles}{shadow_imgs(grid)}{boxes(face,True)}{boxes(face,False)}{portrait(face)}{numerals(face)}
