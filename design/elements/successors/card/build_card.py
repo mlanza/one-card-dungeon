@@ -29,10 +29,10 @@ GRIDS={
       ["plain-a","brick","plain-a","plain-a","plain-a"],
       ["plain-a","brick","plain-a","plain-a","brick"],
       ["plain-a","plain-a","plain-a","plain-a","plain-a"],
-      ["plain-a","plain-a","plain-a","plain-a","plain-a"]],
+      ["plain-a","plain-a","plain-a","plain-a","stairs"]],
 }
 TILEIMG={'plain-a':TILES+'plain-a-sunburst.png','stone':TILES+'stone-block-v2-sunburst.png','stairs':TILES+'stairs-sunburst.png','plain-b':TILES+'plain-b-sunburst.png','brick':TILES+'brick-wall-v4-sunburst.png'}  # walls: closer clones of originals (Director), not identical
-RAISED={'stone','brick'}
+RAISED={'stone','brick','stairs'}  # stairs cast the halftone edge-shadow layer onto adjacent floors too (Director)
 PLAIN_VARIANTS=[TILES+'plain-a-sunburst.png',TILES+'plain-a-v2-sunburst.png',TILES+'plain-a-v3-sunburst.png']  # (r+c)%3 rotation: orthogonal neighbours always differ
 # B SIDE (Director): grey dungeon floors (bfloor6 emphasis set, randomized) + grey stairs — not the tan A tiles
 PLAIN_VARIANTS_B=[TILES3+'bfloor6-cracks-sunburst.png',TILES3+'bfloor6-mold-sunburst.png',TILES3+'bfloor6-dots-sunburst.png',TILES3+'bfloor6-chalk-sunburst.png']
