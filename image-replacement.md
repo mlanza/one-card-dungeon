@@ -230,10 +230,7 @@ Set up before Phase 0 begins; this section is the process record the
   (assembled face PNGs) lives in `design/dungeon/card/`;
   its exported PNGs sync to the live game images in `images/`. If this
   file and an area README ever disagree, this file wins and the README
-  is corrected to match — never keep two queues. (Tinka boards were used
-  to manage this work and were retired 2026-12-25 at the Director's
-  direction — "we are not keeping the tinka boards"; the board files
-  were removed, recoverable from git history.)
+  is corrected to match — never keep two queues.
 - **Gitignore contract:** `design/` travels with Git in full (including
   raws and the `process/` generation records). There is no scratch folder:
   anything key is collected into `design/` (see `design/README.md`).

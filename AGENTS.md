@@ -126,10 +126,7 @@ Working rules for art (Director rulings, details in `design/README.md`):
 - One bite at a time; checkpoint each successful bite with
   `save --agent -m "<subject>" -m "<details>"` (subject short; details =
   intent, what worked, pivots, constraints learned). `save` stages,
-  commits, and pushes; branch `tinka-setup` is allow-listed in `.saverc`.
+  commits, and pushes; branch `card-design` is allow-listed in `.saverc`.
   Git history is the rollback path — before destructive changes make
-  sure the last checkpoint is clean.
-- Tinka boards were retired 2026-12-25 at the Director's direction ("we
-  are not keeping the tinka boards") — present work as files in
-  `design/`, not board links. `image-replacement.md` remains the
-  authoritative queue/process record.
+  sure the last checkpoint is clean. Present work as files in `design/`;
+  `image-replacement.md` remains the authoritative queue/process record.

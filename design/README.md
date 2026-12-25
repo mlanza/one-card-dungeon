@@ -69,8 +69,8 @@ Jobs by area:
 
 Not rescued, deliberately: preview/contact-sheet PNGs and attempt raws
 that didn't become finals (the kept raws in `successors/` are the
-provenance that matters), Tinka board screenshots and board-fixing
-scripts (boards retired 2026-12-25), card-layout iteration screenshots,
+provenance that matters), board screenshots and board-fixing scripts,
+card-layout iteration screenshots,
 the Python venvs, and the procedural Python cast-shadow work (removed
 earlier at the Director's direction — the good work came from the model;
 the shadows as drawn are baked into the kept card-face PNGs).
@@ -118,5 +118,5 @@ themselves, which is expected output, not missing input.
   generation (no subscription), ceiling set by the Director.
 
 History: design material moved here from `design/elements/` on 2026-12-25;
-Tinka boards were retired the same day ("we are not keeping the tinka
-boards"); `.work/` scratch was emptied into here and deleted the same day.
+the former `.work/` scratch folder was emptied into here and deleted the
+same day.
