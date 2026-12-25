@@ -35,8 +35,8 @@ TILEIMG={'plain-a':TILES+'plain-a-sunburst.png','stone':TILES+'stone-block-v2-su
 RAISED={'stone','brick','stairs'}  # stairs cast the halftone edge-shadow layer onto adjacent floors too (Director)
 PLAIN_VARIANTS=[TILES+'plain-a-sunburst.png',TILES+'plain-a-v2-sunburst.png',TILES+'plain-a-v3-sunburst.png']  # (r+c)%3 rotation: orthogonal neighbours always differ
 # B SIDE (Director): grey dungeon floors (bfloor6 emphasis set, randomized) + grey stairs — not the tan A tiles
-PLAIN_VARIANTS_B=[TILES3+'bfloor6-cracks-sunburst.png',TILES3+'bfloor6-mold-sunburst.png',TILES3+'bfloor6-dots-sunburst.png',TILES3+'bfloor6-chalk-sunburst.png']
-STAIRS_B=TILES3+'bstairs-grey-sunburst.png'
+PLAIN_VARIANTS_B=[TILES3+'bfloor7-cracks-sunburst.png',TILES3+'bfloor7-mold-sunburst.png',TILES3+'bfloor7-dots-sunburst.png',TILES3+'bfloor7-chalk-sunburst.png']  # bfloor6 set recolored to brick-wall palette (warm grey + red-brown in cracks), features preserved
+STAIRS_B=TILES3+'bstairs-grey7-sunburst.png'
 FACES={
  # Level markers next to each monster (Director): exactly 3 per monster — Tier n reads n, n+4, n+8.
  # Bottom (hero) colors Y/P/R per stat; top markers are opponent-read (W/G/B) and rendered rotated 180.
