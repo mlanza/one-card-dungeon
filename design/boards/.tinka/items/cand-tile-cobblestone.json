@@ -1,0 +1,34 @@
+{
+  "id": "cand-tile-cobblestone",
+  "title": "Cobblestone floor (Sunburst set 2)",
+  "description": "Set 2 option: grey cobblestone floor tile, rounded transparent corners so it reads as its own piece, exact 74x74, no numbers. Fresh interpretation, not a clone of plain cracked tile. Sunburst via OpenRouter via visible subagent; raw in gen-trials/tiles2/.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/gen-trials/tiles2/cobblestone-sunburst.png"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "Set 2 candidate ready for inspection.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T17:57:54.769Z",
+  "updatedAt": "2026-12-25T18:36:00.014Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "deletedAt": "2026-12-25T18:36:00.014Z",
+  "changed": {
+    "at": "2026-12-25T17:57:54.770Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:3ff557dabdd73958"
+  }
+}

@@ -5,11 +5,11 @@
   "title": "Image Replacement",
   "description": "Manage the cohesive card-art replacement: phases, originals, inspections. Queue and Definition of Done live in image-replacement.md.",
   "createdAt": "2026-12-25T16:40:18.656Z",
-  "updatedAt": "2026-12-25T17:29:21.357Z",
+  "updatedAt": "2026-12-25T18:18:30.020Z",
   "placements": [
     {
-      "x": 0,
-      "y": 1200,
+      "x": 40,
+      "y": 1680,
       "width": 459,
       "height": 654,
       "z": 6,
@@ -24,8 +24,8 @@
       "itemId": "orig-a-side"
     },
     {
-      "x": 519,
-      "y": 1200,
+      "x": 560,
+      "y": 1680,
       "width": 459,
       "height": 654,
       "z": 7,
@@ -40,10 +40,10 @@
       "itemId": "orig-b-side"
     },
     {
-      "x": 1038,
-      "y": 1200,
-      "width": 1028,
-      "height": 654,
+      "x": 40,
+      "y": 2400,
+      "width": 1240,
+      "height": 620,
       "z": 8,
       "presentation": {
         "mode": "panel",
@@ -561,31 +561,40 @@
       "removalReason": "move"
     },
     {
-      "x": 2260,
-      "y": 60,
-      "width": 420,
-      "height": 315,
+      "x": 40,
+      "y": 430,
+      "width": 300,
+      "height": 225,
       "z": 43,
       "id": "placement-a41e098d-5339-474d-90c8-c0d11962f275",
       "itemId": "item-dacb3215-a382-424b-a302-29865fdde804"
     },
     {
-      "x": 2260,
-      "y": 435,
-      "width": 420,
-      "height": 315,
+      "x": 360,
+      "y": 430,
+      "width": 300,
+      "height": 225,
       "z": 44,
       "id": "placement-8555938f-bec6-45ca-9cc6-4a51ab0e647c",
       "itemId": "item-e3064938-2238-4d12-97ff-16e9bf3e16ab"
     },
     {
-      "x": 2260,
-      "y": 810,
-      "width": 420,
-      "height": 315,
+      "x": 680,
+      "y": 430,
+      "width": 300,
+      "height": 225,
       "z": 45,
       "id": "placement-49699712-30cb-46e4-b88b-5cb89b55250c",
       "itemId": "item-1b1ace8e-5f68-42e5-98cf-0e9501a6d225"
+    },
+    {
+      "x": 1000,
+      "y": 430,
+      "width": 300,
+      "height": 225,
+      "z": 47,
+      "id": "placement-ec35ce2f-514e-4970-b81c-d3b718d283e4",
+      "itemId": "item-09a97ed5-799d-43c5-b145-4aae084ce873"
     }
   ],
   "reviewOrder": [
@@ -594,7 +603,8 @@
     "placement-f9fba639-94e2-4998-914e-bb749371e441",
     "placement-a41e098d-5339-474d-90c8-c0d11962f275",
     "placement-8555938f-bec6-45ca-9cc6-4a51ab0e647c",
-    "placement-49699712-30cb-46e4-b88b-5cb89b55250c"
+    "placement-49699712-30cb-46e4-b88b-5cb89b55250c",
+    "placement-ec35ce2f-514e-4970-b81c-d3b718d283e4"
   ],
   "rounds": [],
   "decorations": [
@@ -602,10 +612,10 @@
       "type": "text",
       "id": "big",
       "text": "Replace the card art\nas one cohesive set.",
-      "x": 0,
+      "x": 40,
       "y": 0,
-      "width": 2200,
-      "textSize": 120,
+      "width": 1240,
+      "textSize": 84,
       "textSizing": "auto",
       "color": "palette:neutral",
       "height": 403,
@@ -615,9 +625,9 @@
       "type": "text",
       "id": "phase0",
       "text": "## Phase 0 — Inventory\nOriginals are the muse.\nExtract style tokens.\nIsolate references only:\nmonsters, attributes, tiles.\nParts authored fresh,\nassembled at the end.",
-      "x": 0,
-      "y": 400,
-      "width": 500,
+      "x": 40,
+      "y": 780,
+      "width": 620,
       "color": "#3B2A1A",
       "textSize": 42,
       "textFace": "sans",
@@ -631,9 +641,9 @@
       "type": "text",
       "id": "phase1",
       "text": "## Phase 1 — Elements\nPortraits, icons, tiles,\nnumerals, dice.\nOne kind at a time;\naudit the set for drift.",
-      "x": 560,
-      "y": 400,
-      "width": 500,
+      "x": 700,
+      "y": 780,
+      "width": 620,
       "textSize": 42,
       "textFace": "sans",
       "textPadding": 36,
@@ -646,9 +656,9 @@
       "type": "text",
       "id": "phase2",
       "text": "## Phase 2 — Assemble\nA-side and B-side at\n431×600, same proportions.\nCompare at 100%\nand small size.",
-      "x": 1120,
-      "y": 400,
-      "width": 500,
+      "x": 40,
+      "y": 1250,
+      "width": 620,
       "textSize": 42,
       "textFace": "sans",
       "textPadding": 36,
@@ -661,9 +671,9 @@
       "type": "text",
       "id": "phase3",
       "text": "## Phase 3 — Integrate\nOnly on approval.\nSwap assets, playtest\nbands, rotations, dice.\nExisting tests pass.",
-      "x": 1680,
-      "y": 400,
-      "width": 500,
+      "x": 700,
+      "y": 1250,
+      "width": 620,
       "textSize": 42,
       "textFace": "sans",
       "textPadding": 36,
@@ -676,9 +686,9 @@
       "type": "text",
       "id": "open",
       "text": "**Still open**\n- Per element: raster, CSS/SVG, or redrawn?\n- Generation toolchain — available, affordable?\n- How faithful must replacements be?\n\n*\"much of this job is refining the process\"*",
-      "x": 0,
-      "y": 1920,
-      "width": 1120,
+      "x": 40,
+      "y": 3080,
+      "width": 620,
       "color": "#3B2A1A",
       "textSize": 42,
       "textFace": "sans",
@@ -692,9 +702,9 @@
       "type": "text",
       "id": "decided",
       "text": "**Decided**\nTinka board manages this work: hub + child boards (Monsters, Attributes, Dungeon tiles), each child shows both card sides.\nFactory Designer hat refines the process.\nOriginals are the muse; parts authored fresh, assembled at the end.\nAll art cohesive, 16-bit retro.\n\n*\"use a Tinka board to manage this work\"*",
-      "x": 1200,
-      "y": 1920,
-      "width": 1000,
+      "x": 700,
+      "y": 3080,
+      "width": 620,
       "color": "#3B2A1A",
       "textSize": 42,
       "textFace": "sans",
@@ -707,10 +717,10 @@
     {
       "type": "text",
       "id": "boards-label",
-      "text": "Child boards ↓\nClick a tile to open it.",
-      "x": 2260,
-      "y": -140,
-      "width": 420,
+      "text": "Child boards — click a tile to open it",
+      "x": 40,
+      "y": 330,
+      "width": 1240,
       "textSize": 42,
       "textFace": "sans",
       "textSizing": "auto",
@@ -720,13 +730,11 @@
     }
   ],
   "changed": {
-    "at": "2026-12-25T16:51:36.349Z",
+    "at": "2026-12-25T18:17:24.484Z",
     "what": [
-      "drawings",
-      "removed",
       "added",
-      "created"
+      "drawings"
     ],
-    "sum": "1:11a583e1bbdd1724"
+    "sum": "1:75ce6a20bf30388e"
   }
 }

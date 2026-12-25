@@ -51,3 +51,25 @@
   smaller than the original's — flagged for iteration. Raws kept in
   the same folder. Sunburst is the Director-noted preferred model
   (pleased with outputs); see image-replacement.md management section.
+- `monsters/gen-trials/tiles2/*-sunburst.png` — **tile set 2** (Director:
+  set 1 was too clone-like): spiral-stairs overlay (fully transparent, sits on a floor
+  tile), boulder-wall (single squarish cracked boulder, rounded corners).
+  (Cobblestone floor was rejected/removed at Director direction; floors
+  use the set-1 tiles similar to the originals.)
+  Greyish palette, exact 74x74, no numbers. Placed as a second candidate
+  row on the Dungeon tiles board; set 1 kept above them.
+- `tiles/shadows/{edge,corner,short}-shadow.png` — transparent 74x74
+  cast-shadow overlays matching the originals' halftone wall shadows,
+  laid directly on floor tiles. Canonical orientation is the bottom
+  edge (corner: bottom+right; short: bottom-left half tapering out);
+  rotate/flip in-engine as needed. Generated procedurally by
+  `make_shadows.py` (measured dot geometry), demo composite included.
+- Range bow v2 (`attrs/range-sunburst-v2.png`): corrected take — undrawn
+  at rest with straight string, diagonal orientation matching the
+  original bow (previous Sunburst bow was pulled/upright, rejected but
+  kept in folder).
+- `tiles/plain-a-flat-sunburst.png` (in gen-trials/tiles/) — flat base
+  plain tile: Sunburst-generated with even lighting, NO baked shading
+  (band check: bottom darkness 115 vs mid 117). Layer test on Dungeon
+  board compares: flat alone / shadow asset alone / flat+asset composite /
+  flat+CSS gradient shadow / flat+CSS halftone dots.

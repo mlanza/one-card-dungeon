@@ -1,0 +1,33 @@
+{
+  "id": "card-replacement-b",
+  "title": "Replacement B-side (CSS)",
+  "description": "Replacement B face assembled in HTML/CSS at 431x600: set-1 successor tiles (dark plain + brick), lizard man (Tier2) top + chimera (Tier4) bottom, successor attribute icons, cast-shadow overlays beside brick walls, Press Start 2P numerals. Adjust via successors/card/build_card.py.",
+  "content": {
+    "kind": "html",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/card/card-b-v01.html"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "CSS replacement ready for adjustment/inspection.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T18:17:25.229Z",
+  "updatedAt": "2026-12-25T18:17:25.229Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T18:17:25.229Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:fc3fe17e0d196113"
+  }
+}

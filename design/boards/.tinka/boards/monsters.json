@@ -5,7 +5,7 @@
   "title": "Monsters",
   "description": "The 4 monster figures in toughness order (spider, skeleton, troll, dragon), originals as muse, successor creatures to the right. 16-bit retro style; toughness climbs tier 1 to 4 with the stats. All art must stay cohesive with the other boards.",
   "createdAt": "2026-12-25T16:48:58.881Z",
-  "updatedAt": "2026-12-25T17:44:42.431Z",
+  "updatedAt": "2026-12-25T18:07:59.682Z",
   "placements": [
     {
       "x": 720,
@@ -431,7 +431,7 @@
       "text": "Originals — the muse (all four monsters)",
       "x": -40,
       "y": 720,
-      "width": 1450,
+      "width": 1400,
       "height": 680,
       "z": 3
     },
@@ -441,9 +441,9 @@
       "color": "palette:gold",
       "id": "style-note",
       "text": "Successors: 16-bit retro pixel style, designed on BLACK (monsters appear on black). Files transparent PNG for assembly; tiles shown on black here. Different creatures OK — toughness must climb tier 1 → 4. Keep cohesive.",
-      "x": 1420,
-      "y": 800,
-      "width": 300,
+      "x": 40,
+      "y": 2280,
+      "width": 700,
       "height": 240,
       "z": 8
     },
@@ -454,7 +454,7 @@
       "text": "Candidate monsters — takes to iterate",
       "x": -40,
       "y": 1580,
-      "width": 1450,
+      "width": 1400,
       "height": 640,
       "z": 9
     },

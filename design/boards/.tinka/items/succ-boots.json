@@ -1,27 +1,33 @@
 {
   "id": "succ-boots",
-  "title": "Successor — speed (boots)",
-  "description": "Reserved successor slot, to the right of the original. Authored options will be placed here, one item per option; versions stay on that item.",
+  "title": "Speed — boots (Sunburst)",
+  "description": "AI-generated successor icon via OpenRouter Sunburst, fresh interpretation (not a clone), transparent PNG post-processed to the original icon's exact size, shown on black (ability-box ground). Raw in gen-trials/attrs/.",
   "build": {
-    "state": "reserved",
-    "message": "Successor not yet authored.",
-    "updatedAt": 0
+    "state": "review",
+    "message": "Attribute candidate ready for inspection."
   },
   "schemaVersion": 2,
   "createdAt": "2026-12-25T16:43:16.571Z",
-  "updatedAt": "2026-12-25T16:43:37.926Z",
+  "updatedAt": "2026-12-25T18:07:47.849Z",
   "revisions": [],
   "review": {
     "note": "",
     "star": false,
     "updatedAt": 0
   },
+  "content": {
+    "kind": "html",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/html/attr-speed.html"
+    }
+  },
   "changed": {
-    "at": "2026-12-25T16:43:37.926Z",
+    "at": "2026-12-25T18:07:47.850Z",
     "what": [
       "renamed",
-      "added"
+      "edited"
     ],
-    "sum": "1:1e822d95a2ef54aa"
+    "sum": "1:c98eed8cc39e0915"
   }
 }

@@ -1,14 +1,14 @@
 {
   "id": "succ-tile-brick-wall",
-  "title": "Brick-wall successor (Sunburst)",
-  "description": "Successor brick-wall tile, exact 74x74, no numbers. Sunburst from brick-wall original.",
+  "title": "Brick-wall successor v2 (Sunburst)",
+  "description": "Replacement brick wall v2: irregular rounded grey stones, thick brown mortar, moss specks and cracks closely matching the original character but a fresh arrangement (not a clone). Replaces the flat two-tone v1. Exact 74x74, no numbers.",
   "build": {
     "state": "review",
     "message": "Successor tile ready for inspection."
   },
   "schemaVersion": 2,
   "createdAt": "2026-12-25T16:46:15.926Z",
-  "updatedAt": "2026-12-25T17:48:55.661Z",
+  "updatedAt": "2026-12-25T18:40:35.282Z",
   "revisions": [],
   "review": {
     "note": "",
@@ -19,15 +19,15 @@
     "kind": "image",
     "resource": {
       "rootId": "elements",
-      "path": "successors/monsters/gen-trials/tiles/brick-wall-sunburst.png"
+      "path": "successors/monsters/gen-trials/tiles/brick-wall-v2-sunburst.png"
     }
   },
   "changed": {
-    "at": "2026-12-25T17:48:55.661Z",
+    "at": "2026-12-25T18:40:35.282Z",
     "what": [
       "renamed",
       "edited"
     ],
-    "sum": "1:56f53d637028b448"
+    "sum": "1:dc23e7aa993caf7d"
   }
 }

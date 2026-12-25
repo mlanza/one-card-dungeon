@@ -5,7 +5,7 @@
   "title": "Attributes",
   "description": "Health (heart), range (bow), defense (shield), attack (sword), speed (boots). Originals as muse, successors to the right, 16-bit retro style. All art must stay cohesive with the other boards.",
   "createdAt": "2026-12-25T16:48:59.393Z",
-  "updatedAt": "2026-12-25T16:48:59.811Z",
+  "updatedAt": "2026-12-25T18:22:23.796Z",
   "placements": [
     {
       "x": 40,
@@ -32,9 +32,10 @@
       "presentation": {
         "mode": "panel",
         "viewport": {
-          "width": 212,
-          "height": 160
-        }
+          "width": 1000,
+          "height": 1000
+        },
+        "paper": "#00000059"
       },
       "id": "placement-3dcd9346-d80e-4bec-933c-394d5b3323b8",
       "itemId": "succ-boots"
@@ -64,9 +65,10 @@
       "presentation": {
         "mode": "panel",
         "viewport": {
-          "width": 188,
-          "height": 156
-        }
+          "width": 1000,
+          "height": 1000
+        },
+        "paper": "#00000059"
       },
       "id": "placement-cc98bf7a-7291-43f6-9bb3-bdbe47ce2f26",
       "itemId": "succ-sword"
@@ -96,9 +98,10 @@
       "presentation": {
         "mode": "panel",
         "viewport": {
-          "width": 168,
-          "height": 172
-        }
+          "width": 1000,
+          "height": 1000
+        },
+        "paper": "#00000059"
       },
       "id": "placement-46e1e3fe-6c02-4f56-b0fd-0a773b2d0874",
       "itemId": "succ-shield"
@@ -128,9 +131,10 @@
       "presentation": {
         "mode": "panel",
         "viewport": {
-          "width": 200,
-          "height": 144
-        }
+          "width": 1000,
+          "height": 1000
+        },
+        "paper": "#00000059"
       },
       "id": "placement-890b7408-7558-4768-9d4b-43f0e550fdb8",
       "itemId": "succ-bow"
@@ -160,9 +164,10 @@
       "presentation": {
         "mode": "panel",
         "viewport": {
-          "width": 162,
-          "height": 180
-        }
+          "width": 1000,
+          "height": 1000
+        },
+        "paper": "#00000059"
       },
       "id": "placement-0e3575f1-4f20-40ad-ac9c-68565db468af",
       "itemId": "succ-health"

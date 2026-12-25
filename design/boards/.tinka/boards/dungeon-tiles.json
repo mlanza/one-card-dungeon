@@ -5,11 +5,11 @@
   "title": "Dungeon tiles",
   "description": "The 5x5 dungeon tile variants: plain A, stone-block, stairs, plain B, brick wall. Originals as muse, successors to the right, 16-bit retro style; plain successors need several crack variants. All art must stay cohesive with the other boards.",
   "createdAt": "2026-12-25T16:48:59.974Z",
-  "updatedAt": "2026-12-25T17:48:55.155Z",
+  "updatedAt": "2026-12-25T18:43:30.487Z",
   "placements": [
     {
       "x": 40,
-      "y": 800,
+      "y": 1380,
       "width": 260,
       "height": 290,
       "z": 4,
@@ -25,7 +25,7 @@
     },
     {
       "x": 40,
-      "y": 1400,
+      "y": 2180,
       "width": 260,
       "height": 290,
       "z": 12,
@@ -41,7 +41,7 @@
     },
     {
       "x": 380,
-      "y": 800,
+      "y": 1380,
       "width": 260,
       "height": 290,
       "z": 5,
@@ -57,7 +57,7 @@
     },
     {
       "x": 380,
-      "y": 1400,
+      "y": 2180,
       "width": 260,
       "height": 290,
       "z": 13,
@@ -73,7 +73,7 @@
     },
     {
       "x": 720,
-      "y": 800,
+      "y": 1380,
       "width": 260,
       "height": 290,
       "z": 6,
@@ -89,7 +89,7 @@
     },
     {
       "x": 720,
-      "y": 1400,
+      "y": 2180,
       "width": 260,
       "height": 290,
       "z": 14,
@@ -104,8 +104,8 @@
       "itemId": "succ-tile-stairs"
     },
     {
-      "x": 1060,
-      "y": 800,
+      "x": 40,
+      "y": 1730,
       "width": 260,
       "height": 290,
       "z": 7,
@@ -120,8 +120,8 @@
       "itemId": "orig-tile-plain-b"
     },
     {
-      "x": 1060,
-      "y": 1400,
+      "x": 40,
+      "y": 2530,
       "width": 260,
       "height": 290,
       "z": 15,
@@ -136,8 +136,8 @@
       "itemId": "succ-tile-plain-b"
     },
     {
-      "x": 1400,
-      "y": 800,
+      "x": 380,
+      "y": 1730,
       "width": 260,
       "height": 290,
       "z": 8,
@@ -152,8 +152,8 @@
       "itemId": "orig-tile-brick-wall"
     },
     {
-      "x": 1400,
-      "y": 1400,
+      "x": 380,
+      "y": 2530,
       "width": 260,
       "height": 290,
       "z": 16,
@@ -200,8 +200,8 @@
       "itemId": "orig-b-side"
     },
     {
-      "x": 1060,
-      "y": 40,
+      "x": 40,
+      "y": 740,
       "width": 418,
       "height": 450,
       "z": 9,
@@ -214,6 +214,235 @@
       },
       "id": "placement-318668d5-433c-41ac-b3e5-8b72b2e2dc56",
       "itemId": "tile-module-diagram"
+    },
+    {
+      "x": 40,
+      "y": 2880,
+      "width": 260,
+      "height": 290,
+      "z": 17,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 296,
+          "height": 296
+        }
+      },
+      "id": "placement-7fcf522f-98bb-4e03-a55e-e8bd03b7812f",
+      "itemId": "cand-tile-cobblestone",
+      "deletedAt": "2026-12-25T18:36:00.014Z"
+    },
+    {
+      "x": 40,
+      "y": 2880,
+      "width": 260,
+      "height": 290,
+      "z": 18,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 296,
+          "height": 296
+        }
+      },
+      "id": "placement-8db2c1be-07c3-44f1-89f7-e06033f57bd9",
+      "itemId": "cand-tile-spiral"
+    },
+    {
+      "x": 380,
+      "y": 2880,
+      "width": 260,
+      "height": 290,
+      "z": 19,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 296,
+          "height": 296
+        }
+      },
+      "id": "placement-605f87b7-c602-4093-9e18-1847bd8e1b56",
+      "itemId": "cand-tile-boulder"
+    },
+    {
+      "x": 40,
+      "y": 3480,
+      "width": 260,
+      "height": 290,
+      "z": 21,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 1060,
+          "height": 1000
+        }
+      },
+      "id": "placement-eec6fd0d-5d8c-49bc-92cf-44d4d050843c",
+      "itemId": "shadow-edge"
+    },
+    {
+      "x": 380,
+      "y": 3480,
+      "width": 260,
+      "height": 290,
+      "z": 22,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 1060,
+          "height": 1000
+        }
+      },
+      "id": "placement-24e4da34-0794-44dd-a821-bdd5de3ef354",
+      "itemId": "shadow-corner"
+    },
+    {
+      "x": 720,
+      "y": 3480,
+      "width": 260,
+      "height": 290,
+      "z": 23,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 1060,
+          "height": 1000
+        }
+      },
+      "id": "placement-f8655a66-4b36-4a60-93a6-64df878f06de",
+      "itemId": "shadow-short"
+    },
+    {
+      "x": 1060,
+      "y": 3480,
+      "width": 260,
+      "height": 290,
+      "z": 24,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 296,
+          "height": 296
+        }
+      },
+      "id": "placement-5689d516-2b93-47d8-b526-6dcf427c66ac",
+      "itemId": "shadow-demo"
+    },
+    {
+      "x": 720,
+      "y": 2880,
+      "width": 260,
+      "height": 290,
+      "z": 25,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 296,
+          "height": 296
+        }
+      },
+      "id": "placement-a75893a1-f82d-4b2b-a5e3-d88d0e96aea2",
+      "itemId": "cand-tile-plain-a-v2"
+    },
+    {
+      "x": 1060,
+      "y": 2880,
+      "width": 260,
+      "height": 290,
+      "z": 26,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 296,
+          "height": 296
+        }
+      },
+      "id": "placement-f8aa87a8-9e8f-4a0a-8032-2bb92dcb7f2f",
+      "itemId": "cand-tile-plain-a-v3"
+    },
+    {
+      "x": 40,
+      "y": 4100,
+      "width": 260,
+      "height": 290,
+      "z": 28,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 296,
+          "height": 296
+        }
+      },
+      "id": "placement-4285d4e1-cb08-4350-871c-5708a750b2ba",
+      "itemId": "layer-flat"
+    },
+    {
+      "x": 380,
+      "y": 4100,
+      "width": 260,
+      "height": 290,
+      "z": 29,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 1000,
+          "height": 1000
+        },
+        "paper": "#000000"
+      },
+      "id": "placement-6146ec8e-68a2-47ee-ab44-93b3e0a50178",
+      "itemId": "layer-shadow-alone"
+    },
+    {
+      "x": 720,
+      "y": 4100,
+      "width": 260,
+      "height": 290,
+      "z": 30,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 1000,
+          "height": 1000
+        },
+        "paper": "#000000"
+      },
+      "id": "placement-d22f1bc3-cda7-43f0-8b06-e74ba2f69247",
+      "itemId": "layer-asset"
+    },
+    {
+      "x": 1060,
+      "y": 4100,
+      "width": 260,
+      "height": 290,
+      "z": 31,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 1000,
+          "height": 1000
+        },
+        "paper": "#000000"
+      },
+      "id": "placement-e7346e39-4429-4281-9a83-92fcce3aa7f7",
+      "itemId": "layer-css-gradient"
+    },
+    {
+      "x": 40,
+      "y": 4500,
+      "width": 260,
+      "height": 290,
+      "z": 32,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 1000,
+          "height": 1000
+        },
+        "paper": "#000000"
+      },
+      "id": "placement-7a9567b9-bf19-4eaf-9204-576158ff2031",
+      "itemId": "layer-css-halftone"
     }
   ],
   "reviewOrder": [
@@ -229,7 +458,20 @@
     "placement-19b0a08c-b5da-484c-a1e0-dfcb2b59aa50",
     "placement-8cf719e3-9b9a-446c-9d55-67b4bb6ec6a4",
     "placement-c84eb4a7-c9fe-4128-9646-7e8b8169f077",
-    "placement-318668d5-433c-41ac-b3e5-8b72b2e2dc56"
+    "placement-318668d5-433c-41ac-b3e5-8b72b2e2dc56",
+    "placement-8db2c1be-07c3-44f1-89f7-e06033f57bd9",
+    "placement-605f87b7-c602-4093-9e18-1847bd8e1b56",
+    "placement-eec6fd0d-5d8c-49bc-92cf-44d4d050843c",
+    "placement-24e4da34-0794-44dd-a821-bdd5de3ef354",
+    "placement-f8655a66-4b36-4a60-93a6-64df878f06de",
+    "placement-5689d516-2b93-47d8-b526-6dcf427c66ac",
+    "placement-a75893a1-f82d-4b2b-a5e3-d88d0e96aea2",
+    "placement-f8aa87a8-9e8f-4a0a-8032-2bb92dcb7f2f",
+    "placement-4285d4e1-cb08-4350-871c-5708a750b2ba",
+    "placement-6146ec8e-68a2-47ee-ab44-93b3e0a50178",
+    "placement-d22f1bc3-cda7-43f0-8b06-e74ba2f69247",
+    "placement-e7346e39-4429-4281-9a83-92fcce3aa7f7",
+    "placement-7a9567b9-bf19-4eaf-9204-576158ff2031"
   ],
   "rounds": [],
   "decorations": [
@@ -239,9 +481,9 @@
       "id": "area-dungeon-tiles",
       "text": "Originals — the muse (all tile variants)",
       "x": -40,
-      "y": 720,
-      "width": 1750,
-      "height": 480,
+      "y": 1280,
+      "width": 1400,
+      "height": 800,
       "z": 3
     },
     {
@@ -250,9 +492,9 @@
       "color": "palette:gold",
       "id": "tile-module-spec",
       "text": "Tile module: 74 × 74 px — uniform square (source). Grid 370 × 370 at origin (30,112). Author every part to fit this module. No numbers on designed tiles — numerals are the font layer.",
-      "x": 1060,
-      "y": 520,
-      "width": 420,
+      "x": 500,
+      "y": 740,
+      "width": 700,
       "height": 180,
       "z": 10
     },
@@ -262,17 +504,41 @@
       "id": "area-tile-candidates",
       "text": "Candidate tiles — Sunburst successors (exact 74x74, no numbers)",
       "x": -40,
-      "y": 1300,
-      "width": 1750,
-      "height": 520,
+      "y": 2080,
+      "width": 1400,
+      "height": 1150,
       "z": 11
+    },
+    {
+      "type": "region",
+      "color": "palette:slate",
+      "id": "area-shadows",
+      "text": "Cast shadows — transparent overlays, laid on tiles (rotate as needed)",
+      "x": -40,
+      "y": 3380,
+      "width": 1400,
+      "height": 520,
+      "z": 20
+    },
+    {
+      "type": "region",
+      "color": "palette:slate",
+      "id": "area-layer-test",
+      "text": "Layer test — flat floor tile + separate shadow (asset vs CSS)",
+      "x": -40,
+      "y": 3980,
+      "width": 1400,
+      "height": 980,
+      "z": 27
     }
   ],
   "changed": {
-    "at": "2026-12-25T17:48:55.156Z",
+    "at": "2026-12-25T18:43:30.487Z",
     "what": [
-      "drawings"
+      "added",
+      "drawings",
+      "removed"
     ],
-    "sum": "1:7dd87f9d0faee44b"
+    "sum": "1:c25b71e22b66ff46"
   }
 }

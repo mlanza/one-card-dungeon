@@ -294,6 +294,15 @@ Set up before Phase 0 begins; this section is the process record the
   and spirit, or closer replication? The Director decides at the first
   element inspection; do not guess at consequential style questions
 
+## Card flip convention (Director)
+
+- **Flip / rotate = rotate the whole card 180°** (opposing-player view).
+  It is a single toggle (`FLIP`) in `successors/card/build_card.py`:
+  set it, rerun the generator, done — and flip back the same way. Never
+  simulate a flip by tweaking individual elements. The CSS replacement
+  currently sits flipped (FLIP on) so the opposing-player side can be
+  inspected; the originals on the Card board stay upright as reference.
+
 ## Consistency process (learned here — proposed for [[Producing Cohesive Images]])
 
 How cohesion is actually maintained in this project, in layers:

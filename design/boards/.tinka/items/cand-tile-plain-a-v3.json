@@ -1,0 +1,33 @@
+{
+  "id": "cand-tile-plain-a-v3",
+  "title": "Plain A variant v3 (Sunburst)",
+  "description": "Additional plain cracked tan floor variant (same family, different cracks) for the 3-variant rotation in assembly. Exact 74x74, no numbers. Sunburst via OpenRouter; raw in gen-trials/tiles/.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/gen-trials/tiles/plain-a-v3-sunburst.png"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "Plain variant ready for inspection.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T18:39:24.381Z",
+  "updatedAt": "2026-12-25T18:39:24.381Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T18:39:24.382Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:51dd8f3b3d1a102f"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "cand-tile-boulder",
+  "title": "Boulder wall (Sunburst set 2)",
+  "description": "Set 2 option: single squarish cracked boulder slab wall tile, rounded transparent corners, exact 74x74, no numbers. Distinct from brick courses.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/gen-trials/tiles2/boulder-wall-sunburst.png"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "Set 2 candidate ready for inspection.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T17:57:54.966Z",
+  "updatedAt": "2026-12-25T17:57:54.966Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T17:57:54.967Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:52c537244ab11f88"
+  }
+}

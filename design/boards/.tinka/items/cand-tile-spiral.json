@@ -1,0 +1,33 @@
+{
+  "id": "cand-tile-spiral",
+  "title": "Spiral stairs overlay (Sunburst set 2)",
+  "description": "Set 2 option: spiral staircase seen from above, greyish steps around a central newel, fully transparent background as a separate overlay layer to sit on a floor tile. Exact 74x74 canvas, no numbers.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/gen-trials/tiles2/spiral-stairs-sunburst.png"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "Set 2 candidate ready for inspection.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T17:57:54.868Z",
+  "updatedAt": "2026-12-25T17:57:54.868Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T17:57:54.869Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:b835ed5b6631756a"
+  }
+}

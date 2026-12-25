@@ -1,0 +1,27 @@
+{
+  "title": "Card",
+  "description": "Original card faces (muse) and the CSS/HTML replacement assembly. Replacement is built from successor parts + Press Start 2P fonts at 431x600; adjust via successors/card/build_card.py before any PNG is rendered.",
+  "schemaVersion": 2,
+  "id": "item-09a97ed5-799d-43c5-b145-4aae084ce873",
+  "createdAt": "2026-12-25T18:17:24.484Z",
+  "updatedAt": "2026-12-25T18:17:24.484Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "build": {
+    "state": "ready",
+    "message": "",
+    "updatedAt": 0
+  },
+  "childBoardId": "card",
+  "changed": {
+    "at": "2026-12-25T18:17:24.484Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:10633a32109a0ec2"
+  }
+}

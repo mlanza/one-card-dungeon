@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 2,
+  "id": "card",
+  "ownerItemId": "item-09a97ed5-799d-43c5-b145-4aae084ce873",
+  "title": "Card",
+  "description": "Original card faces (muse) and the CSS/HTML replacement assembly. Replacement is built from successor parts + Press Start 2P fonts at 431x600; adjust via successors/card/build_card.py before any PNG is rendered.",
+  "createdAt": "2026-12-25T18:17:24.484Z",
+  "updatedAt": "2026-12-25T18:17:25.229Z",
+  "placements": [
+    {
+      "x": 40,
+      "y": 40,
+      "width": 459,
+      "height": 654,
+      "z": 2,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 431,
+          "height": 600
+        }
+      },
+      "id": "placement-b6e21c30-5f87-4e53-9a08-becc397cd868",
+      "itemId": "orig-a-side"
+    },
+    {
+      "x": 559,
+      "y": 40,
+      "width": 459,
+      "height": 654,
+      "z": 3,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 431,
+          "height": 600
+        }
+      },
+      "id": "placement-99ad8369-a8df-4d48-aaa4-dfa9dd553901",
+      "itemId": "orig-b-side"
+    },
+    {
+      "x": 40,
+      "y": 900,
+      "width": 459,
+      "height": 654,
+      "z": 5,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 431,
+          "height": 600
+        }
+      },
+      "id": "placement-9a68df59-8ff5-4168-9cf5-881f116c9908",
+      "itemId": "card-replacement-a"
+    },
+    {
+      "x": 559,
+      "y": 900,
+      "width": 459,
+      "height": 654,
+      "z": 6,
+      "presentation": {
+        "mode": "panel",
+        "viewport": {
+          "width": 431,
+          "height": 600
+        }
+      },
+      "id": "placement-c8d0fe1f-64cf-41a6-b749-6e7fc21cd682",
+      "itemId": "card-replacement-b"
+    }
+  ],
+  "reviewOrder": [
+    "placement-b6e21c30-5f87-4e53-9a08-becc397cd868",
+    "placement-99ad8369-a8df-4d48-aaa4-dfa9dd553901",
+    "placement-9a68df59-8ff5-4168-9cf5-881f116c9908",
+    "placement-c8d0fe1f-64cf-41a6-b749-6e7fc21cd682"
+  ],
+  "rounds": [],
+  "decorations": [
+    {
+      "type": "region",
+      "color": "palette:rose",
+      "id": "area-card-originals",
+      "text": "Original cards — the muse",
+      "x": -40,
+      "y": 0,
+      "width": 1150,
+      "height": 760,
+      "z": 1
+    },
+    {
+      "type": "region",
+      "color": "palette:gold",
+      "id": "area-card-replacement",
+      "text": "Replacement card — HTML/CSS assembly (adjustable, before PNG)",
+      "x": -40,
+      "y": 800,
+      "width": 1150,
+      "height": 800,
+      "z": 4
+    }
+  ],
+  "changed": {
+    "at": "2026-12-25T18:17:25.229Z",
+    "what": [
+      "added",
+      "drawings",
+      "created"
+    ],
+    "sum": "1:f22a58dfada97fe8"
+  }
+}

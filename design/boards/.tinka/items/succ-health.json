@@ -1,26 +1,33 @@
 {
   "id": "succ-health",
-  "title": "Successor — health (heart)",
-  "description": "Reserved successor slot, to the right of the original.",
+  "title": "Health — heart (Sunburst)",
+  "description": "AI-generated successor icon via OpenRouter Sunburst, fresh interpretation (not a clone), transparent PNG post-processed to the original icon's exact size, shown on black (ability-box ground). Raw in gen-trials/attrs/.",
   "build": {
-    "state": "reserved",
-    "message": "Successor not yet authored.",
-    "updatedAt": 0
+    "state": "review",
+    "message": "Attribute candidate ready for inspection."
   },
   "schemaVersion": 2,
   "createdAt": "2026-12-25T16:43:37.110Z",
-  "updatedAt": "2026-12-25T16:43:37.110Z",
+  "updatedAt": "2026-12-25T18:07:46.908Z",
   "revisions": [],
   "review": {
     "note": "",
     "star": false,
     "updatedAt": 0
   },
+  "content": {
+    "kind": "html",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/html/attr-health.html"
+    }
+  },
   "changed": {
-    "at": "2026-12-25T16:43:37.110Z",
+    "at": "2026-12-25T18:07:46.908Z",
     "what": [
-      "added"
+      "renamed",
+      "edited"
     ],
-    "sum": "1:b809ef5998d0f330"
+    "sum": "1:f3c03853449262b0"
   }
 }
