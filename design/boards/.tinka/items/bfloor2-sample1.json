@@ -1,0 +1,33 @@
+{
+  "id": "bfloor2-sample1",
+  "title": "B floor round2 A — light mold spots in cracks",
+  "description": "Round-2 variation A on Sample 2 family (Director: Sample 2, but not all tiles that much mold; spots of mold for texture, cracks, dot smatterings). Lightest: mold only as small spots inside cracks, moderate dot texture. Sunburst via visible subagent b-floor-samples2.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/gen-trials/tiles3/bfloor2-sample1-sunburst.png"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "Round-2 sample ready for Director choice.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T19:38:51.357Z",
+  "updatedAt": "2026-12-25T19:38:51.357Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T19:38:51.357Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:356afd740730b814"
+  }
+}

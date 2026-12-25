@@ -1,0 +1,33 @@
+{
+  "id": "bfloor2-sample3",
+  "title": "B floor round2 C — patchy spots, heaviest dots",
+  "description": "Round-2 variation C: a few larger mold spots near cracks/edges (still less coverage than round-1 Sample 2), heaviest dot texture. Sample 2 grey family retained.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/gen-trials/tiles3/bfloor2-sample3-sunburst.png"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "Round-2 sample ready for Director choice.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T19:38:51.566Z",
+  "updatedAt": "2026-12-25T19:38:51.566Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T19:38:51.567Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:c8db76a625f7c59e"
+  }
+}
