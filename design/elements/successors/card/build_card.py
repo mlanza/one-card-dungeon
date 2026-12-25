@@ -96,7 +96,7 @@ def portrait(face):
     s+=f'<div class="heartwrap" style="left:18px;top:492px"><img src="{ICONS["health"]}"><span class="heartnum">{b["hp"]}</span></div>'
     def _mk(d): return ' '.join(f'<span style="color:{c}">{v}</span>' for v,c in d['markers'])  # per-stat colors (whole stat incl. both digits)
     s+=f'<div class="tilenum corner-nums" style="left:31px;top:566px">{_mk(b)}</div>'
-    s+=f'<div class="tilenum corner-nums" style="left:337px;top:30px;transform:rotate(180deg);transform-origin:center">{_mk(t)}</div>'
+    s+=f'<div class="tilenum corner-nums" style="left:337px;top:35px;transform:rotate(180deg);transform-origin:center">{_mk(t)}</div>'
     return s
 def numerals(face):
     s=''
