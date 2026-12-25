@@ -96,19 +96,19 @@ export function level(level, hero, effs) {
       [1, v, v, v, v],
       [v, v, v, X, v],
       [v, v, 2, v, v],
-      [v, X, v, X, v],
+      [v, X, v, X, 4],
       [0, v, 3, v, v],
     ],
-    occupants: [hero, spider, spider, spider]
+    occupants: [hero, spider, spider, spider, spider]
   }, {
     dungeon: [ //10
-      [v, v, v, v, v],
+      [v, v, v, v, 4],
       [v, v, 3, v, v],
       [X, 2, v, X, v],
       [1, v, v, X, v],
       [v, v, v, v, 0],
     ],
-    occupants: [hero, skeleton, skeleton, skeleton]
+    occupants: [hero, skeleton, skeleton, skeleton, skeleton]
   }, {
     dungeon: [ //11
       [v, 1, v, 2, v],
