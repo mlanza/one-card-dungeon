@@ -13,6 +13,7 @@ OUT=os.path.dirname(os.path.abspath(__file__))
 FLIP=False  # Director 2026-12-25: rotate cards back upright to compare numerals like-for-like with the originals
 TILES='../monsters/gen-trials/tiles/'
 TILES2='../monsters/gen-trials/tiles2/'
+TILES3='../monsters/gen-trials/tiles3/'
 MON='../monsters/gen-trials/'
 ICO='../monsters/gen-trials/attrs/'
 SHADOW='../tiles/shadows/edge-shadow-v2.png'
@@ -33,6 +34,9 @@ GRIDS={
 TILEIMG={'plain-a':TILES+'plain-a-sunburst.png','stone':TILES+'stone-block-v2-sunburst.png','stairs':TILES+'stairs-sunburst.png','plain-b':TILES+'plain-b-sunburst.png','brick':TILES+'brick-wall-v4-sunburst.png'}  # walls: closer clones of originals (Director), not identical
 RAISED={'stone','brick'}
 PLAIN_VARIANTS=[TILES+'plain-a-sunburst.png',TILES+'plain-a-v2-sunburst.png',TILES+'plain-a-v3-sunburst.png']  # (r+c)%3 rotation: orthogonal neighbours always differ
+# B SIDE (Director): grey dungeon floors (bfloor6 emphasis set, randomized) + grey stairs — not the tan A tiles
+PLAIN_VARIANTS_B=[TILES3+'bfloor6-cracks-sunburst.png',TILES3+'bfloor6-mold-sunburst.png',TILES3+'bfloor6-dots-sunburst.png',TILES3+'bfloor6-chalk-sunburst.png']
+STAIRS_B=TILES3+'bstairs-grey-sunburst.png'
 FACES={
  # Level markers next to each monster (Director): exactly 3 per monster — Tier n reads n, n+4, n+8.
  # Bottom (hero) colors Y/P/R per stat; top markers are opponent-read (W/G/B) and rendered rotated 180.
@@ -111,8 +115,11 @@ def build(face):
         for c in range(5):
             _rot=''
             if grid[r][c]=='plain-a':
-                opts=[v for v in range(3) if v!=chosen.get((r,c-1)) and v!=chosen.get((r-1,c))] or [0,1,2]
-                vi=rng.choice(opts); chosen[(r,c)]=vi; _src=PLAIN_VARIANTS[vi]; _rot=''  # no rotation: baked shading must stay on its authored edge
+                _vars=PLAIN_VARIANTS_B if face=='b' else PLAIN_VARIANTS
+                opts=[v for v in range(len(_vars)) if v!=chosen.get((r,c-1)) and v!=chosen.get((r-1,c))] or list(range(len(_vars)))
+                vi=rng.choice(opts); chosen[(r,c)]=vi; _src=_vars[vi]; _rot=''  # no rotation: baked shading must stay on its authored edge
+            elif face=='b' and grid[r][c]=='stairs':
+                _src=STAIRS_B
             else:
                 _src=TILEIMG[grid[r][c]]
             tiles+=f'<img class="tile" style="left:{30+c*74}px;top:{112+r*74}px;{_rot}" src="{_src}">'
