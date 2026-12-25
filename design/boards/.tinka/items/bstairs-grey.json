@@ -1,0 +1,33 @@
+{
+  "id": "bstairs-grey",
+  "title": "Grey stairs — moldy, chalky, cracked",
+  "description": "Grey stairs in the B-floor family (Director: also grey stairs, same mix): descending stone steps with cracks, white chalkiness, green mold/moss in joints and along edges, step highlights, and the same rounded-corner tile edge treatment so it stands alone like the original board tiles.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/gen-trials/tiles3/bstairs-grey-sunburst.png"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "Variation with more mold + original tile edges ready for Director inspection.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T20:07:10.566Z",
+  "updatedAt": "2026-12-25T20:07:10.566Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T20:07:10.567Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:731ee1c2d796c247"
+  }
+}

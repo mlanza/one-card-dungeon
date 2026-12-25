@@ -5,7 +5,7 @@
   "title": "Dungeon tiles",
   "description": "The 5x5 dungeon tile variants: plain A, stone-block, stairs, plain B, brick wall. Originals as muse, successors to the right, 16-bit retro style; plain successors need several crack variants. All art must stay cohesive with the other boards.",
   "createdAt": "2026-12-25T16:48:59.974Z",
-  "updatedAt": "2026-12-25T19:56:06.334Z",
+  "updatedAt": "2026-12-25T20:07:10.567Z",
   "placements": [
     {
       "x": 40,
@@ -719,6 +719,66 @@
       },
       "id": "placement-3e37e491-d66a-4ea6-bc34-1c88ca299468",
       "itemId": "bfloor5-chalk"
+    },
+    {
+      "x": 40,
+      "y": 7920,
+      "width": 260,
+      "height": 290,
+      "z": 51,
+      "presentation": {
+        "mode": "panel"
+      },
+      "id": "placement-daf3866f-a422-4412-bc07-5f5121430f19",
+      "itemId": "bfloor6-cracks"
+    },
+    {
+      "x": 380,
+      "y": 7920,
+      "width": 260,
+      "height": 290,
+      "z": 52,
+      "presentation": {
+        "mode": "panel"
+      },
+      "id": "placement-9e6a1326-3a60-48b1-90be-9bce0770a6c5",
+      "itemId": "bfloor6-mold"
+    },
+    {
+      "x": 720,
+      "y": 7920,
+      "width": 260,
+      "height": 290,
+      "z": 53,
+      "presentation": {
+        "mode": "panel"
+      },
+      "id": "placement-249a2001-9a60-440a-980c-e24df3bee14e",
+      "itemId": "bfloor6-dots"
+    },
+    {
+      "x": 1060,
+      "y": 7920,
+      "width": 260,
+      "height": 290,
+      "z": 54,
+      "presentation": {
+        "mode": "panel"
+      },
+      "id": "placement-d9012586-fbac-4dcd-a6b0-e9b46216df8a",
+      "itemId": "bfloor6-chalk"
+    },
+    {
+      "x": 40,
+      "y": 8320,
+      "width": 260,
+      "height": 290,
+      "z": 55,
+      "presentation": {
+        "mode": "panel"
+      },
+      "id": "placement-cd03177d-d86e-486d-ae7c-fec8a13ff805",
+      "itemId": "bstairs-grey"
     }
   ],
   "reviewOrder": [
@@ -761,7 +821,12 @@
     "placement-6d739b46-72ae-423d-8845-8605e26d36b2",
     "placement-6339363e-579f-4d77-868e-46923702527b",
     "placement-57487e45-1c9b-41e6-a2ef-4b7cc3d0009b",
-    "placement-3e37e491-d66a-4ea6-bc34-1c88ca299468"
+    "placement-3e37e491-d66a-4ea6-bc34-1c88ca299468",
+    "placement-daf3866f-a422-4412-bc07-5f5121430f19",
+    "placement-9e6a1326-3a60-48b1-90be-9bce0770a6c5",
+    "placement-249a2001-9a60-440a-980c-e24df3bee14e",
+    "placement-d9012586-fbac-4dcd-a6b0-e9b46216df8a",
+    "placement-cd03177d-d86e-486d-ae7c-fec8a13ff805"
   ],
   "rounds": [],
   "decorations": [
@@ -836,20 +901,20 @@
       "type": "region",
       "color": "palette:slate",
       "id": "area-b-floor-samples",
-      "text": "B-side floors — NEW grey/black mold direction. Row 1: round 1. Row 2: round 2 (Sample 2 variations). Row 3: round 4 emphasis set. Row 4: retry from the good example (Plain A v3: layers of depth, light upper-right, shading near bottom, patches of variation, balanced cracks) — cracks/mold/dots/chalk emphasis set with layered shading.",
+      "text": "B-side floors — grey/mold direction. Rows 1-4: earlier rounds (round 3 rejected, off-board). Row 5: best-batch retry with MORE visible mold + original tile edge treatment (rounded corners, highlight rim right/bottom, tile stands alone). Row 6: grey stairs in the same family/mix.",
       "x": -40,
       "y": 5960,
       "width": 1400,
-      "height": 1900,
+      "height": 2900,
       "z": 36
     }
   ],
   "changed": {
-    "at": "2026-12-25T19:56:06.334Z",
+    "at": "2026-12-25T20:07:10.567Z",
     "what": [
       "added",
       "drawings"
     ],
-    "sum": "1:c6bf1d5f567fd7d0"
+    "sum": "1:a5cdb3a7d5566950"
   }
 }

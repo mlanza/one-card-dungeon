@@ -1,0 +1,33 @@
+{
+  "id": "bfloor6-dots",
+  "title": "B floor v3 — DOTS localized, tile edges",
+  "description": "Dots prioritized in localized clusters (not uniform); visible mold spots; layered shading; rounded corners + highlight rim.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/gen-trials/tiles3/bfloor6-dots-sunburst.png"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "Variation with more mold + original tile edges ready for Director inspection.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T20:07:10.352Z",
+  "updatedAt": "2026-12-25T20:07:10.352Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T20:07:10.352Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:34c356918976a9f8"
+  }
+}

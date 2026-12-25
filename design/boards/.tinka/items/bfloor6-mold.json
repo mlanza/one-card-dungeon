@@ -1,0 +1,33 @@
+{
+  "id": "bfloor6-mold",
+  "title": "B floor v3 — MOLD spots, tile edges",
+  "description": "Mold prioritized: spotty green patches in cracks and along edges, still well under round-1 density; layered grey composition retained; rounded corners + highlight rim right/bottom.",
+  "content": {
+    "kind": "image",
+    "resource": {
+      "rootId": "elements",
+      "path": "successors/monsters/gen-trials/tiles3/bfloor6-mold-sunburst.png"
+    }
+  },
+  "build": {
+    "state": "review",
+    "message": "Variation with more mold + original tile edges ready for Director inspection.",
+    "updatedAt": 0
+  },
+  "schemaVersion": 2,
+  "createdAt": "2026-12-25T20:07:10.245Z",
+  "updatedAt": "2026-12-25T20:07:10.245Z",
+  "revisions": [],
+  "review": {
+    "note": "",
+    "star": false,
+    "updatedAt": 0
+  },
+  "changed": {
+    "at": "2026-12-25T20:07:10.246Z",
+    "what": [
+      "added"
+    ],
+    "sum": "1:5d231836838e073a"
+  }
+}
