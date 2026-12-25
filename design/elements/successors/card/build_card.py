@@ -38,11 +38,11 @@ FACES={
  # Bottom (hero) colors Y/P/R per stat; top markers are opponent-read (W/G/B) and rendered rotated 180.
  'a':{ # top monster = Tier1 beholder (spider slot) stats spd5 atk4 def4 rng3 hp2; bottom = Tier3 cave troll, hero nums as printed
    'top':{'sprite':MON+'beholder-sunburst-sprite.png','nat':(56,62),'box':(80,80),'dx':-15,'hp':2,'nums':[5,4,4,3],'markers':[('1','#cfcfcf'),('5','#4caf50'),('9','#3fa7d6')]},
-   'bottom':{'sprite':MON+'cavetroll-sunburst-sprite.png','nat':(64,64),'box':(72,72),'xoff':16,'heartx':18,'hp':5,'nums':[3,7,7,2],'markers':[('3','#e8c832'),('7','#e06ab0'),('11','#e03a2f')]},
+   'bottom':{'sprite':MON+'cavetroll-sunburst-sprite.png','nat':(64,64),'box':(72,72),'xoff':16,'dx':-15,'heartx':18,'hp':5,'nums':[3,7,7,2],'markers':[('3','#e8c832'),('7','#e06ab0'),('11','#e03a2f')]},
  },
  'b':{
    'top':{'sprite':MON+'gpt-image-2.6-sunburst-sprite.png','nat':(56,62),'box':(70,84),'dx':-20,'hp':3,'nums':[4,5,4,4],'markers':[('2','#cfcfcf'),('6','#4caf50'),('10','#3fa7d6')]},
-   'bottom':{'sprite':MON+'chimera-sunburst-sprite.png','nat':(72,60),'box':(90,75),'margin':20,'xoff':8,'dx':-17,'dy':5,'hp':5,'nums':[5,5,5,5],'markers':[('4','#e8c832'),('8','#e06ab0'),('12','#e03a2f')]},
+   'bottom':{'sprite':MON+'chimera-sunburst-sprite.png','nat':(72,60),'box':(90,75),'margin':20,'xoff':8,'dx':-32,'dy':5,'hp':5,'nums':[5,5,5,5],'markers':[('4','#e8c832'),('8','#e06ab0'),('12','#e03a2f')]},
  },
 }
 ICONS={'speed':ICO+'speed-sunburst.png','attack':ICO+'attack-sunburst.png','defense':ICO+'defense-sunburst.png','range':ICO+'range-sunburst-v2.png','health':ICO+'health-sunburst.png'}
