@@ -16,13 +16,14 @@
   },
   "schemaVersion": 2,
   "createdAt": "2026-12-25T18:45:53.615Z",
-  "updatedAt": "2026-12-25T18:45:53.615Z",
+  "updatedAt": "2026-12-25T18:48:28.630Z",
   "revisions": [],
   "review": {
     "note": "",
     "star": false,
     "updatedAt": 0
   },
+  "deletedAt": "2026-12-25T18:48:28.630Z",
   "changed": {
     "at": "2026-12-25T18:45:53.615Z",
     "what": [

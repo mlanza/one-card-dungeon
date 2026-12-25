@@ -83,4 +83,9 @@
   (`tiles/html/layer-dots-{fine,med,coarse}-{dense,sparse}.html`): pitch
   14/26/40px in the 1000px test wrap (~1/2/3px at 74px tile scale), dot
   radius 30% (dense) vs 17% (sparse) of pitch, alpha .62, same 42% fade
-  mask. Director to pick size/density before floors are rebuilt flat.
+  mask.
+- Dot ruling (Director, 2026-12-25): medium/dense is the best CSS
+  technique — keep only that one. Gradient rejected; fine/coarse and
+  sparse variants pruned (board items deleted, HTML files removed).
+  The asset composite (flat + shadow asset) is also good, so both go
+  on trial on the map: one card face dots, the other composite.

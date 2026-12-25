@@ -5,7 +5,7 @@
   "title": "Dungeon tiles",
   "description": "The 5x5 dungeon tile variants: plain A, stone-block, stairs, plain B, brick wall. Originals as muse, successors to the right, 16-bit retro style; plain successors need several crack variants. All art must stay cohesive with the other boards.",
   "createdAt": "2026-12-25T16:48:59.974Z",
-  "updatedAt": "2026-12-25T18:45:53.813Z",
+  "updatedAt": "2026-12-25T18:48:30.872Z",
   "placements": [
     {
       "x": 40,
@@ -425,7 +425,8 @@
         "paper": "#000000"
       },
       "id": "placement-e7346e39-4429-4281-9a83-92fcce3aa7f7",
-      "itemId": "layer-css-gradient"
+      "itemId": "layer-css-gradient",
+      "deletedAt": "2026-12-25T18:48:28.630Z"
     },
     {
       "x": 40,
@@ -459,7 +460,8 @@
         "paper": "#000000"
       },
       "id": "placement-73b89eb1-5fa2-4f66-9ada-203fb7ec41dc",
-      "itemId": "dots-fine-dense"
+      "itemId": "dots-fine-dense",
+      "deletedAt": "2026-12-25T18:48:28.630Z"
     },
     {
       "x": 380,
@@ -493,7 +495,8 @@
         "paper": "#000000"
       },
       "id": "placement-d1f985df-d630-44e6-9641-61612d9999b8",
-      "itemId": "dots-coarse-dense"
+      "itemId": "dots-coarse-dense",
+      "deletedAt": "2026-12-25T18:48:28.630Z"
     },
     {
       "x": 40,
@@ -510,7 +513,8 @@
         "paper": "#000000"
       },
       "id": "placement-cafe3848-17b1-4449-87df-57c312824917",
-      "itemId": "dots-fine-sparse"
+      "itemId": "dots-fine-sparse",
+      "deletedAt": "2026-12-25T18:48:28.630Z"
     },
     {
       "x": 380,
@@ -527,7 +531,8 @@
         "paper": "#000000"
       },
       "id": "placement-5a372570-637f-4f86-970b-2900f16fa071",
-      "itemId": "dots-med-sparse"
+      "itemId": "dots-med-sparse",
+      "deletedAt": "2026-12-25T18:48:28.630Z"
     },
     {
       "x": 720,
@@ -544,7 +549,8 @@
         "paper": "#000000"
       },
       "id": "placement-14a97b52-e1d0-4839-abfb-da26cd68bd22",
-      "itemId": "dots-coarse-sparse"
+      "itemId": "dots-coarse-sparse",
+      "deletedAt": "2026-12-25T18:48:28.630Z"
     }
   ],
   "reviewOrder": [
@@ -572,14 +578,8 @@
     "placement-4285d4e1-cb08-4350-871c-5708a750b2ba",
     "placement-6146ec8e-68a2-47ee-ab44-93b3e0a50178",
     "placement-d22f1bc3-cda7-43f0-8b06-e74ba2f69247",
-    "placement-e7346e39-4429-4281-9a83-92fcce3aa7f7",
     "placement-7a9567b9-bf19-4eaf-9204-576158ff2031",
-    "placement-73b89eb1-5fa2-4f66-9ada-203fb7ec41dc",
-    "placement-1b8e32e6-e961-4059-bb6e-93202038bad8",
-    "placement-d1f985df-d630-44e6-9641-61612d9999b8",
-    "placement-cafe3848-17b1-4449-87df-57c312824917",
-    "placement-5a372570-637f-4f86-970b-2900f16fa071",
-    "placement-14a97b52-e1d0-4839-abfb-da26cd68bd22"
+    "placement-1b8e32e6-e961-4059-bb6e-93202038bad8"
   ],
   "rounds": [],
   "decorations": [
@@ -632,7 +632,7 @@
       "type": "region",
       "color": "palette:slate",
       "id": "area-layer-test",
-      "text": "Layer test — flat floor tile + separate shadow (asset vs CSS)",
+      "text": "Layer test — flat floor tile + separate shadow (asset composite vs CSS dots)",
       "x": -40,
       "y": 3980,
       "width": 1400,
@@ -643,7 +643,7 @@
       "type": "region",
       "color": "palette:slate",
       "id": "area-dot-variants",
-      "text": "Dot variants — size across, density down (Director: dots yes, CSS gradient no)",
+      "text": "Dot winner (Director): medium pitch, dense — the only CSS technique kept. Composite (asset) also kept for comparison on the cards.",
       "x": -40,
       "y": 4980,
       "width": 1400,
@@ -652,12 +652,12 @@
     }
   ],
   "changed": {
-    "at": "2026-12-25T18:45:53.813Z",
+    "at": "2026-12-25T18:48:30.873Z",
     "what": [
-      "added",
       "drawings",
-      "removed"
+      "removed",
+      "added"
     ],
-    "sum": "1:bec13a44862f9947"
+    "sum": "1:c0253552f7f2af4d"
   }
 }
