@@ -1,0 +1,84 @@
+{
+ "palette_count": 34,
+ "radius_px": 9,
+ "variants": {
+  "floor-1": {
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "final_size": [
+    74,
+    74
+   ],
+   "colour_count_opaque": 29,
+   "transparent_px": 70,
+   "corner_px": [
+    [
+     91,
+     24,
+     12,
+     0
+    ],
+    [
+     91,
+     24,
+     12,
+     0
+    ],
+    [
+     79,
+     19,
+     10,
+     0
+    ],
+    [
+     79,
+     19,
+     10,
+     0
+    ]
+   ],
+   "final_path": "design/dungeon/competition/ember/floor-1.png"
+  },
+  "floor-2": {
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "final_size": [
+    74,
+    74
+   ],
+   "colour_count_opaque": 26,
+   "transparent_px": 70,
+   "corner_px": [
+    [
+     58,
+     14,
+     8,
+     0
+    ],
+    [
+     58,
+     14,
+     8,
+     0
+    ],
+    [
+     58,
+     14,
+     8,
+     0
+    ],
+    [
+     58,
+     14,
+     8,
+     0
+    ]
+   ],
+   "final_path": "design/dungeon/competition/ember/floor-2.png"
+  }
+ }
+}

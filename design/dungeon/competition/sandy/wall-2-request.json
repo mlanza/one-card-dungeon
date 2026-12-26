@@ -1,0 +1,13 @@
+{
+ "prompt": "16-bit pixel art dungeon wall tile, STRICTLY top-down oblique bird's-eye view looking downward at an angle, the same top-down view as the reference floor tiles: a solid impassable barrier of ruined columns across one square sandy sandstone slab. Show THREE white limestone column tops as wide flat ELLIPSES (foreshortened discs seen from above at an angle) in a row across the tile, each ellipse with concentric grey rings, radial cracks running outward from the centre, and a short foreshortened stump side visible below each top so the stumps have differing short heights; the columns are WHITE and pale grey limestone in strong contrast against the warm sandy tan floor ground around them. One fallen white column drum lies diagonally across the base seen from above, an elongated cylinder with elliptical ends and ring marks, small white and sandy rubble chips scattered at the column bases, dark cast shadows falling toward the lower-right of every column onto the sand. Sandy tan cracked pitted ground fills the rest of the slab, beveled slab edges with lighter warm highlight top-left and darker shading bottom-right, slightly rounded slab corners, dark outlines, multiple warm tan tones in the ground and white/grey tones only in the columns. IMPORTANT: absolutely NOT a front elevation, no tall vertical column fronts, no upright pillar fronts facing the viewer \u2014 we look DOWN on the elliptical tops from above at an angle. No numbers, no letters, no symbols, no characters, no monsters, no people. Filling the entire square frame edge to edge.",
+ "refs": [
+  "design/dungeon/competition/sandy/floor-1.png",
+  "design/dungeon/competition/sandy/floor-2.png"
+ ],
+ "model": "openai/gpt-image-2.6-sunburst",
+ "size": "1024x1024",
+ "quality": "medium",
+ "output_format": "png",
+ "background": "opaque",
+ "n": 1
+}

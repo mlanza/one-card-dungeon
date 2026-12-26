@@ -1,0 +1,15 @@
+{
+ "prompt": "16-bit pixel art game sprite of a young owlbear monster, three-quarter view facing slightly left: a tall upright feathered bear body standing straight on two thick plantigrade legs ending in wide taloned feet, arms hanging straight down at its sides ending in large clawed hands, pale grey feathered chest, shaggy mauve-grey-brown feathers and fur with mottled gold patches on the crown, outer arms and toes, tiny folded wings on its back, and an owl head facing forward-left with splayed ear tufts sticking sideways, a flat facial disc, both small amber eyes visible looking left, and a small short hooked beak at the centre of the face. It must read as the strongest of its four monsters but still young and heavy: slow, solid and scruffy, head sunk a little, not majestic or fearsome. Match the reference sprites' pixel-art style, limited palette, dark outlines and two-tone shading, and use the last reference image only for the creature's anatomy and markings. Full body fully inside the frame with empty margin on all sides \u2014 do not crop ear tufts, beak, wings, claws or feet. Plain transparent background, PNG with alpha channel. No text, no numbers, no other characters, no scenery, no watermark.",
+ "refs": [
+  "design/monsters/successors/longarm-sprite.png",
+  "design/monsters/successors/lizard-man-sprite.png",
+  "design/monsters/originals/dragon.png",
+  "design/monsters/process/owlbear/ref-inspiring-2.png"
+ ],
+ "model": "openai/gpt-image-2.6-sunburst",
+ "size": "1024x1024",
+ "quality": "medium",
+ "output_format": "png",
+ "background": "transparent",
+ "n": 1
+}

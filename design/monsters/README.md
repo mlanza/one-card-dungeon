@@ -47,6 +47,34 @@ accord with the stats, tier 1 weakest to tier 4 toughest. Successors use
   profile, gold eye-ray spark (ranged), transparent PNG verified,
   56x62, 41 colours (glow colours reserved in palette). Raw kept in
   `successors/`.
+- `successors/drifting-jelly-sprite.png` — **Drifting Jelly, new Tier 1**
+  (second ladder; see `four-more-spec.md`). Sunburst via OpenRouter
+  ($0.045, attempt 1 accepted), references: lizard man + beholder anchors +
+  spider muse (upright). Transparent PNG, 56x62, 39 colours. Stats:
+  HP2 Spd5 Atk3 Def3 Rng2 (contact sting tentacles). Name TBD.
+- `successors/goblin-sprite.png` — **Goblin, new Tier 2**
+  (second ladder; see `four-more-spec.md`). Sunburst via OpenRouter
+  ($0.045, attempt 1 accepted as excellent), references: drifting jelly +
+  lizard man anchors + skeleton muse (upright). Transparent PNG, 56x62,
+  36 colours. Stats: HP3 Spd4 Atk4 Def4 Rng3 (darts, one in each hand).
+- `successors/longarm-sprite.png` — **Long-armed Brute — filed unused**
+  (kept per Director; not in the second ladder). Sunburst via OpenRouter
+  ($0.045, attempt 1, accepted as art then set aside), references: goblin
+  + lizard man anchors + troll muse. Transparent PNG, 56x62, 31 colours.
+  HP5 Spd3 Atk6 Def6 Rng2 (low club, long clawed arms). Name TBD.
+- `successors/owlbear-sprite.png` — **Owlbear, new Tier 3**
+  (second ladder; see `four-more-spec.md`). Sunburst via OpenRouter
+  (attempt 2 accepted, $0.045; attempts 1 and 3 kept in
+  `process/owlbear/`), references: longarm + lizard man anchors + dragon
+  muse; tall upright stance from the Director-supplied inspiring images
+  in `inspiring/` (traits only, fresh art). Transparent PNG, 56x62,
+  29 colours. Stats: HP5 Spd3 Atk6 Def6 Rng2 (melee brute, beak + talons).
+- `successors/minotaur-sprite.png` — **Minotaur, new Tier 4**
+  (second ladder; see `four-more-spec.md`). Sunburst via OpenRouter
+  ($0.039, attempt 1 accepted as perfect), references: owlbear + lizard
+  man anchors + dragon muse. Transparent PNG, 72x60, 42 colours. Stats:
+  HP5 Spd2 Atk7 Def6 Rng2 (battle axe; bent over on Pan-like legs;
+  most menacing, allowed to fill the box).
 - `successors/cavetroll-sprite.png` — **Cave Troll, Tier 3**.
   Sunburst via OpenRouter (visible subagent cave-troll-gen),
   references: lizard + chimera + beholder anchors + troll muse.

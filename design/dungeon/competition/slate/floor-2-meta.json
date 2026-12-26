@@ -1,0 +1,45 @@
+{
+ "variant": "floor-2",
+ "status": 200,
+ "model": "openai/gpt-image-2.6-sunburst",
+ "usage": {
+  "prompt_tokens": 341,
+  "completion_tokens": 1449,
+  "total_tokens": 1790,
+  "cost": 0.045325,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.045325,
+   "upstream_inference_prompt_cost": 0.001855,
+   "upstream_inference_completions_cost": 0.04347
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 1449
+  }
+ },
+ "cost": 0.045325,
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "opaque",
+  "n": 1
+ },
+ "prompt": "16-bit retro pixel art, top-down view of a DARK SLATE dungeon floor slab: TWO staggered rectangular slate flags side by side filling the whole tile, separated by one stepped near-black green-brown joint running vertically with a jog in the middle, both flags separately beveled (pale top/left edges, dark bottom/right edges), moss tufts clustered along the joint, and the thin crack path different from any single-slab tile: a short crack branching in the right flag only., filling the entire square frame edge to edge, slightly rounded corners. One thick stone slab with a strong bevel: pale cool highlight along the top and left inner edges, deep dark shading along the bottom and right inner edges, multiple blue-grey tones, fine pitting and speckle texture. Colour direction (overrides the warm browns of the references): cold blue-grey slate body, near-black green-brown joints and cracks, small damp moss tufts growing only in cracks and along joints (muted dark green, a few brighter green pixels). Match the reference tiles' chunky pixel scale, crack drawing and shading style \u2014 it must look like it belongs in the same tileset, freshly drawn. Absolutely no numbers, no letters, no symbols, no characters, no monsters, no objects, no scenery. Floor only.",
+ "refs": [
+  "design/dungeon/successors/tiles/brick-wall-v4.png",
+  "design/dungeon/successors/tiles/plain-b.png"
+ ],
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "raw_bytes": 878375,
+ "raw_path": "design/dungeon/competition/slate/raw-floor-2.png"
+}

@@ -29,12 +29,14 @@ the original card's geometry exactly. Concretely:
   (levels 1/5/9 and 3/7/11 use A; 2/6/10 and 4/8/12 use B, alternating
   rotation).
 - `main.js` reads `?skin=` from the URL (`orig` → original webp art,
-  anything else → `alt`, the replacement PNGs, which is the default) and
-  sets `data-skin` on `#dungeon`; CSS picks the background from that.
-  Alt rules are the unqualified defaults; the `[data-skin='orig']` block
-  overrides them. **To add a third skin:** add its two face files to
-  `images/`, add a `[data-skin='<name>']` override block after the orig
-  block, and extend the `skin` ternary in `main.js` `config()`.
+  `alt` → the first replacement PNGs, anything else → `delve`, the
+  Sandy/Slate PNG faces, which is the default) and sets `data-skin` on
+  `#dungeon`; CSS picks the background from that. Alt rules are the
+  unqualified defaults; the `[data-skin='orig']` and
+  `[data-skin='delve']` blocks (in that order) override them. **To add
+  another skin:** add its two face files to `images/`, add a
+  `[data-skin='<name>']` override block after the delve block, and
+  extend the `skin` ternary in `main.js` `config()`.
 - **Geometry is the contract.** A drop-in face must reproduce the
   original layout pixel-for-pixel in structure: 431×600 canvas, tile
   module **74×74** (grid 370×370 at origin (30,112)), ability boxes on
@@ -44,13 +46,24 @@ the original card's geometry exactly. Concretely:
   `design/dungeon/process/numerals/`). Within that geometry the art
   itself is free: successor monsters need not be the same creatures —
   what carries across is each tier's place in the difficulty ladder.
-- **To ship a skin change:** put the faces at `images/a-side.png` /
-  `b-side.png` (keep the assembled masters in `design/dungeon/card/`),
-  bump the `?v=` cache version on those URLs in `main.css`, then verify
-  in the running game at several levels (bands + rotations) and under
-  both `?skin=alt` (default) and `?skin=orig`. The originals
+- **To ship a skin change:** put the faces at `images/{a,b}-side.png`
+  (alt) or `images/{a,b}-side-delve.png` (delve) (keep the assembled
+  masters in `design/dungeon/card/`; compose via
+  `design/dungeon/card/RECIPE.md` + `build_card.py`), bump the `?v=`
+  cache version on those URLs in `main.css`, then verify in the running
+  game at several levels (bands + rotations) and under `?skin=delve`
+  (default), `?skin=alt`, and `?skin=orig`. The originals
   (`images/a-side-orig.webp`, `b-side-orig.webp`) are canonical reference
   and are never overwritten.
+- **Composition workflow (settled with the delve set, 2026-12-26):**
+  HTML/CSS first, PNG second. Compose the face with
+  `design/dungeon/card/build_card.py` (layout data:
+  `GRIDS`/`POOLS`/`FACES`/`NUMERALS`), review it beside the original in
+  a judging tab at equal scale, tune positions from measured in-frame
+  rectangles, check rotation headroom in game coordinates, and only
+  then render the approved HTML to a single 431×600 PNG per side and
+  wire the skin. Full method, export command and pitfalls:
+  `design/dungeon/card/RECIPE.md` — read it before composing a face.
 
 ## Code tour
 
@@ -84,17 +97,29 @@ the original card's geometry exactly. Concretely:
 
 `design/README.md` explains what's what and how to use it — read it
 before art work. The graphics were produced using the Hats (the
-Visual Designer-led process in `image-replacement.md`). Shape, per area
+Visual Designer-led process in `image-replacement.md`). **Review
+surfaces:** the first card set was reviewed on Tinka boards; the delve
+set (new monsters, Sandy/Slate dungeon, card compositions) was reviewed
+in **Pi Roam instead** — HTML widget tabs beside the transcript for
+image judgement (text-free, original-vs-compose side by side at equal
+scale), canvas boards for layout sketches (they hold strokes/text, not
+images), markdown documents for live specs, and Files panes for the
+actual PNGs. No Tinka install is needed for this work; boards/widgets
+are built in and versioned by Roam. Shape, per area
 (`monsters/`, `attributes/`, `dungeon/`):
 
 - `originals/` — crops isolated from the original card sides, with source
   coordinates and stats in the area README. The muse: proportions are
   measured from these, art is authored fresh, never traced.
 - `successors/` — the accepted replacement elements plus kept generator
-  raws (`raw-*.png`). Current mapping: Beholder (T1), Lizard Man (T2),
-  Cave Troll (T3), Chimera (T4); Sunburst attribute icons; dungeon tiles
-  incl. the grey B-side floor set. `dungeon/card/` holds the assembled
-  A/B faces.
+  raws (`raw-*.png`). First-set mapping: Beholder (T1), Lizard Man (T2),
+  Cave Troll (T3), Chimera (T4) in the `alt` skin. The `delve` (default)
+  set: Drifting Jelly (T1), Goblin (T2), Owlbear (T3), Minotaur (T4) —
+  see `monsters/four-more-spec.md` for stats/spec and
+  `dungeon/competition/` for the Sandy/Slate tile competition (Ember
+  filed; long-armed brute filed unused, all kept). Sunburst attribute
+  icons are shared by both skins. `dungeon/card/` holds the assembled
+  A/B masters, the generator (`build_card.py`) and `RECIPE.md`.
 - `process/<job>/` — how each accepted element was made: `gen.py`
   (prompt, model `openai/gpt-image-2.6-sunburst`, reference images),
   `post.py` (deterministic alpha-trim / exact-size fit / ≤64-colour

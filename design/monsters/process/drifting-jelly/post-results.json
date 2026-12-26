@@ -1,0 +1,63 @@
+{
+ "raw": "design/monsters/successors/raw-drifting-jelly.png",
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGBA",
+ "raw_alpha_extrema": [
+  0,
+  254
+ ],
+ "trim_bbox": [
+  282,
+  282,
+  704,
+  724
+ ],
+ "trim_size": [
+  422,
+  442
+ ],
+ "fit_size": [
+  56,
+  59
+ ],
+ "canvas_size": [
+  56,
+  62
+ ],
+ "canvas_alpha_extrema": [
+  0,
+  254
+ ],
+ "refs": [
+  "design/monsters/successors/lizard-man-sprite.png",
+  "design/monsters/successors/beholder-sprite.png",
+  "design/monsters/process/drifting-jelly/ref-spider-upright.png"
+ ],
+ "ref_kept_pixels": {
+  "design/monsters/successors/lizard-man-sprite.png": 1344,
+  "design/monsters/successors/beholder-sprite.png": 1124,
+  "design/monsters/process/drifting-jelly/ref-spider-upright.png": 1526
+ },
+ "generated_resized_pixels": 1972,
+ "palette_total": 62,
+ "explicit_glow_added": [],
+ "glow_candidates_top": [],
+ "final": "design/monsters/successors/drifting-jelly-sprite.png",
+ "final_size": [
+  56,
+  62
+ ],
+ "final_alpha_extrema": [
+  0,
+  254
+ ],
+ "final_colours_used": 39,
+ "final_glow_colours": [],
+ "alpha_floor": 10,
+ "composite_4x": "design/monsters/process/drifting-jelly/final-on-black-4x.png",
+ "raw_composite_full": "design/monsters/process/drifting-jelly/raw1-on-black-full.png",
+ "raw_composite_thumb": "design/monsters/process/drifting-jelly/raw1-on-black-thumb.png"
+}

@@ -1,0 +1,136 @@
+{
+ "raw": "design/monsters/successors/raw-owlbear.png",
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGBA",
+ "raw_alpha_extrema": [
+  0,
+  254
+ ],
+ "trim_bbox": [
+  159,
+  104,
+  782,
+  921
+ ],
+ "trim_size": [
+  623,
+  817
+ ],
+ "fit_size": [
+  47,
+  62
+ ],
+ "canvas_size": [
+  56,
+  62
+ ],
+ "canvas_alpha_extrema": [
+  0,
+  254
+ ],
+ "refs": [
+  "design/monsters/successors/longarm-sprite.png",
+  "design/monsters/successors/lizard-man-sprite.png",
+  "design/monsters/originals/dragon.png"
+ ],
+ "ref_kept_pixels": {
+  "design/monsters/successors/longarm-sprite.png": 1441,
+  "design/monsters/successors/lizard-man-sprite.png": 1344,
+  "design/monsters/originals/dragon.png": 2540
+ },
+ "generated_resized_pixels": 2039,
+ "palette_total": 62,
+ "explicit_glow_added": [],
+ "glow_candidates_top": [
+  [
+   [
+    182,
+    129,
+    91
+   ],
+   2
+  ],
+  [
+   [
+    184,
+    130,
+    91
+   ],
+   1
+  ],
+  [
+   [
+    182,
+    133,
+    95
+   ],
+   1
+  ],
+  [
+   [
+    181,
+    126,
+    89
+   ],
+   1
+  ],
+  [
+   [
+    182,
+    126,
+    89
+   ],
+   1
+  ],
+  [
+   [
+    181,
+    124,
+    90
+   ],
+   1
+  ],
+  [
+   [
+    182,
+    128,
+    89
+   ],
+   1
+  ],
+  [
+   [
+    183,
+    130,
+    93
+   ],
+   1
+  ],
+  [
+   [
+    182,
+    128,
+    92
+   ],
+   1
+  ]
+ ],
+ "final": "design/monsters/successors/owlbear-sprite.png",
+ "final_size": [
+  56,
+  62
+ ],
+ "final_alpha_extrema": [
+  0,
+  254
+ ],
+ "final_colours_used": 34,
+ "final_glow_colours": [],
+ "alpha_floor": 10,
+ "composite_4x": "design/monsters/process/owlbear/final-on-black-4x.png",
+ "raw_composite_full": "design/monsters/process/owlbear/raw1-on-black-full.png",
+ "raw_composite_thumb": "design/monsters/process/owlbear/raw1-on-black-thumb.png"
+}

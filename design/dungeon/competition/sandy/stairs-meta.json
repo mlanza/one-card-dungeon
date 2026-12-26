@@ -1,0 +1,45 @@
+{
+ "variant": "stairs",
+ "status": 200,
+ "model": "openai/gpt-image-2.6-sunburst",
+ "usage": {
+  "prompt_tokens": 281,
+  "completion_tokens": 1449,
+  "total_tokens": 1730,
+  "cost": 0.045025,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.045025,
+   "upstream_inference_prompt_cost": 0.001555,
+   "upstream_inference_completions_cost": 0.04347
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 1449
+  }
+ },
+ "cost": 0.045025,
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "opaque",
+  "n": 1
+ },
+ "prompt": "16-bit pixel art dungeon tile, top-down view: one square sandstone slab carved into four broad straight stone steps descending from the top of the tile to the bottom, seen from above at a slight angle so each step tread and riser is visible, warm sandy tan treads with lighter warm highlight on the top and left edge of each tread, dark brown shadow bands on each riser, pitted speckle and a few small dark cracks in the stone, beveled outer slab edges with lighter highlight top-left and darker shading bottom-right, slightly rounded outer corners, clearly readable as broad descending stairs across the whole tile, dark outlines, 16-bit pixel art dungeon tile filling the entire square frame edge to edge, no people, no objects. Match the reference tiles' warm sandy tan/brown palette, pixel scale, dark outlines, cracked pitted stone texture and bevel shading exactly \u2014 same tileset family as the references, freshly drawn. Absolutely no numbers, no letters, no symbols, no characters, no monsters.",
+ "refs": [
+  "design/dungeon/competition/sandy/floor-1.png",
+  "design/dungeon/competition/sandy/floor-2.png"
+ ],
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "raw_bytes": 1011906,
+ "raw_path": "/Users/mlanza/Documents/one-card-dungeon/design/dungeon/competition/sandy/raw-stairs.png"
+}

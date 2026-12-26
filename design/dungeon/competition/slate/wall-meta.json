@@ -1,0 +1,45 @@
+{
+ "variant": "wall",
+ "status": 200,
+ "model": "openai/gpt-image-2.6-sunburst",
+ "usage": {
+  "prompt_tokens": 344,
+  "completion_tokens": 1449,
+  "total_tokens": 1793,
+  "cost": 0.04534,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.04534,
+   "upstream_inference_prompt_cost": 0.00187,
+   "upstream_inference_completions_cost": 0.04347
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 1449
+  }
+ },
+ "cost": 0.04534,
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "opaque",
+  "n": 1
+ },
+ "prompt": "16-bit retro pixel art, top-down view of a SOLID IMPASSABLE WALL tile: a heaped PILE OF RUBBLE / BOULDERS filling the entire tile \u2014 several large dark slate boulders and shattered slate slabs piled together with near-black green-brown gaps between them, moss tucked into the gaps, cool pale highlight on the upper-left faces of the upper boulders, deep shadow at the base and in the crevices, heavy solid mass with no flat walkable floor showing, pitted rough stone texture., filling the entire square frame edge to edge, slightly rounded corners, in the EXACT same family as the dark slate reference tile(s): cold blue-grey slate body (#5a7185 to #2c3b49 tones), pale cool highlight #c3d3dd along top and left bevel edges, deep shadow #141d24 along bottom and right edges, near-black green-brown joints and cracks, small damp moss tufts (#4a662f, #6e8f47) only in cracks/joints/gaps, fine pitting and speckle texture, chunky pixel scale matching the references. Colour direction overrides any warm tan/brown in the motif references. Absolutely no numbers, no letters, no symbols, no characters, no monsters, no objects, no scenery.",
+ "refs": [
+  "design/dungeon/competition/slate/floor-2.png",
+  "design/dungeon/successors/tiles2/boulder-wall.png"
+ ],
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "raw_bytes": 1054596,
+ "raw_path": "design/dungeon/competition/slate/raw-wall.png"
+}

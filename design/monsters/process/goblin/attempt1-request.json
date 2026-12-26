@@ -1,0 +1,14 @@
+{
+ "prompt": "16-bit pixel art game sprite of a scrawny goblin monster, slight profile facing left: a small hunched goblin with oversized long pointed ears, a long crooked nose and a sharp-toothed grin, wearing patched ragged clothes and a scavenged belt, holding a small plain throwing dart in each hand \u2014 the near hand dart pointing forward to the left, the far hand dart raised beside its shoulder \u2014 both darts small. It must read as a middling, tricksy tier monster: scrappy and quick, not mighty or majestic. Match the reference sprites' pixel-art style, limited palette, dark outlines and two-tone shading. Full body fully inside the frame with empty margin on all sides \u2014 do not crop the ears, nose, darts, hands or feet. Plain transparent background, PNG with alpha channel. No text, no numbers, no other characters, no scenery.",
+ "refs": [
+  "design/monsters/successors/drifting-jelly-sprite.png",
+  "design/monsters/successors/lizard-man-sprite.png",
+  "design/monsters/process/goblin/ref-skeleton-upright.png"
+ ],
+ "model": "openai/gpt-image-2.6-sunburst",
+ "size": "1024x1024",
+ "quality": "medium",
+ "output_format": "png",
+ "background": "transparent",
+ "n": 1
+}

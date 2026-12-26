@@ -1,0 +1,13 @@
+{
+ "prompt": "16-bit retro pixel-art top-down dungeon floor tile, one single square slab filling the entire square frame edge to edge, no background visible around it, no border frame beyond the slab's own bevel. Warm EMBER terracotta palette only: reddish clay and burnt-orange packed earth, darker burnt umber-brown edges, warm amber-orange highlight on the top and LEFT bevel edges, deep dark reddish-brown shading on the bottom and RIGHT bevel edges. Multiple warm tones, packed-earth speckle, fine pitting, small pits and hairline cracks across the surface. Rounded corners on the slab itself. Match the reference tiles' pixel scale, crack style and bevel lighting direction exactly, recolouring their tan stone into saturated terracotta clay. Absolutely no numbers, no letters, no symbols, no characters, no monsters, no objects, no scenery, no walls, no stairs on the tile. Floor only. Layout: ONE large broad rounded terracotta paver slab occupying the whole tile, with a branching dark crack path running diagonally across it and scattered speckle/pitting.",
+ "refs": [
+  "design/dungeon/originals/plain-a.png",
+  "design/dungeon/successors/tiles/plain-a.png"
+ ],
+ "model": "openai/gpt-image-2.6-sunburst",
+ "size": "1024x1024",
+ "quality": "medium",
+ "output_format": "png",
+ "background": "opaque",
+ "n": 1
+}

@@ -31,7 +31,7 @@ function config(){
   const level = _.maybe(params.get("level"), _.blot, parseInt) || 1;
   const seed = _.maybe(params.get("seed"), _.blot, parseInt);
   const scenario = params.get("scenario");
-  const skin = params.get("skin") === "orig" ? "orig" : "alt";  // card skin: alt (replacement PNGs) by default, orig (original webp art) via ?skin=orig
+  const skin = params.get("skin") === "orig" ? "orig" : params.get("skin") === "alt" ? "alt" : "delve";  // card skin: delve (Sandy/Slate PNGs) by default, alt (previous replacement PNGs) via ?skin=alt, orig (original webp art) via ?skin=orig
   const abilities = _.chain(o.skills, _.reduce(function(memo, key){
     const value = _.maybe(params.get(key), _.blot, parseInt);
     return _.isNil(value) ? memo : _.assoc(memo, key, value);

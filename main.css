@@ -144,6 +144,19 @@ body[data-phase='end of level'] #dungeon {
 #dungeon:is([data-level='4'], [data-level='8'], [data-level='12'])[data-skin='orig'] {
   background-image: url(./images/b-side-orig.webp);
 }
+/* skin=delve (new default): Sandy A / Slate B PNG faces composed in design/dungeon/card/ */
+#dungeon:is([data-level='1'], [data-level='5'], [data-level='9'])[data-skin='delve'] {
+  background-image: url(./images/a-side-delve.png?v=11);
+}
+#dungeon:is([data-level='2'], [data-level='6'], [data-level='10'])[data-skin='delve'] {
+  background-image: url(./images/b-side-delve.png?v=11);
+}
+#dungeon:is([data-level='3'], [data-level='7'], [data-level='11'])[data-skin='delve'] {
+  background-image: url(./images/a-side-delve.png?v=11);
+}
+#dungeon:is([data-level='4'], [data-level='8'], [data-level='12'])[data-skin='delve'] {
+  background-image: url(./images/b-side-delve.png?v=11);
+}
 #occupants {
   list-style: none;
   padding: 0;

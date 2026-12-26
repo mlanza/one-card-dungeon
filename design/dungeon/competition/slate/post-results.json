@@ -1,0 +1,36 @@
+{
+ "palette_count": 49,
+ "radius": 9,
+ "variants": {
+  "floor-1": {
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "final_size": [
+    74,
+    74
+   ],
+   "mode": "RGBA",
+   "colour_count_opaque": 35,
+   "transparent_corner_px": 84,
+   "final_path": "design/dungeon/competition/slate/floor-1.png",
+   "preview_path": "design/dungeon/competition/slate/floor-1-on-black-4x.png"
+  },
+  "floor-2": {
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "final_size": [
+    74,
+    74
+   ],
+   "mode": "RGBA",
+   "colour_count_opaque": 33,
+   "transparent_corner_px": 84,
+   "final_path": "design/dungeon/competition/slate/floor-2.png",
+   "preview_path": "design/dungeon/competition/slate/floor-2-on-black-4x.png"
+  }
+ }
+}

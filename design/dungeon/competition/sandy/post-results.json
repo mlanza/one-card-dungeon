@@ -1,0 +1,35 @@
+{
+ "palette_count": 63,
+ "variants": {
+  "floor-1": {
+   "final_path": "/Users/mlanza/Documents/one-card-dungeon/design/dungeon/competition/sandy/floor-1.png",
+   "final_size": [
+    74,
+    74
+   ],
+   "alpha_extrema": [
+    0,
+    255
+   ],
+   "colour_count_opaque_rgb": 44,
+   "transparent_px": 84,
+   "semi_transparent_px": 0,
+   "preview": "floor-1-on-black-4x.png"
+  },
+  "floor-2": {
+   "final_path": "/Users/mlanza/Documents/one-card-dungeon/design/dungeon/competition/sandy/floor-2.png",
+   "final_size": [
+    74,
+    74
+   ],
+   "alpha_extrema": [
+    0,
+    255
+   ],
+   "colour_count_opaque_rgb": 43,
+   "transparent_px": 84,
+   "semi_transparent_px": 0,
+   "preview": "floor-2-on-black-4x.png"
+  }
+ }
+}

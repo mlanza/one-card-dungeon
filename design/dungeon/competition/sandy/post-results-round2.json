@@ -1,0 +1,66 @@
+{
+ "palette_source": "palette64.json (round-1, verbatim)",
+ "palette_count": 63,
+ "variants": {
+  "floor-3": {
+   "final_path": "/Users/mlanza/Documents/one-card-dungeon/design/dungeon/competition/sandy/floor-3.png",
+   "final_size": [
+    74,
+    74
+   ],
+   "alpha_extrema": [
+    0,
+    255
+   ],
+   "colour_count_opaque_rgb": 24,
+   "transparent_px": 84,
+   "semi_transparent_px": 0,
+   "preview": "floor-3-on-black-4x.png"
+  },
+  "floor-4": {
+   "final_path": "/Users/mlanza/Documents/one-card-dungeon/design/dungeon/competition/sandy/floor-4.png",
+   "final_size": [
+    74,
+    74
+   ],
+   "alpha_extrema": [
+    0,
+    255
+   ],
+   "colour_count_opaque_rgb": 34,
+   "transparent_px": 84,
+   "semi_transparent_px": 0,
+   "preview": "floor-4-on-black-4x.png"
+  },
+  "stairs": {
+   "final_path": "/Users/mlanza/Documents/one-card-dungeon/design/dungeon/competition/sandy/stairs.png",
+   "final_size": [
+    74,
+    74
+   ],
+   "alpha_extrema": [
+    0,
+    255
+   ],
+   "colour_count_opaque_rgb": 24,
+   "transparent_px": 84,
+   "semi_transparent_px": 0,
+   "preview": "stairs-on-black-4x.png"
+  },
+  "wall": {
+   "final_path": "/Users/mlanza/Documents/one-card-dungeon/design/dungeon/competition/sandy/wall.png",
+   "final_size": [
+    74,
+    74
+   ],
+   "alpha_extrema": [
+    0,
+    255
+   ],
+   "colour_count_opaque_rgb": 30,
+   "transparent_px": 84,
+   "semi_transparent_px": 0,
+   "preview": "wall-on-black-4x.png"
+  }
+ }
+}

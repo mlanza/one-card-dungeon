@@ -1,0 +1,13 @@
+{
+ "prompt": "Redraw the first reference tile with the SAME composition and viewpoint: a top-down oblique bird's-eye view looking downward at an angle on a solid impassable barrier of ruined columns across one square slab \u2014 three white limestone column tops as wide flat ellipses with concentric grey rings and radial cracks, short foreshortened stumps of differing heights, a fallen white column drum lying diagonally across the base seen from above, small rubble chips at the bases, dark cast shadows toward the lower-right. Keep that exact layout, viewpoint and white column shapes. ONLY change the ground colour: the sandy ground around the columns must match the second reference floor tile EXACTLY \u2014 the same warm tan tones, same luminance, same muted sandy palette and fine speckle texture as that floor tile, NOT orange, NOT saturated, NOT darker or redder than the reference sand. The columns stay white and pale grey limestone, clearly contrasting against the matched sandy ground. Beveled slab edges with lighter warm highlight top-left and darker shading bottom-right, slightly rounded slab corners, dark outlines, 16-bit pixel art, filling the entire square frame edge to edge. No front elevation, no tall vertical column fronts. No numbers, no letters, no symbols, no characters, no monsters, no people.",
+ "refs": [
+  "design/dungeon/competition/sandy/wall-attempt2.png",
+  "design/dungeon/competition/sandy/floor-1.png"
+ ],
+ "model": "openai/gpt-image-2.6-sunburst",
+ "size": "1024x1024",
+ "quality": "medium",
+ "output_format": "png",
+ "background": "opaque",
+ "n": 1
+}

@@ -1,0 +1,45 @@
+{
+ "variant": "floor-2",
+ "status": 200,
+ "model": "openai/gpt-image-2.6-sunburst",
+ "usage": {
+  "prompt_tokens": 259,
+  "completion_tokens": 1449,
+  "total_tokens": 1708,
+  "cost": 0.044915,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.044915,
+   "upstream_inference_prompt_cost": 0.001445,
+   "upstream_inference_completions_cost": 0.04347
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 1449
+  }
+ },
+ "cost": 0.044915,
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "opaque",
+  "n": 1
+ },
+ "prompt": "16-bit pixel art dungeon floor tile, top-down view, one square sandstone floor slab split into four large flagstones in a 2x2 arrangement with dark grout joints between them, warm sandy tan and light brown stone filling the square frame edge to edge, each flagstone with its own small dark cracks and pitted speckle texture, beveled outer slab edges with a lighter warm highlight along the top and left edges and darker shading along the bottom and right edges, slightly rounded outer corners, multiple warm tan/brown tones, dark outlines, 16-bit pixel art. Match the reference tiles' warm sandy palette, pixel scale, outline and cracked-stone shading style \u2014 fresher and cleaner than the references, same tileset family. Floor only: absolutely no numbers, no letters, no symbols, no characters, no monsters, no objects, no scenery, no walls, no stairs on the tile.",
+ "refs": [
+  "design/dungeon/originals/plain-a.png",
+  "design/dungeon/successors/tiles/plain-a.png"
+ ],
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "raw_bytes": 1133002,
+ "raw_path": "/Users/mlanza/Documents/one-card-dungeon/design/dungeon/competition/sandy/raw-floor-2.png"
+}

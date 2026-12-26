@@ -1,0 +1,15 @@
+{
+ "prompt": "16-bit pixel art game sprite of a lumbering bull-headed brute monster, slight profile facing left: a massive hunched body bent far forward over digitigrade goat-like legs that bend backwards at the knee like a Pan, ending in cloven hooves, a bull head with curved horns lowered at the front, long thick arms hanging down with the near hand gripping a broad battle axe held low and forward, shaggy dark fur over heavy shoulders, a small tail. It must read as the MOST MENACING monster in its set: huge, heavy and lumbering, filling the whole frame, but still a game sprite with dark outlines and two-tone shading. Match the reference sprites' pixel-art style, limited palette, dark outlines and two-tone shading. Full body fully inside the frame with empty margin on all sides \u2014 do not crop the horns, axe blade, hands, knees or hooves. Plain transparent background, PNG with alpha channel. No text, no numbers, no other characters, no scenery.",
+ "refs": [
+  "design/monsters/successors/owlbear-sprite.png",
+  "design/monsters/successors/lizard-man-sprite.png",
+  "design/monsters/originals/dragon.png"
+ ],
+ "model": "openai/gpt-image-2.6-sunburst",
+ "size": "1280x1024",
+ "aspect_ratio": "5:4",
+ "quality": "medium",
+ "output_format": "png",
+ "background": "transparent",
+ "n": 1
+}

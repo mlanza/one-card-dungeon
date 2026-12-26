@@ -1,0 +1,30 @@
+{
+ "palette_source": "palette-wall2.json (mediancut 64, refs+sprite, extended whites/greys)",
+ "palette_count": 64,
+ "variants": {
+  "wall": {
+   "final_path": "/Users/mlanza/Documents/one-card-dungeon/design/dungeon/competition/sandy/wall.png",
+   "final_size": [
+    74,
+    74
+   ],
+   "alpha_extrema": [
+    0,
+    255
+   ],
+   "colour_count_opaque_rgb": 51,
+   "transparent_px": 84,
+   "semi_transparent_px": 0,
+   "preview": "wall-on-black-4x.png",
+   "attempt": 2,
+   "raw": "raw-wall-2.png",
+   "preserved_attempt1": [
+    "wall-attempt1.png",
+    "wall-on-black-4x-attempt1.png",
+    "raw-wall-attempt1.png"
+   ],
+   "near_white_px_luminance_gt180": 873,
+   "sand_px_luminance_90_180": 3521
+  }
+ }
+}

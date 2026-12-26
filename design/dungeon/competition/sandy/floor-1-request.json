@@ -1,0 +1,13 @@
+{
+ "prompt": "16-bit pixel art dungeon floor tile, top-down view, one broad single sandstone floor slab, warm sandy tan and light brown stone filling the square frame edge to edge, a few dark jagged crack lines crossing it, pitted speckle texture, beveled slab edges with a lighter warm highlight along the top and left edges and darker shading along the bottom and right edges, slightly rounded slab corners, multiple warm tan/brown tones, dark outlines, 16-bit pixel art. Match the reference tiles' warm sandy palette, pixel scale, outline and cracked-stone shading style \u2014 fresher and cleaner than the references, same tileset family. Floor only: absolutely no numbers, no letters, no symbols, no characters, no monsters, no objects, no scenery, no walls, no stairs on the tile.",
+ "refs": [
+  "design/dungeon/originals/plain-a.png",
+  "design/dungeon/successors/tiles/plain-a.png"
+ ],
+ "model": "openai/gpt-image-2.6-sunburst",
+ "size": "1024x1024",
+ "quality": "medium",
+ "output_format": "png",
+ "background": "opaque",
+ "n": 1
+}

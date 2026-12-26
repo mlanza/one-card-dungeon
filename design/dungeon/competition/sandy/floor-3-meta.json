@@ -1,0 +1,45 @@
+{
+ "variant": "floor-3",
+ "status": 200,
+ "model": "openai/gpt-image-2.6-sunburst",
+ "usage": {
+  "prompt_tokens": 246,
+  "completion_tokens": 1449,
+  "total_tokens": 1695,
+  "cost": 0.04485,
+  "is_byok": false,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "cost_details": {
+   "upstream_inference_cost": 0.04485,
+   "upstream_inference_prompt_cost": 0.00138,
+   "upstream_inference_completions_cost": 0.04347
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "image_tokens": 1449
+  }
+ },
+ "cost": 0.04485,
+ "cfg": {
+  "model": "openai/gpt-image-2.6-sunburst",
+  "size": "1024x1024",
+  "quality": "medium",
+  "output_format": "png",
+  "background": "opaque",
+  "n": 1
+ },
+ "prompt": "16-bit pixel art dungeon tile, top-down view: one square sandstone floor slab made of three wide horizontal stone bands stacked top to bottom like broad flagstone courses, with two dark horizontal grout seams between the bands and short staggered vertical joints, each band in warm sandy tan with its own dark cracks and pitted speckle, beveled outer slab edges with lighter warm highlight along top and left edges and darker shading along bottom and right edges, slightly rounded outer corners, dark outlines, 16-bit pixel art dungeon floor tile filling the entire square frame edge to edge. Match the reference tiles' warm sandy tan/brown palette, pixel scale, dark outlines, cracked pitted stone texture and bevel shading exactly \u2014 same tileset family as the references, freshly drawn. Absolutely no numbers, no letters, no symbols, no characters, no monsters.",
+ "refs": [
+  "design/dungeon/competition/sandy/floor-1.png",
+  "design/dungeon/competition/sandy/floor-2.png"
+ ],
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGB",
+ "raw_bytes": 1108918,
+ "raw_path": "/Users/mlanza/Documents/one-card-dungeon/design/dungeon/competition/sandy/raw-floor-3.png"
+}

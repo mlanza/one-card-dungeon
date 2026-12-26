@@ -1,0 +1,132 @@
+{
+ "raw": "design/monsters/successors/raw-goblin.png",
+ "raw_size": [
+  1024,
+  1024
+ ],
+ "raw_mode": "RGBA",
+ "raw_alpha_extrema": [
+  0,
+  254
+ ],
+ "trim_bbox": [
+  112,
+  171,
+  833,
+  915
+ ],
+ "trim_size": [
+  721,
+  744
+ ],
+ "fit_size": [
+  56,
+  58
+ ],
+ "canvas_size": [
+  56,
+  62
+ ],
+ "canvas_alpha_extrema": [
+  0,
+  253
+ ],
+ "refs": [
+  "design/monsters/successors/drifting-jelly-sprite.png",
+  "design/monsters/successors/lizard-man-sprite.png",
+  "design/monsters/process/goblin/ref-skeleton-upright.png"
+ ],
+ "ref_kept_pixels": {
+  "design/monsters/successors/drifting-jelly-sprite.png": 1972,
+  "design/monsters/successors/lizard-man-sprite.png": 1344,
+  "design/monsters/process/goblin/ref-skeleton-upright.png": 1562
+ },
+ "generated_resized_pixels": 1505,
+ "palette_total": 63,
+ "explicit_glow_added": [
+  [
+   225,
+   177,
+   95
+  ]
+ ],
+ "glow_candidates_top": [
+  [
+   [
+    181,
+    128,
+    92
+   ],
+   2
+  ],
+  [
+   [
+    181,
+    127,
+    92
+   ],
+   2
+  ],
+  [
+   [
+    225,
+    177,
+    95
+   ],
+   1
+  ],
+  [
+   [
+    181,
+    129,
+    93
+   ],
+   1
+  ],
+  [
+   [
+    181,
+    125,
+    90
+   ],
+   1
+  ],
+  [
+   [
+    182,
+    130,
+    94
+   ],
+   1
+  ],
+  [
+   [
+    182,
+    129,
+    96
+   ],
+   1
+  ]
+ ],
+ "final": "design/monsters/successors/goblin-sprite.png",
+ "final_size": [
+  56,
+  62
+ ],
+ "final_alpha_extrema": [
+  0,
+  253
+ ],
+ "final_colours_used": 36,
+ "final_glow_colours": [
+  [
+   225,
+   177,
+   95
+  ]
+ ],
+ "alpha_floor": 10,
+ "composite_4x": "design/monsters/process/goblin/final-on-black-4x.png",
+ "raw_composite_full": "design/monsters/process/goblin/raw1-on-black-full.png",
+ "raw_composite_thumb": "design/monsters/process/goblin/raw1-on-black-thumb.png"
+}

@@ -1,0 +1,67 @@
+{
+ "palette_source": "palette-wall3.json (restricted: sandy=round-1 tones from floor-1, whites/greys extended for columns, total <=64)",
+ "palette_count": 60,
+ "variants": {
+  "wall": {
+   "final_path": "/Users/mlanza/Documents/one-card-dungeon/design/dungeon/competition/sandy/wall.png",
+   "final_size": [
+    74,
+    74
+   ],
+   "alpha_extrema": [
+    0,
+    255
+   ],
+   "colour_count_opaque_rgb": 52,
+   "palette_count": 60,
+   "sandy_palette_count": 44,
+   "white_palette_count": 16,
+   "transparent_px": 84,
+   "semi_transparent_px": 0,
+   "preview": "wall-on-black-4x.png",
+   "attempt": 3,
+   "raw": "raw-wall-3.png",
+   "preserved_attempt2": [
+    "wall-attempt2.png",
+    "wall-on-black-4x-attempt2.png",
+    "raw-wall-attempt2.png"
+   ],
+   "colour_match": {
+    "floor_1_ground": {
+     "n_px": 5392,
+     "mean_rgb": [
+      175.79,
+      126.54,
+      83.43
+     ],
+     "mean_luminance": 128.59,
+     "mean_hex": "#b07f53"
+    },
+    "wall_attempt2_ground": {
+     "n_px": 4285,
+     "mean_rgb": [
+      167.1,
+      113.4,
+      70.09
+     ],
+     "mean_luminance": 116.86,
+     "mean_hex": "#a77146"
+    },
+    "wall_attempt3_ground": {
+     "n_px": 4964,
+     "mean_rgb": [
+      170.71,
+      124.26,
+      84.3
+     ],
+     "mean_luminance": 126.42,
+     "mean_hex": "#ab7c54"
+    },
+    "wall_attempt3_white_px": 428,
+    "mean_abs_channel_diff_attempt3_vs_floor1": 2.74,
+    "mean_abs_channel_diff_attempt2_vs_floor1": 11.72,
+    "note": "ground = opaque non-white pixels (white test: max-min<=42 and mean>=135); new wall ground is force-mapped onto floor-1's round-1 sandy tones, so its mean is anchored to floor-1 by construction"
+   }
+  }
+ }
+}

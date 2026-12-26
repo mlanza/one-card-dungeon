@@ -1,0 +1,63 @@
+{
+ "raw": "design/monsters/successors/raw-minotaur.png",
+ "raw_size": [
+  1280,
+  1024
+ ],
+ "raw_mode": "RGBA",
+ "raw_alpha_extrema": [
+  0,
+  254
+ ],
+ "trim_bbox": [
+  49,
+  15,
+  1217,
+  1004
+ ],
+ "trim_size": [
+  1168,
+  989
+ ],
+ "fit_size": [
+  71,
+  60
+ ],
+ "canvas_size": [
+  72,
+  60
+ ],
+ "canvas_alpha_extrema": [
+  0,
+  254
+ ],
+ "refs": [
+  "design/monsters/successors/owlbear-sprite.png",
+  "design/monsters/successors/lizard-man-sprite.png",
+  "design/monsters/originals/dragon.png"
+ ],
+ "ref_kept_pixels": {
+  "design/monsters/successors/owlbear-sprite.png": 1782,
+  "design/monsters/successors/lizard-man-sprite.png": 1344,
+  "design/monsters/originals/dragon.png": 2540
+ },
+ "generated_resized_pixels": 2546,
+ "palette_total": 62,
+ "explicit_glow_added": [],
+ "glow_candidates_top": [],
+ "final": "design/monsters/successors/minotaur-sprite.png",
+ "final_size": [
+  72,
+  60
+ ],
+ "final_alpha_extrema": [
+  0,
+  254
+ ],
+ "final_colours_used": 42,
+ "final_glow_colours": [],
+ "alpha_floor": 10,
+ "composite_4x": "design/monsters/process/minotaur/final-on-black-4x.png",
+ "raw_composite_full": "design/monsters/process/minotaur/raw1-on-black-full.png",
+ "raw_composite_thumb": "design/monsters/process/minotaur/raw1-on-black-thumb.png"
+}

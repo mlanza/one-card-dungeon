@@ -1,0 +1,67 @@
+{
+ "palette_source": "palette.json (round-1, unchanged)",
+ "palette_count": 49,
+ "radius": 9,
+ "variants": {
+  "floor-3": {
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "final_size": [
+    74,
+    74
+   ],
+   "mode": "RGBA",
+   "colour_count_opaque": 32,
+   "transparent_corner_px": 84,
+   "final_path": "design/dungeon/competition/slate/floor-3.png",
+   "preview_path": "design/dungeon/competition/slate/floor-3-on-black-4x.png"
+  },
+  "floor-4": {
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "final_size": [
+    74,
+    74
+   ],
+   "mode": "RGBA",
+   "colour_count_opaque": 35,
+   "transparent_corner_px": 84,
+   "final_path": "design/dungeon/competition/slate/floor-4.png",
+   "preview_path": "design/dungeon/competition/slate/floor-4-on-black-4x.png"
+  },
+  "stairs": {
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "final_size": [
+    74,
+    74
+   ],
+   "mode": "RGBA",
+   "colour_count_opaque": 30,
+   "transparent_corner_px": 84,
+   "final_path": "design/dungeon/competition/slate/stairs.png",
+   "preview_path": "design/dungeon/competition/slate/stairs-on-black-4x.png"
+  },
+  "wall": {
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "final_size": [
+    74,
+    74
+   ],
+   "mode": "RGBA",
+   "colour_count_opaque": 34,
+   "transparent_corner_px": 84,
+   "final_path": "design/dungeon/competition/slate/wall.png",
+   "preview_path": "design/dungeon/competition/slate/wall-on-black-4x.png"
+  }
+ }
+}

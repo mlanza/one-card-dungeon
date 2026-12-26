@@ -1,0 +1,13 @@
+{
+ "prompt": "16-bit pixel art dungeon tile, top-down view: a solid impassable ruined colonnade barrier on one square sandstone slab: a row of three broken sandstone column stumps side by side across the tile, each column made of stacked cracked cylindrical drums of differing heights (tallest in the middle, shortest broken stump on the right), with column bases at the bottom, one fallen cylindrical column segment lying horizontally at the base in front of the columns, small sandy rubble chips scattered at their feet, all warm sandy tan and light brown stone with dark cracks, pitted speckle, lighter warm highlight on the top and left edges and darker shading on the bottom and right edges of every drum, beveled rounded slab edge framing the tile, dark outlines, 16-bit pixel art dungeon wall tile filling the entire square frame edge to edge, heavy solid barrier, no people, no monsters, no numbers. Match the reference tiles' warm sandy tan/brown palette, pixel scale, dark outlines, cracked pitted stone texture and bevel shading exactly \u2014 same tileset family as the references, freshly drawn. Absolutely no numbers, no letters, no symbols, no characters, no monsters.",
+ "refs": [
+  "design/dungeon/competition/sandy/floor-1.png",
+  "design/dungeon/competition/sandy/floor-2.png"
+ ],
+ "model": "openai/gpt-image-2.6-sunburst",
+ "size": "1024x1024",
+ "quality": "medium",
+ "output_format": "png",
+ "background": "opaque",
+ "n": 1
+}

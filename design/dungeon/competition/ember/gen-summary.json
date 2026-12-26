@@ -1,0 +1,95 @@
+{
+ "total_cost": 0.09027,
+ "results": [
+  {
+   "variant": "floor-1",
+   "status": 200,
+   "model": "openai/gpt-image-2.6-sunburst",
+   "usage": {
+    "prompt_tokens": 293,
+    "completion_tokens": 1449,
+    "total_tokens": 1742,
+    "cost": 0.045085,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.045085,
+     "upstream_inference_prompt_cost": 0.001615,
+     "upstream_inference_completions_cost": 0.04347
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 1449
+    }
+   },
+   "cost": 0.045085,
+   "cfg": {
+    "model": "openai/gpt-image-2.6-sunburst",
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png",
+    "background": "opaque",
+    "n": 1
+   },
+   "prompt": "16-bit retro pixel-art top-down dungeon floor tile, one single square slab filling the entire square frame edge to edge, no background visible around it, no border frame beyond the slab's own bevel. Warm EMBER terracotta palette only: reddish clay and burnt-orange packed earth, darker burnt umber-brown edges, warm amber-orange highlight on the top and LEFT bevel edges, deep dark reddish-brown shading on the bottom and RIGHT bevel edges. Multiple warm tones, packed-earth speckle, fine pitting, small pits and hairline cracks across the surface. Rounded corners on the slab itself. Match the reference tiles' pixel scale, crack style and bevel lighting direction exactly, recolouring their tan stone into saturated terracotta clay. Absolutely no numbers, no letters, no symbols, no characters, no monsters, no objects, no scenery, no walls, no stairs on the tile. Floor only. Layout: ONE large broad rounded terracotta paver slab occupying the whole tile, with a branching dark crack path running diagonally across it and scattered speckle/pitting.",
+   "refs": [
+    "design/dungeon/originals/plain-a.png",
+    "design/dungeon/successors/tiles/plain-a.png"
+   ],
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "raw_mode": "RGB",
+   "raw_bytes": 988161,
+   "raw_path": "design/dungeon/competition/ember/raw-floor-1.png"
+  },
+  {
+   "variant": "floor-2",
+   "status": 200,
+   "model": "openai/gpt-image-2.6-sunburst",
+   "usage": {
+    "prompt_tokens": 313,
+    "completion_tokens": 1449,
+    "total_tokens": 1762,
+    "cost": 0.045185,
+    "is_byok": false,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "cost_details": {
+     "upstream_inference_cost": 0.045185,
+     "upstream_inference_prompt_cost": 0.001715,
+     "upstream_inference_completions_cost": 0.04347
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 0,
+     "image_tokens": 1449
+    }
+   },
+   "cost": 0.045185,
+   "cfg": {
+    "model": "openai/gpt-image-2.6-sunburst",
+    "size": "1024x1024",
+    "quality": "medium",
+    "output_format": "png",
+    "background": "opaque",
+    "n": 1
+   },
+   "prompt": "16-bit retro pixel-art top-down dungeon floor tile, one single square slab filling the entire square frame edge to edge, no background visible around it, no border frame beyond the slab's own bevel. Warm EMBER terracotta palette only: reddish clay and burnt-orange packed earth, darker burnt umber-brown edges, warm amber-orange highlight on the top and LEFT bevel edges, deep dark reddish-brown shading on the bottom and RIGHT bevel edges. Multiple warm tones, packed-earth speckle, fine pitting, small pits and hairline cracks across the surface. Rounded corners on the slab itself. Match the reference tiles' pixel scale, crack style and bevel lighting direction exactly, recolouring their tan stone into saturated terracotta clay. Absolutely no numbers, no letters, no symbols, no characters, no monsters, no objects, no scenery, no walls, no stairs on the tile. Floor only. Layout: SMALLER brick-like terracotta pavers in offset staggered horizontal rows inside the same rounded slab outline, dark burnt mortar joints between pavers, each small paver with its own amber top-left highlight and dark bottom-right shade, packed-earth speckle throughout.",
+   "refs": [
+    "design/dungeon/originals/plain-a.png",
+    "design/dungeon/successors/tiles/plain-a.png"
+   ],
+   "raw_size": [
+    1024,
+    1024
+   ],
+   "raw_mode": "RGB",
+   "raw_bytes": 972847,
+   "raw_path": "design/dungeon/competition/ember/raw-floor-2.png"
+  }
+ ]
+}
